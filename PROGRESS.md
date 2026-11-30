@@ -35,6 +35,13 @@ Each was built in its own session between 2026-11-23 and 11-30; details are in t
 | 14 | Monthly challenge + badges | Quests tab, Profile, Results | no past-year badge grid; achievement level-ups from chest XP get no slide; chest modal art overlaps its title on open (pre-existing); the month slide can repeat up to 3× a day |
 | 15 | Sections "I can…" + unit colours | `#/sections` (from the map's section divider), map, guidebook | sections 2–4 have no units yet (their cards show "the trail ahead"); white glyphs on the bright units' nodes are decorative (under 3:1 on lime, gold, turquoise) |
 
+## Update 2026-11-30: real-iPhone fixes (Safari, iPhone 12 mini)
+- **Screens fit the real Safari viewport (~375 × 630).** The page never scrolls: `#root` is pinned and short-screen rules (`@media (max-height: 700px)`, `useShortScreen()`) tighten the spacing, mascots and art. Long content scrolls inside its own area. `node scripts/fit-audit.mjs` checks 22 screens at 375 × 630 (`SHOT_H=812` for tall). Every screenshot script honours `SHOT_H`. New shots are in `screenshots/short/` and `screenshots/webkit/`.
+- **Map nodes** no longer turn into tall "pots" on iPhone (iOS wraps button contents in an inner box; the face is now absolutely positioned). The banner strip under the sticky unit header is gone. `node scripts/webkit-map.mjs <name>` takes WebKit shots of the map.
+- **Microphone:** a refused mic and "recognition can't run here" now get different messages. On iPhone that second case means Dictation is off or Slovenian isn't supported by Apple (most likely). That case hides speaking exercises for 14 days instead of failing every lesson. Details are in DECISIONS.md. Not tested on a device; play.mjs has `--fakemic=unavailable|denied`.
+- **Lesson start transition:** the node pops, the unit colour grows from it with Zlatko's "Let's go!" (~650 ms, tap to skip, off with reduced motion). `node scripts/launch-shots.mjs [--engine=webkit] [--reduced]` captures the frames.
+- Known: the first-lesson tip card and story chats still scroll inside their area at 630 px (by design). Speaking can't be re-enabled by hand before the 14 days are up (there's no Profile toggle yet).
+
 ## What works
 - **Onboarding**: Zlatko introduces himself → pick a daily goal → journey preview → straight into lesson 1.
 - **Map** (`#/`): winding trail across four illustrated regions. Lessons unlock in order; nodes show locked / current / done / perfect (gold). Checkpoint chests after lesson 3 and 5 of each unit. Tap a node → popover → Start / Practise again. Book button on each unit banner opens its grammar tips.
@@ -47,7 +54,7 @@ Each was built in its own session between 2026-11-23 and 11-30; details are in t
 - **Profile** (`#/profile`): stats, level bar, Zlatko wardrobe (equip cosmetics), sound toggle, daily reminder toggle, goal, replay intro, reset progress.
 - **Sound**: everything synthesised with Web Audio (tap, select, correct, wrong, combo steps, complete, chest, level-up). Mute in Profile.
 - **PWA**: manifest, icons, iOS splash for 375×812@3x, service worker precache: verified working offline (`scripts/offline-check.mjs`).
-- **Tests**: `npm test`: 314 Vitest tests in 27 files (36 at first) (answer checking, streak/freezes, XP, hearts, SRS, chests, dates, content integrity, lesson builder, map progression, league, stories).
+- **Tests**: `npm test`: 319 Vitest tests in 28 files (36 at first) (answer checking, streak/freezes, XP, hearts, SRS, chests, dates, content integrity, lesson builder, map progression, league, stories).
 
 ## Update 2026-11-21: teaching method & voice
 - **Voice:** every Slovenian word, sentence, tile and dialogue line has a neural voice clip (264 clips, 3.2 MB, offline). Each cast member has a distinct voice. Prompts auto-play; slow button; the correct answer is spoken after every check. `npm run audio` renders new content.
