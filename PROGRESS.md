@@ -348,3 +348,9 @@ Six small visual fixes from the screenshot review, each in its own commit. No ne
 - **Unit colours**: unit 5 is **Triglav gentian violet** (`--unit-gentian`) instead of carnation red, which matched the error/heart red. A new test keeps every unit colour ≥ 30 ΔE from `--poppy` / `--poppy-shadow`.
 - Re-shot with `play-extra.mjs` (story-nika, story-market with `--ladder-shots`; pod-zastava `--shots`), `play-call.mjs`, `play-adventure.mjs` and `play-sections.mjs`; all pass. 315 tests, build green.
 - Known: the pod-zlatorog screenshots were not retaken, so they still show the old studio without the line-up.
+
+## Hosting (2026-11-30)
+- Live at https://poyrazkocamis.github.io/slovingo/ (GitHub Pages, repo github.com/poyrazkocamis/slovingo, public). Every push to `master` rebuilds and redeploys via `.github/workflows/pages.yml` (tests must pass).
+- Published history starts at one squashed commit; the full pre-publish history is in `../slovingo-history-backup.bundle` (local only).
+- Not in the repo (git-ignored, kept locally): `CLAUDE.md`, Duolingo research notes and transcript, and `public/audio/` (Edge voice clips). The live site ships without voice clips and falls back to the device's voice; listening exercises hide when there is no Slovenian voice.
+- To add voices: create an Azure Speech (free F0) resource, put `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` in `.env.local`, run `npm run audio -- --force` then `npm run lipsync`, stop ignoring `public/audio/`, and drop the "{}" audio.json step from the workflow.
