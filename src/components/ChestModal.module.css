@@ -1,0 +1,81 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  background: #0f4f5b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.overlay::before {
+  /* flat concentric rings: scenic but not a gradient */
+  content: '';
+  position: absolute;
+  width: 640px;
+  height: 640px;
+  border-radius: 50%;
+  background: #12606d;
+  box-shadow: 0 0 0 90px #0f5762;
+  top: 38%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.inner {
+  position: relative;
+  width: 100%;
+  padding: calc(var(--safe-top) + 24px) var(--s5) calc(var(--safe-bottom) + 24px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  gap: var(--s3);
+}
+.kicker {
+  position: relative;
+  z-index: 2;
+  font-size: var(--fs-xs);
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+.title {
+  position: relative;
+  z-index: 2;
+  font-size: var(--fs-2xl);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.stage {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.reward {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  margin-left: -65px;
+  width: 130px;
+  display: flex;
+  justify-content: center;
+}
+.sub {
+  position: relative;
+  z-index: 2;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: #bfe6e4;
+  min-height: 2.6em;
+  max-width: 300px;
+}
+.actions {
+  width: 100%;
+  margin-top: var(--s3);
+}

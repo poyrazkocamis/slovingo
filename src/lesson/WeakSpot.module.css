@@ -1,0 +1,178 @@
+/* Weak spot intro: light screen, Soča turquoise card header, the key word marked in ember (it's the fading one). */
+
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-top) + 22px) var(--s5) calc(var(--safe-bottom) + var(--s5));
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.top {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soca-shadow);
+  margin: 0 0 var(--s3);
+}
+.kickerMark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--soca-shadow);
+  box-shadow: 0 0 0 2px var(--line), 0 2px 0 2px var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Zlatko and his speech bubble side by side */
+.hero {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+.bubble {
+  position: relative;
+  flex: 1;
+  margin-bottom: 46px;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--r-lg);
+  padding: var(--s3) var(--s4);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+  color: var(--ink);
+  transform-origin: left bottom;
+  text-wrap: balance;
+}
+.bubble::before {
+  content: '';
+  position: absolute;
+  left: -11px;
+  bottom: 16px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-left: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  transform: rotate(45deg);
+  border-bottom-left-radius: 4px;
+}
+
+/* the concept card */
+.card {
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  background: var(--soca-mist);
+  color: var(--soca-deep);
+  padding: var(--s3) var(--s4);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  border-bottom: 2px solid var(--soca-light);
+}
+.cardBody {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s4) var(--s4) var(--s3);
+}
+.sentence {
+  min-width: 0;
+}
+.sl {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+  color: var(--ink);
+}
+.key {
+  background: none;
+  color: var(--ember-shadow);
+  border-bottom: 4px solid var(--ember-light);
+  border-radius: 2px;
+  padding: 0 1px;
+}
+.en {
+  margin: 4px 0 0;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+}
+.meter {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0 var(--s4) var(--s4);
+  padding-top: var(--s3);
+  border-top: 2px dashed var(--line);
+  font-weight: 800;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.meterBars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+.meterBars span {
+  width: 6px;
+  border-radius: 3px;
+}
+
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.later {
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soca-shadow);
+}
+.later:active {
+  transform: scale(0.97);
+}

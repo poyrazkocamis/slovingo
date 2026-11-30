@@ -1,0 +1,423 @@
+.wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-top) + 30px) var(--s5) calc(var(--safe-bottom) + var(--s5));
+  background: var(--snow);
+  overflow: hidden;
+}
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  flex: 1;
+  justify-content: center;
+}
+.title {
+  font-size: var(--fs-3xl);
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--gold-shadow);
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+.level {
+  background: var(--sea);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  padding: 6px 16px;
+  border-radius: var(--r-pill);
+  box-shadow: 0 4px 0 var(--sea-shadow);
+}
+/* Two cards, like Duolingo: total XP + accuracy word. The combo shows up as a bonus chip instead. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 150px));
+  justify-content: center;
+  gap: var(--s3);
+  width: 100%;
+  margin: var(--s5) 0 var(--s3);
+}
+.stat {
+  --c: var(--gold);
+  --c2: var(--gold-shadow);
+  border: 3px solid var(--c);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.statLabel {
+  background: var(--c);
+  color: #fff;
+  font-size: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  padding: 4px 2px 5px;
+}
+.statValue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 4px;
+  font-size: var(--fs-xl);
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--c2);
+}
+.gold {
+}
+.alpine {
+  --c: var(--alpine);
+  --c2: var(--alpine-shadow);
+}
+.ember {
+  --c: var(--ember);
+  --c2: var(--ember-shadow);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+.chip {
+  background: var(--gold-light);
+  color: var(--gold-deep);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-xs);
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+}
+.streak {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  background: var(--ember-light);
+  border: 2px solid #ffc98f;
+  border-radius: var(--r-md);
+  padding: var(--s3) var(--s4);
+  font-size: var(--fs-sm);
+  color: var(--ember-shadow);
+  font-weight: 700;
+  margin-bottom: var(--s3);
+}
+.streak b {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.actions {
+  width: 100%;
+  margin-top: var(--s2);
+}
+
+.subtitle {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-align: center;
+  max-width: 300px;
+}
+
+
+/* ───── slides ───── */
+.slide {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.speed {
+  position: absolute;
+  inset: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 120px);
+  z-index: 0;
+}
+.hero > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* odometer */
+.odo {
+  display: inline-flex;
+  line-height: 1.15;
+}
+.odoCol {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+}
+.odoStrip {
+  display: flex;
+  flex-direction: column;
+}
+.odoStrip span {
+  height: 1.15em;
+  text-align: center;
+}
+
+/* streak ignition */
+.streakSlide {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.flameStage {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.spark {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 3px;
+  background: var(--gold);
+}
+.spark:nth-child(odd) {
+  background: var(--ember);
+}
+.streakNum {
+  font-size: 84px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--line-strong);
+  margin-top: var(--s2);
+}
+.streakLabel {
+  font-size: var(--fs-xl);
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--line-strong);
+}
+.lit {
+  color: var(--ember) !important;
+}
+.week {
+  width: 100%;
+  margin-top: var(--s5);
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.weekRow {
+  display: flex;
+  justify-content: space-around;
+  padding: var(--s3) var(--s2);
+}
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.dayLabel {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.dayDot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.dayOn {
+  background: var(--ember);
+  box-shadow: inset 0 -3px 0 var(--ember-shadow);
+}
+.dayFrozen {
+  background: var(--sea-light);
+  box-shadow: inset 0 0 0 3px var(--sea);
+}
+.weekNote {
+  border-top: 2px solid var(--line);
+  padding: var(--s3) var(--s4);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* streak goal */
+.goalSlide {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s5);
+}
+.goalHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.goalBubble {
+  flex: 1;
+  padding: var(--s3) var(--s4);
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+.goalList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.goalOpt {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--s4);
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--r-lg);
+  background: #fff;
+  font-size: var(--fs-md);
+}
+.goalOpt b {
+  font-weight: 800;
+}
+.goalOpt span {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.goalSel {
+  background: var(--sea-light);
+  border-color: var(--sea);
+  color: var(--sea-shadow);
+}
+.goalSel span {
+  color: var(--sea-shadow);
+}
+
+/* daily quests */
+.questSlide {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s4);
+}
+.questTitle {
+  font-size: var(--fs-2xl);
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--gold-shadow);
+  text-align: center;
+}
+.questList {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.quest {
+  padding: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.quest + .quest {
+  border-top: 2px solid var(--line);
+}
+.questTop {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 800;
+}
+.questCount {
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+.questBar {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.questNote {
+  text-align: center;
+  font-weight: 800;
+  color: var(--gold-deep);
+}
+
+/* Legendary finish slide sits on the night background */
+.dark {
+  background: var(--night);
+  transition: background 0.3s;
+}
+.secondary {
+  margin-bottom: var(--s3);
+}
+
+/* monthly challenge + achievements */
+.medalHero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+}
+.medalNote {
+  text-align: center;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.achieveList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.achieveRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s4);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s3) var(--s4);
+}
+.achieveRow b {
+  display: block;
+  font: 800 var(--fs-xl) / 1.1 var(--font-display);
+}
+.achieveRow b span {
+  font: 700 var(--fs-sm) var(--font);
+  color: var(--ink-soft);
+}
+.achieveRow em {
+  font-style: normal;
+  font-weight: 800;
+  color: var(--gold-deep);
+}

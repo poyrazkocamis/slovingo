@@ -1,0 +1,278 @@
+/* Unit skip test: light screens with Soča turquoise as the one accent (Legendary owns the dark gold look). */
+
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-top) + 22px) var(--s5) calc(var(--safe-bottom) + var(--s5));
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.top {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soca-shadow);
+  margin: 0 0 var(--s2);
+}
+.kickerMark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--soca);
+  box-shadow: 0 2px 0 var(--soca-shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  line-height: 1.12;
+  color: var(--ink);
+  margin: var(--s4) 0 var(--s2);
+  max-width: 320px;
+  text-wrap: balance;
+}
+
+.text {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 310px;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.later {
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soca-shadow);
+}
+.later:active {
+  transform: scale(0.97);
+}
+
+/* ───── hero: Zlatko standing on the turquoise disc ───── */
+.hero {
+  position: relative;
+  width: 280px;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+.heroBack {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 210px;
+  height: 210px;
+  margin-left: -105px;
+  border-radius: 50%;
+  background: var(--soca-mist);
+  box-shadow: inset 0 -14px 0 var(--soca-light);
+}
+.heroBackSoft {
+  background: #f3f6f6;
+  box-shadow: inset 0 -14px 0 var(--line);
+}
+.heroZlatko {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -44px; /* hooves on the disc's top face */
+}
+.stage {
+  position: relative;
+  display: block;
+}
+
+.heartRow {
+  display: flex;
+  gap: 6px;
+  margin-top: var(--s4);
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: var(--poppy-light);
+}
+
+/* ───── run top bar ───── */
+.hearts {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+}
+
+/* ───── fail ───── */
+.score {
+  margin-top: var(--s4);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: var(--r-md);
+  background: var(--soca-mist);
+  border: 2px solid var(--soca-light);
+  color: var(--soca-deep);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+.score b {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  color: var(--soca-shadow);
+}
+
+/* ───── pass slide ───── */
+.pass {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: var(--s4);
+}
+.postcard {
+  position: relative;
+  width: 290px;
+  margin-top: 14px;
+  padding: 8px;
+  border-radius: var(--r-md);
+  background: #fff;
+  box-shadow: 0 5px 0 var(--line-strong), 0 0 0 2px var(--line);
+}
+.postcardArt {
+  border-radius: calc(var(--r-md) - 6px);
+  overflow: hidden;
+}
+.postcardTag {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  transform: translateX(-50%) rotate(2deg);
+  white-space: nowrap;
+  padding: 5px 14px;
+  border-radius: var(--r-pill);
+  background: var(--soca);
+  box-shadow: 0 3px 0 var(--soca-shadow);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.passZlatko {
+  position: relative;
+  z-index: 2;
+  margin-top: -70px;
+}
+.passTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  line-height: 1.12;
+  color: var(--soca-shadow);
+  margin: var(--s2) 0 var(--s2);
+  max-width: 320px;
+  text-wrap: balance;
+}
+.xpStat {
+  margin-top: var(--s4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 150px;
+  border-radius: var(--r-md);
+  background: var(--gold);
+  padding: 4px;
+  box-shadow: 0 4px 0 var(--gold-shadow);
+}
+.xpLabel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 2px 0 4px;
+}
+.xpValue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  border-radius: calc(var(--r-md) - 4px);
+  background: #fff;
+  color: var(--gold-deep);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  padding: 6px 0;
+}
+
+/* ───── map: "Jump here?" ───── */
+.jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px 0 8px;
+  border-radius: var(--r-pill);
+  background: var(--soca);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  box-shadow: 0 4px 0 var(--soca-shadow);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.jump:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--soca-shadow);
+}
+.jumpMark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--soca-shadow);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

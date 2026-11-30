@@ -1,0 +1,115 @@
+.wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-top) + 28px) var(--s5) calc(var(--safe-bottom) + var(--s5));
+  background: var(--snow);
+  overflow: hidden;
+}
+.promoted {
+  background: var(--alpine-light);
+}
+.stayed {
+  background: var(--soca-mist);
+}
+.demoted {
+  background: var(--snow);
+}
+.top {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--s2);
+  width: 100%;
+}
+.badges {
+  position: relative;
+  height: 150px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.old,
+.new {
+  position: absolute;
+}
+.new {
+  z-index: 1;
+}
+.kicker {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-top: var(--s2);
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-3xl);
+  line-height: 1.05;
+  color: var(--ink);
+}
+.promoted .title {
+  color: var(--alpine-shadow);
+}
+.title.summit {
+  color: var(--gold-deep);
+}
+.demoted .title {
+  color: var(--poppy-shadow);
+}
+.body {
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--ink-soft);
+  max-width: 310px;
+  line-height: 1.4;
+}
+.stats {
+  display: flex;
+  gap: var(--s3);
+  margin-top: var(--s3);
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 118px;
+  height: 72px;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: 0 3px 0 var(--line);
+}
+.stat b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  color: var(--ink);
+  line-height: 1;
+}
+.stat > span {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.zlatko {
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  margin-top: var(--s4);
+}

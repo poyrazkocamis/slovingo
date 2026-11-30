@@ -1,0 +1,339 @@
+import { lazy, Suspense, useEffect, useState } from 'react';
+import { AnimatePresence } from 'motion/react';
+import { navigate, useRoute } from './lib/router';
+import { unlockAudio } from './lib/sound';
+import { listenOk, unlockSpeech } from './lib/speech';
+import { speakOk } from './lib/listen';
+import { dayKey } from './lib/date';
+import { maybeNotify } from './lib/reminders';
+const Dev = lazy(() => import('./screens/Dev'));
+import Home from './screens/Home';
+import Guidebook from './screens/Guidebook';
+import { LessonPlayer } from './lesson/LessonPlayer';
+import { LESSON_BY_ID } from './content/units';
+import { buildLegendary, buildLesson, buildPractice, buildRefresh, buildSkipTest, buildWeakSpot, canLegendary, findWeakSpot, REFRESH_MIN_WORDS, tipExample } from './engine/build';
+import { WeakSpotIntro } from './lesson/WeakSpot';
+import { TIP_BY_ID } from './content/tips';
+import { LegendaryIntro } from './lesson/Legendary';
+import { SkipIntro } from './lesson/SkipTest';
+import { skipPlan } from './engine/progress';
+import type { Lesson } from './content/types';
+import Practice, { practiceWordIds } from './screens/Practice';
+import League from './screens/League';
+import Quests from './screens/Quests';
+import Sections from './screens/Sections';
+import { LeagueWeekEnd } from './screens/LeagueWeekEnd';
+import WordRush from './screens/WordRush';
+import Profile from './screens/Profile';
+import Onboarding from './screens/Onboarding';
+const IconArt = lazy(() => import('./screens/Brand').then((m) => ({ default: m.IconArt })));
+const SplashArt = lazy(() => import('./screens/Brand').then((m) => ({ default: m.SplashArt })));
+import { STORY_BY_ID } from './content/stories';
+import { PODCAST_BY_ID } from './content/podcasts';
+import { StoryPlayer } from './stories/StoryPlayer';
+import { PodcastPlayer } from './stories/PodcastPlayer';
+import { CallPlayer } from './stories/CallPlayer';
+import { AdventurePlayer } from './adventure/AdventurePlayer';
+import { ADVENTURE_BY_ID } from './content/adventures';
+import { CALL_BY_ID } from './content/calls';
+import { useGame } from './store/game';
+import { dueWords, weakestWords } from './lib/srs';
+import { GoalSheet, HeartsSheet, StreakSheet } from './components/Sheets';
+import { ReminderBanner, type WelcomeBack } from './components/ReminderBanner';
+
+type Sheet = 'streak' | 'goal' | 'hearts' | null;
+const TABS = ['', 'home', 'practice', 'quests', 'league', 'profile'];
+
+export default function App() {
+  const route = useRoute();
+  const hydrateDay = useGame((g) => g.hydrateDay);
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const [welcome, setWelcome] = useState<WelcomeBack | null>(null);
+  const [bannerHidden, setBannerHidden] = useState(false);
+
+  useEffect(() => {
+    const unlock = () => {
+      unlockAudio();
+      unlockSpeech();
+    };
+    window.addEventListener('pointerdown', unlock, { once: true });
+    const prev = useGame.getState().streak.count;
+    const r = hydrateDay();
+    if (r.lost || r.usedFreezes) setWelcome({ lost: r.lost, usedFreezes: r.usedFreezes, prevStreak: prev });
+    const onVis = () => {
+      if (document.visibilityState === 'visible') hydrateDay();
+      else {
+        const g = useGame.getState();
+        void maybeNotify({ enabled: g.notifications, doneToday: g.streak.lastDay === dayKey(), today: dayKey() });
+      }
+    };
+    document.addEventListener('visibilitychange', onVis);
+    const heartTimer = setInterval(() => useGame.getState().syncHearts(), 60_000);
+    return () => {
+      clearInterval(heartTimer);
+      window.removeEventListener('pointerdown', unlock);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, [hydrateDay]);
+
+  // close sheets on navigation
+  useEffect(() => setSheet(null), [route.path]);
+
+  const onboarded = useGame((g) => g.onboarded);
+  const leagueResult = useGame((g) => g.leagueResult);
+  const path = !onboarded && !['dev', 'lesson', 'welcome'].includes(route.path) ? 'welcome' : route.path;
+
+  let content;
+  switch (path) {
+    case 'welcome':
+      content = <Onboarding />;
+      break;
+    case 'dev':
+      if (import.meta.env.DEV && route.params[0] === 'icon') return <Suspense fallback={null}><IconArt /></Suspense>;
+      if (import.meta.env.DEV && route.params[0] === 'splash') return <Suspense fallback={null}><SplashArt /></Suspense>;
+      content = <Suspense fallback={null}><Dev /></Suspense>;
+      break;
+    case 'lesson': {
+      const lesson = LESSON_BY_ID[route.params[0]];
+      if (!lesson) {
+        navigate('/');
+        return null;
+      }
+      content = <LessonPlayer key={lesson.id} lessonId={lesson.id} tipId={lesson.tip} build={() => buildLesson(lesson, { audio: listenOk(), speak: speakOk(), review: reviewCandidates(), replay: (useGame.getState().lessons[lesson.id]?.completions ?? 0) > 0 })} onExit={() => navigate('/')} />;
+      break;
+    }
+    case 'legendary': {
+      const lesson = LESSON_BY_ID[route.params[0]];
+      // only a finished, normal lesson can be replayed as Legendary
+      if (!lesson || !canLegendary(lesson) || !useGame.getState().lessons[lesson.id]) {
+        navigate('/');
+        return null;
+      }
+      content = <LegendaryRun key={lesson.id} lesson={lesson} />;
+      break;
+    }
+    case 'skip':
+      content = <SkipRun key={route.params[0]} unitId={route.params[0]} />;
+      break;
+    case 'practice':
+      content = <Practice onStreak={() => setSheet('streak')} onXp={() => setSheet('goal')} onHearts={() => setSheet('hearts')} />;
+      break;
+    case 'review':
+      content = <ReviewSession />;
+      break;
+    case 'rush':
+      content = <WordRush />;
+      break;
+    case 'refresh':
+      content = <RefreshRun />;
+      break;
+    case 'weak':
+      content = <WeakRun />;
+      break;
+    case 'story': {
+      const story = STORY_BY_ID[route.params[0]];
+      const back = route.params[1] === 'practice' ? '/practice' : '/';
+      if (!story) {
+        navigate(back);
+        return null;
+      }
+      content = <StoryPlayer key={story.id} storyId={story.id} onExit={() => navigate(back)} />;
+      break;
+    }
+    case 'podcast': {
+      const pod = PODCAST_BY_ID[route.params[0]];
+      const back = route.params[1] === 'practice' ? '/practice' : '/';
+      if (!pod) {
+        navigate(back);
+        return null;
+      }
+      content = <PodcastPlayer key={pod.id} podcastId={pod.id} onExit={() => navigate(back)} />;
+      break;
+    }
+    case 'call': {
+      const call = CALL_BY_ID[route.params[0]];
+      const back = route.params[1] === 'practice' ? '/practice' : '/';
+      if (!call) {
+        navigate(back);
+        return null;
+      }
+      content = <CallPlayer key={call.id} callId={call.id} onExit={() => navigate(back)} />;
+      break;
+    }
+    case 'adventure': {
+      const adv = ADVENTURE_BY_ID[route.params[0]];
+      const back = route.params[1] === 'practice' ? '/practice' : '/';
+      if (!adv) {
+        navigate(back);
+        return null;
+      }
+      content = <AdventurePlayer key={adv.id} adventureId={adv.id} onExit={() => navigate(back)} />;
+      break;
+    }
+    case 'guide':
+      content = <Guidebook key={route.params[0]} unitId={route.params[0]} onBack={() => navigate('/')} />;
+      break;
+    case 'sections':
+      content = <Sections onBack={() => navigate('/')} />;
+      break;
+    case 'quests':
+      content = <Quests onStreak={() => setSheet('streak')} onXp={() => setSheet('goal')} onHearts={() => setSheet('hearts')} />;
+      break;
+    case 'league':
+      content = <League onStreak={() => setSheet('streak')} onXp={() => setSheet('goal')} onHearts={() => setSheet('hearts')} />;
+      break;
+    case 'profile':
+      content = <Profile onStreak={() => setSheet('streak')} onXp={() => setSheet('goal')} onHearts={() => setSheet('hearts')} onGoal={() => setSheet('goal')} />;
+      break;
+    default:
+      content = (
+        <Home
+          onTips={(u) => navigate(`/guide/${u.id}`)}
+          onStreak={() => setSheet('streak')}
+          onXp={() => setSheet('goal')}
+          onHearts={() => setSheet('hearts')}
+          banner={
+            !bannerHidden && (
+              <ReminderBanner
+                welcome={welcome}
+                onDismiss={() => {
+                  setBannerHidden(true);
+                  setWelcome(null);
+                }}
+              />
+            )
+          }
+        />
+      );
+  }
+
+  return (
+    <div className="app-frame">
+      {content}
+      <AnimatePresence>
+        {/* week-end league result: only over the tab screens, never mid-lesson */}
+        {leagueResult && onboarded && TABS.includes(path) && <LeagueWeekEnd key="league-weekend" result={leagueResult} onClose={() => useGame.getState().dismissLeagueResult()} />}
+      </AnimatePresence>
+      <AnimatePresence>
+        {sheet === 'streak' && <StreakSheet key="streak" onClose={() => setSheet(null)} />}
+        {sheet === 'goal' && <GoalSheet key="goal" onClose={() => setSheet(null)} />}
+        {sheet === 'hearts' && <HeartsSheet key="hearts" onClose={() => setSheet(null)} />}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/** Older words to mix into a new lesson: weakest first, with some randomness so it isn't always the same two. */
+function reviewCandidates(): string[] {
+  const srs = useGame.getState().srs;
+  const pool = Array.from(new Set([...dueWords(srs, new Date()), ...weakestWords(srs, 6)])).slice(0, 6);
+  return pool.sort(() => Math.random() - 0.5);
+}
+
+/** Legendary replay: the dark intro, then the run; "Try again" starts a fresh run straight away (unlimited, free). */
+function LegendaryRun({ lesson }: { lesson: Lesson }) {
+  const [run, setRun] = useState(0);
+  if (!run) return <LegendaryIntro lessonTitle={lesson.title} onStart={() => setRun(1)} onLater={() => navigate('/')} />;
+  return (
+    <LessonPlayer
+      key={run}
+      mode="legendary"
+      lessonId={lesson.id}
+      lessonTitle={lesson.title}
+      build={() => buildLegendary(lesson, { audio: listenOk() })}
+      onRetry={() => setRun((n) => n + 1)}
+      onExit={() => navigate('/')}
+    />
+  );
+}
+
+/**
+ * Unit skip test ("Jump here?"): intro, then the test; "Try again" starts a fresh one. The plan (which unit, which
+ * lessons get skipped) is frozen on entry so the pass, which changes the map, doesn't bounce the results away.
+ */
+function SkipRun({ unitId }: { unitId: string }) {
+  const [plan] = useState(() => skipPlan(useGame.getState(), unitId));
+  const [run, setRun] = useState(0);
+  useEffect(() => {
+    if (!plan) navigate('/');
+  }, [plan]);
+  if (!plan) return null;
+  if (!run) return <SkipIntro unit={plan.unit} onStart={() => setRun(1)} onLater={() => navigate('/')} />;
+  return (
+    <LessonPlayer
+      key={run}
+      mode="test"
+      lessonId={null}
+      testUnit={plan.unit}
+      build={() => buildSkipTest(plan.unit, plan.lessonIds.map((id) => LESSON_BY_ID[id]).filter(Boolean), { audio: listenOk() })}
+      onRetry={() => setRun((n) => n + 1)}
+      onExit={() => navigate('/')}
+    />
+  );
+}
+
+/**
+ * Daily refresh: today's seeded set (the day and the learned words are frozen on entry, so finishing it, which
+ * changes SRS, doesn't rebuild it). The first finish of the day pays a wood chest.
+ */
+function RefreshRun() {
+  const [setup] = useState(() => {
+    const g = useGame.getState();
+    const learned = Object.keys(g.srs);
+    const day = dayKey();
+    return { day, learned, done: Object.keys(g.lessons), first: !g.refreshDone?.[day], ok: learned.length >= REFRESH_MIN_WORDS };
+  });
+  useEffect(() => {
+    if (!setup.ok) navigate('/practice');
+  }, [setup.ok]);
+  if (!setup.ok) return null;
+  return (
+    <LessonPlayer
+      mode="refresh"
+      lessonId={null}
+      build={() => buildRefresh(setup.day, setup.learned, setup.done, { audio: listenOk() })}
+      resultsText={{
+        heading: 'Daily refresh done!',
+        message: setup.first ? "That's today's set. Here's a bonus chest, and a fresh set waits tomorrow." : 'Same set as earlier today. A fresh one waits tomorrow.',
+      }}
+      onExit={() => navigate('/practice')}
+    />
+  );
+}
+
+/** Weak spot: the concept is picked once on entry, then the intro card, then the session. */
+function WeakRun() {
+  const [weak] = useState(() => {
+    const g = useGame.getState();
+    const w = findWeakSpot(g.srs, g.lessons);
+    const tip = w ? TIP_BY_ID[w.tipId] : undefined;
+    const example = w ? tipExample(w.tipId, w.words) : null;
+    return w && tip && example ? { ...w, tip, example } : null;
+  });
+  const [run, setRun] = useState(0);
+  useEffect(() => {
+    if (!weak) navigate('/practice');
+  }, [weak]);
+  if (!weak) return null;
+  if (!run) return <WeakSpotIntro tip={weak.tip} example={weak.example} strength={weak.strength} onStart={() => setRun(1)} onLater={() => navigate('/practice')} />;
+  return (
+    <LessonPlayer
+      key={run}
+      mode="weak"
+      lessonId={null}
+      build={() => buildWeakSpot(weak.lessonIds, weak.words, { audio: listenOk() })}
+      resultsText={{ heading: 'Weak spot stronger!', message: `“${weak.tip.title}” is sticking better now, and you won back a heart.` }}
+      onExit={() => navigate('/practice')}
+    />
+  );
+}
+
+/** Freezes the review word list for the whole session (SRS updates on completion must not remount it). */
+function ReviewSession() {
+  const [ids] = useState(() => practiceWordIds(useGame.getState().srs));
+  useEffect(() => {
+    if (!ids.length) navigate('/practice');
+  }, [ids]);
+  if (!ids.length) return null;
+  return <LessonPlayer lessonId={null} build={() => buildPractice(ids, { audio: listenOk() })} onExit={() => navigate('/practice')} />;
+}

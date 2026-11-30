@@ -1,0 +1,148 @@
+/* Sound card: chunky white card, turquoise speaker badge, waveform bars. Colour roles follow the lesson:
+   blue = selected, green = correct, red = wrong, faded = done. */
+.card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start; /* badges line up down the column, revealed words don't shift them */
+  gap: var(--s3);
+  width: 100%;
+  min-height: 62px;
+  padding: var(--s2) var(--s3) var(--s2) var(--s4);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--r-lg);
+  color: var(--soca);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.card:active:not(:disabled) {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
+.lg {
+  min-height: 76px;
+  gap: var(--s4);
+}
+
+.badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--soca);
+  box-shadow: 0 3px 0 var(--soca-shadow);
+  transition: background 0.12s, box-shadow 0.12s, transform 0.12s;
+}
+.lg .badge {
+  width: 44px;
+  height: 44px;
+}
+.badgeOn {
+  animation: badge-pulse 0.6s ease-in-out infinite alternate;
+}
+
+.wave {
+  width: 66px;
+  height: 28px;
+  flex-shrink: 1;
+  min-width: 0;
+}
+.lg .wave {
+  width: 84px;
+  height: 34px;
+}
+.bar {
+  fill: currentColor;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.playing .bar {
+  animation: bar-dance 0.42s ease-in-out infinite alternate;
+}
+
+.word {
+  color: var(--ink);
+  text-align: left;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* states */
+.sel {
+  background: var(--sea-light);
+  border-color: var(--sea);
+  color: var(--sea);
+}
+.sel .badge {
+  background: var(--sea);
+  box-shadow: 0 3px 0 var(--sea-shadow);
+}
+.bad {
+  background: var(--poppy-light);
+  border-color: var(--poppy);
+  color: var(--poppy);
+}
+.bad .badge {
+  background: var(--poppy);
+  box-shadow: 0 3px 0 var(--poppy-shadow);
+}
+.right {
+  background: var(--alpine-light);
+  border-color: var(--alpine);
+  color: var(--alpine);
+}
+.right .badge {
+  background: var(--alpine);
+  box-shadow: 0 3px 0 var(--alpine-shadow);
+}
+.right .word {
+  color: #1b7a3b;
+}
+.done {
+  background: var(--paper);
+  border-color: var(--line);
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+  color: var(--line-strong);
+}
+.done .badge {
+  background: var(--line-strong);
+  box-shadow: none;
+}
+.done .word {
+  color: var(--ink-faint);
+}
+/* a matched card can still be tapped to hear the word again */
+.done:active {
+  transform: translateY(2px);
+}
+
+@keyframes bar-dance {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes badge-pulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .playing .bar,
+  .badgeOn {
+    animation: none;
+  }
+}

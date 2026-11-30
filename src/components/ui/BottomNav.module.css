@@ -1,0 +1,65 @@
+.nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 6px var(--s2) calc(var(--safe-bottom) + 6px);
+  background: var(--snow);
+  border-top: 2px solid var(--line);
+  position: relative;
+  z-index: 5;
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 56px;
+}
+
+.pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 42px;
+  border-radius: var(--r-md);
+  border: 2px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.on {
+  background: var(--soca-mist);
+  border-color: var(--soca-light);
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.labelOn {
+  color: var(--soca-shadow);
+}
+
+.badge {
+  position: absolute;
+  top: -4px;
+  right: 2px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: var(--poppy);
+  color: #fff;
+  font-size: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+}

@@ -1,0 +1,117 @@
+/*
+ * Chunky game button: a flat face sitting on a solid darker bottom edge.
+ * Press = the face drops onto the edge instantly (no easing on the way down), springs back on release.
+ */
+.btn {
+  --base: var(--soca);
+  --edge-c: var(--soca-shadow);
+  --text: #fff;
+  position: relative;
+  display: inline-flex;
+  border-radius: var(--r-md);
+  padding-bottom: var(--edge);
+  background: var(--edge-c);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  touch-action: manipulation;
+}
+
+.face {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: var(--r-md);
+  background: var(--base);
+  color: var(--text);
+  transform: translateY(0);
+  transition: transform 0.12s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) .face {
+    filter: brightness(1.06);
+  }
+}
+
+.btn:active:not(:disabled) .face {
+  transform: translateY(var(--edge));
+  transition: none;
+}
+
+.btn:disabled {
+  --base: var(--line);
+  --edge-c: var(--line);
+  --text: var(--ink-faint);
+  cursor: default;
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.lg .face {
+  min-height: 50px;
+  font-size: var(--fs-md);
+}
+.md .face {
+  min-height: 46px;
+  font-size: var(--fs-sm);
+  padding: 0 16px;
+}
+.sm .face {
+  min-height: 38px;
+  font-size: var(--fs-xs);
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+}
+.sm {
+  border-radius: var(--r-sm);
+}
+
+.primary {
+}
+.success {
+  --base: var(--alpine);
+  --edge-c: var(--alpine-shadow);
+}
+.danger {
+  --base: var(--poppy);
+  --edge-c: var(--poppy-shadow);
+}
+.gold {
+  --base: var(--gold);
+  --edge-c: var(--gold-shadow);
+  --text: #fff;
+}
+.sea {
+  --base: var(--sea);
+  --edge-c: var(--sea-shadow);
+}
+/* secondary: white face, grey outline + grey edge */
+.white {
+  --base: #fff;
+  --edge-c: var(--line);
+  --text: var(--sea);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.white .face {
+  margin: 2px 2px 0;
+  border-radius: calc(var(--r-md) - 2px);
+}
+.ghost {
+  --base: transparent;
+  --edge-c: transparent;
+  --text: var(--sea);
+}

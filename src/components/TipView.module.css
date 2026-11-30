@@ -1,0 +1,124 @@
+.tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kicker {
+  font-family: var(--font);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.p {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.hl {
+  color: var(--soca-shadow);
+  font-weight: 800;
+}
+
+.tableWrap {
+  border: 2px solid var(--line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.table caption {
+  caption-side: top;
+  text-align: left;
+  padding: 10px 12px 0;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.table th {
+  text-align: left;
+  padding: 10px 12px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-soft);
+  background: var(--soca-mist);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.table td {
+  padding: 10px 12px;
+  border-top: 2px solid var(--line);
+  font-weight: 700;
+  color: var(--ink);
+  vertical-align: top;
+}
+.table td:first-child {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.example {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4) var(--s3) var(--s3);
+  border: 2px solid var(--line);
+  border-radius: var(--r-md);
+  background: #fff;
+}
+.exText {
+  flex: 1;
+  min-width: 0;
+}
+.sl {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-md);
+  color: var(--soca-deep);
+}
+.en {
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+.note {
+  flex: none;
+  max-width: 40%;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold-deep);
+  background: var(--gold-light);
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+.callout {
+  padding: 12px 14px;
+  border-radius: var(--r-md);
+  background: var(--gold-light);
+  color: var(--gold-deep);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.45;
+}

@@ -1,0 +1,506 @@
+.scroll {
+  padding-bottom: 40px;
+}
+
+.unit {
+  position: relative;
+}
+
+.sceneWrap {
+  position: relative;
+}
+.sceneFadeTop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 10px;
+  background: var(--paper);
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+
+.banner {
+  position: relative;
+  margin: -34px var(--s4) 0;
+  padding: var(--s4) var(--s4) var(--s4) var(--s5);
+  border-radius: var(--r-lg);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  justify-content: space-between;
+  z-index: 3;
+}
+.bannerKicker {
+  font-size: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.bannerTitle {
+  font-size: var(--fs-xl);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.bannerDesc {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  margin-top: 2px;
+}
+.tipsBtn {
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--r-md);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s;
+}
+.tipsBtn:active {
+  transform: translateY(3px);
+}
+
+.path {
+  position: relative;
+  margin-top: var(--s5);
+}
+.pathLine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.nodeWrap {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* Lesson node: an oval 70 × 57 face on an 8px darker edge (70 × 65 overall), Duolingo's proportions. */
+.node {
+  position: relative;
+  width: 70px;
+  height: 65px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  padding-bottom: 8px;
+  display: flex;
+  margin-left: -35px;
+  margin-right: -35px;
+}
+.nodeFace {
+  flex: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.12s cubic-bezier(0.3, 1.6, 0.5, 1);
+  position: relative;
+}
+.node:active .nodeFace {
+  transform: translateY(8px);
+  transition: none;
+}
+.chestNode {
+  width: 86px;
+  height: 76px;
+  border-radius: 28px;
+  margin-left: -43px;
+  margin-right: -43px;
+}
+.chestNode .nodeFace {
+  border-radius: 28px;
+}
+/* Progress ring: an oval centred on the whole button (face + edge), same gap on every side. */
+.ring {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 98px;
+  height: 93px;
+  overflow: visible;
+}
+
+.startTag {
+  position: absolute;
+  top: -44px;
+  left: 50%;
+  margin-left: -38px;
+  width: 76px;
+  text-align: center;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 4px 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  z-index: 3;
+}
+.startTag::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  margin-left: -6px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-right: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+  transform: rotate(45deg);
+}
+
+.mascot {
+  position: absolute;
+  top: -30px;
+  pointer-events: none;
+}
+.castPeek {
+  position: absolute;
+  top: -4px;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.popover {
+  position: absolute;
+  top: 88px;
+  width: calc(min(100vw, var(--app-width)) - 32px);
+  left: 50%;
+  transform-origin: top center;
+  translate: -50% 0;
+  border: 2px solid;
+  border-radius: var(--r-lg);
+  padding: var(--s4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  z-index: 20;
+}
+.popArrow {
+  position: absolute;
+  top: -9px;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-left: 2px solid;
+  border-top: 2px solid;
+  transform: rotate(45deg);
+}
+.popTitle {
+  font-size: var(--fs-lg);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.popSub {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  margin-bottom: var(--s2);
+}
+.popMeta {
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: -6px;
+  margin-bottom: var(--s2);
+}
+
+.end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s6) var(--s5) var(--s8);
+  font-weight: 800;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+/* tips sheet */
+.sheetOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 52, 61, 0.45);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+}
+.sheet {
+  width: 100%;
+  max-height: 85%;
+  background: #fff;
+  border-radius: var(--r-xl) var(--r-xl) 0 0;
+  padding: var(--s3) var(--s5) calc(var(--safe-bottom) + var(--s5));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.sheetHandle {
+  width: 44px;
+  height: 5px;
+  border-radius: var(--r-sm);
+  background: var(--line);
+  align-self: center;
+}
+.sheetTitle {
+  font-size: var(--fs-xl);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.tipCard {
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: var(--s4);
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tipCard h3 {
+  color: var(--ink);
+  font-size: var(--fs-lg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin: 0;
+}
+.tipCard ul {
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tipCard b {
+  color: var(--soca-deep);
+}
+
+.ahead {
+  margin: var(--s5) var(--s4) var(--s6);
+  padding: var(--s4);
+  border: 2px dashed var(--line-strong);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.aheadTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-md);
+  color: var(--ink-soft);
+}
+.aheadStops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.aheadStops span {
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 4px 12px;
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.aheadNote {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.phrases {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+.phrase {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+}
+.phrase > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.phrase span {
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* locked units: greyscale, like an unexplored part of the map */
+.unitLocked .sceneWrap,
+.unitLocked .banner,
+.unitLocked .path {
+  filter: grayscale(1);
+  opacity: 0.75;
+}
+
+/* compact sticky unit header */
+.stickyHost {
+  position: relative;
+  z-index: 30;
+  height: 0;
+}
+.stickyWrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 10px var(--s4) 12px;
+  background: #fff;
+}
+.sticky {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: 8px 8px 8px var(--s4);
+  border-radius: var(--r-md);
+  color: #fff;
+}
+.stickyTitle {
+  font-size: var(--fs-md);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.stickyBtn {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--r-sm);
+  border: 2px solid color-mix(in srgb, currentColor 40%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* finished story / podcast: small green check on the node's shoulder */
+.doneBadge {
+  position: absolute;
+  right: -4px;
+  top: -4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--alpine);
+  border: 3px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* a unit that stays in the same region: no picture above, so the banner sits in the normal flow */
+.bannerPlain {
+  margin-top: var(--s6);
+}
+
+/* section divider (A1, A2 ...) */
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s5) var(--s5) var(--s4);
+}
+.sectionLine {
+  flex: 1;
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+}
+.sectionText {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transition: transform 0.08s;
+}
+.sectionText:active {
+  transform: scale(0.97);
+}
+.sectionLink {
+  margin-top: 6px;
+  padding: 5px 14px 4px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soca-deep);
+  background: #fff;
+}
+.sectionKicker {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.sectionTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Legendary node: a coin face (inner disc) with the horn crown */
+.legendFace {
+  width: 54px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 3px 0 var(--legend-shadow);
+}
+.legendBtn {
+  --base: var(--legend);
+  --edge-c: var(--legend-shadow);
+}
+
+/* "Jump here?" under the first locked unit's banner (outside the grey filter) and under a section divider */
+.jumpRow,
+.sectionJump {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+}
+.jumpRow {
+  margin-top: var(--s4);
+  margin-bottom: calc(-1 * var(--s2));
+}
+.sectionJump {
+  margin: calc(-1 * var(--s2)) 0 var(--s4);
+}

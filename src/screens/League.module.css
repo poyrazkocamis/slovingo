@@ -1,0 +1,140 @@
+.wrap {
+  padding: var(--s5) var(--s4) var(--s8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+.badges {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  padding: var(--s2) 0 var(--s3);
+}
+.badgeOn,
+.badgeOff {
+  flex: none;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--s4);
+  padding-bottom: var(--s2);
+  border-bottom: 2px solid var(--line);
+}
+.title {
+  font-size: var(--fs-2xl);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.sub b {
+  color: var(--gold-deep);
+  font-weight: 800;
+}
+.sub {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-top: 4px;
+}
+.zline {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 4px var(--s4) 4px 4px;
+  font-weight: 800;
+  font-size: var(--fs-sm);
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: 10px var(--s4);
+  border-bottom: 2px solid var(--paper);
+  min-height: 62px;
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.you {
+  background: var(--soca-mist);
+}
+.you .name {
+  color: var(--soca-deep);
+}
+.rank {
+  width: 30px;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.up {
+  color: var(--alpine-shadow);
+}
+.down {
+  color: var(--poppy);
+}
+.name {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-md);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nameText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.name em {
+  font-style: normal;
+  font-size: 11px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+.xp {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.note {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.wrap > * {
+  flex-shrink: 0;
+}
+

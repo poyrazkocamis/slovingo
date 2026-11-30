@@ -1,0 +1,287 @@
+/* Legendary: dark, quiet screens with one warm gold accent. */
+
+.dark {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--safe-top) + 26px) var(--s5) calc(var(--safe-bottom) + var(--s5));
+  background: var(--night);
+  color: var(--night-ink);
+  overflow: hidden;
+}
+
+.darkTop {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.darkActions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--legend);
+  margin: 0 0 var(--s2);
+}
+
+.kicker,
+.title,
+.text {
+  position: relative;
+  z-index: 3;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  line-height: 1.1;
+  color: #fff;
+  margin: var(--s4) 0 var(--s2);
+}
+
+.text {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--night-soft);
+  max-width: 300px;
+  margin: 0;
+}
+
+/* the gold button gets a deeper edge so it reads as Legendary (and stands out on a gold unit popover) */
+.legendBtn {
+  --base: var(--legend);
+  --edge-c: var(--legend-shadow);
+}
+
+.later {
+  min-height: 48px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--night-soft);
+}
+.later:active {
+  transform: scale(0.97);
+}
+
+/* ───── hero: Zlatko on the coin, rays behind ───── */
+.hero {
+  position: relative;
+  width: 300px;
+  height: 290px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.rays {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  margin: -180px 0 0 -180px;
+  width: 360px;
+  height: 360px;
+  animation: spin 60s linear infinite;
+  opacity: 0.9;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.heroStage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.heroZlatko {
+  margin-bottom: -46px; /* hooves stand on the coin's top face */
+  position: relative;
+  z-index: 1;
+}
+.pedestal {
+  display: block;
+}
+.dim .pedestal {
+  filter: saturate(0.35) brightness(0.7);
+}
+.sparkle {
+  position: absolute;
+  z-index: 2;
+}
+
+/* ───── coin ───── */
+.coin {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.coinInner {
+  position: absolute;
+  inset: 0 0 6% 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ───── run bar ───── */
+.bar {
+  position: relative;
+  flex: 1;
+  margin-right: 12px;
+}
+.barCoin {
+  position: absolute;
+  top: 50%;
+  margin: -16px 0 0 -15px;
+  z-index: 2;
+}
+
+/* ───── halfway slide ───── */
+.checkpoint {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--s4) var(--s5) calc(var(--safe-bottom) + var(--s5));
+  background: var(--snow);
+}
+.cpBody {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.cpStage {
+  position: relative;
+  padding-right: 70px;
+  width: 290px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cpZlatko {
+  position: absolute;
+  right: -10px;
+  bottom: -26px;
+}
+.cpTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  color: var(--legend-shadow);
+  margin: var(--s4) 0 var(--s2);
+}
+.cpText {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 300px;
+  margin: 0;
+}
+.cpActions {
+  width: 100%;
+  margin-top: var(--s6);
+}
+
+/* ───── fail ───── */
+.banked {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--s5);
+  padding: 8px 18px 8px 10px;
+  border-radius: var(--r-pill);
+  background: var(--night-2);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--legend);
+}
+.bankedNone {
+  color: var(--night-soft);
+}
+
+/* ───── finish ───── */
+.finish {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.badge {
+  margin-top: -30px;
+  position: relative;
+  z-index: 3;
+}
+.finishTitle {
+  color: var(--legend);
+  font-size: var(--fs-3xl);
+  margin-top: var(--s2);
+}
+.xpStat {
+  margin-top: var(--s5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 150px;
+  border-radius: var(--r-md);
+  background: var(--legend);
+  padding: 4px 4px 4px;
+  box-shadow: 0 4px 0 var(--legend-shadow);
+}
+.xpLabel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  padding: 2px 0 4px;
+}
+.xpValue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border-radius: calc(var(--r-md) - 4px);
+  background: var(--night);
+  color: var(--legend);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-2xl);
+  padding: 6px 0;
+}

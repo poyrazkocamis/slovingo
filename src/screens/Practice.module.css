@@ -1,0 +1,233 @@
+.wrap {
+  padding: var(--s5) var(--s4) var(--s8);
+}
+.hero {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  background: var(--sea);
+  color: #fff;
+  border-radius: var(--r-xl);
+  padding: var(--s5) var(--s3) var(--s4) var(--s5);
+  box-shadow: 0 6px 0 var(--sea-shadow);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: #4f9cf3;
+}
+.hero > * {
+  position: relative;
+}
+.heroText {
+  flex: 1;
+}
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--sea-shadow);
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+}
+.title {
+  font-size: var(--fs-2xl);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: var(--s2) 0 6px;
+}
+.sub {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  opacity: 0.92;
+}
+.cta {
+  margin: var(--s5) 0 var(--s2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.perk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.section {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--fs-lg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin: var(--s5) 0 var(--s3);
+}
+.section span {
+  font-size: var(--fs-xs);
+  background: var(--line);
+  color: var(--ink-soft);
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s3);
+  min-height: 60px;
+}
+.rowText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.rowText b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-md);
+  color: var(--soca-deep);
+}
+.rowText span {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.strength {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+}
+.strength span {
+  width: 7px;
+  border-radius: 3px;
+}
+
+.stories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.story {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--r-lg);
+  padding: var(--s2) var(--s4) var(--s2) var(--s2);
+  text-align: left;
+  min-height: 84px;
+}
+.story:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.storyLocked {
+  opacity: 0.6;
+}
+.storyArt {
+  width: 74px;
+  height: 74px;
+  border-radius: var(--r-md);
+  background: var(--soca-mist);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.storyText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.storyText b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-md);
+}
+.storyText span {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.go {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  /* secondary: the review button above is the one main action on this screen */
+  color: var(--sea);
+  background: #fff;
+  border: 2px solid var(--line);
+  box-shadow: 0 3px 0 var(--line);
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+}
+.podArt {
+  width: 100%;
+  height: 100%;
+  background: var(--soca);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+/* phone call rows: the caller's face with a little green handset badge */
+.callArt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.callBadge {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--alpine);
+  box-shadow: 0 2px 0 var(--alpine-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.advBadge {
+  background: var(--gold);
+  box-shadow: 0 2px 0 var(--gold-shadow);
+}

@@ -1,0 +1,32 @@
+node_modules
+dist
+dev-dist
+*.log
+test-results
+playwright-report
+.vite
+
+# third-party app research (not ours, never commit)
+research/
+art/review/
+art/concepts/
+
+# TypeScript incremental build cache (changes on every build)
+*.tsbuildinfo
+
+# old sprite experiment, superseded by src/assets/characters (kept locally only)
+art/sprites-test/
+
+# local secrets (Azure Speech key etc.)
+.env
+.env.local
+.env.*.local
+
+# kept locally, never published: personal brief, Duolingo research and transcripts
+CLAUDE.md
+DUOLINGO-NOTES.md
+DESIGN-RESEARCH.md
+docs/duolingo-archive/
+WhatsApp*.txt
+# voice clips made with the unofficial Edge voices: regenerate with Azure before publishing (npm run audio)
+public/audio/

@@ -1,0 +1,31 @@
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: calc(var(--safe-top) + 10px) var(--s4) 10px;
+  background: var(--snow);
+  border-bottom: 2px solid var(--line);
+  position: relative;
+  z-index: 5;
+}
+
+.flag {
+  padding: 4px;
+  display: flex;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 19px;
+  font-weight: 800;
+  padding: 6px 8px;
+  border-radius: var(--r-md);
+  min-height: 44px;
+  transition: background 0.15s;
+}
+.stat:active {
+  background: var(--soca-mist);
+}

@@ -1,0 +1,124 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.quest {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+}
+.quest + .quest {
+  border-top: 2px solid var(--line);
+}
+.glyph {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--soca-mist);
+  border-radius: var(--r-md);
+}
+.questMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.questLabel {
+  font-weight: 800;
+  font-size: var(--fs-md);
+  line-height: 1.2;
+}
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.bar {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.barText {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 13px var(--font);
+  color: var(--ink);
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+.chest {
+  flex: none;
+  object-fit: contain;
+  display: block;
+  margin: -6px 0 -4px;
+}
+
+/* monthly challenge */
+.month {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  background: var(--face);
+  border-radius: var(--r-xl);
+  padding: var(--s4);
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--deep) 35%, transparent);
+}
+.monthText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tagRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.left {
+  font: 800 var(--fs-sm) var(--font);
+  color: var(--deep);
+}
+.tag {
+  align-self: flex-start;
+  background: var(--deep);
+  color: #fff;
+  font: 800 11px var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+}
+.monthTitle {
+  font: 800 var(--fs-xl) / 1.1 var(--font-display);
+  color: var(--ink);
+}
+.monthSub {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink);
+  opacity: 0.85;
+}
+.monthSub b {
+  color: var(--deep);
+  font-weight: 800;
+}
+.monthBarRow {
+  margin-top: 6px;
+}
+.monthMedal {
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}

@@ -1,0 +1,461 @@
+/* Phone call: a flat deep-Soča screen (no gradients), white type, chunky round buttons. */
+.screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: var(--snow);
+}
+.dark {
+  background: var(--soca-deep);
+  color: #fff;
+}
+
+/* ───── shared top: who is calling ───── */
+.callTop {
+  padding: calc(var(--safe-top) + 34px) var(--s5) 0;
+  text-align: center;
+  flex: none;
+}
+.kicker {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: var(--soca-shadow);
+  color: var(--soca-light);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.callName {
+  margin-top: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-3xl);
+  line-height: 1.1;
+  color: #fff;
+}
+.role,
+.timer {
+  margin-top: 4px;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--soca-light);
+}
+.timer {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───── ringing ───── */
+.ringing {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ringStage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.ripple {
+  position: absolute;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  background: var(--soca);
+}
+.portrait {
+  display: block;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 0 6px #fff, 0 10px 0 6px var(--soca-shadow);
+  background: #fff;
+}
+.portrait > div {
+  border-radius: 0 !important;
+}
+.topic {
+  margin: 0 var(--s5);
+  padding: 14px 18px;
+  border-radius: var(--r-xl);
+  background: var(--soca-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+}
+.topic b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-lg);
+}
+.topic span {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--soca-light);
+}
+.ringButtons {
+  display: flex;
+  justify-content: space-around;
+  padding: 30px var(--s6) calc(var(--safe-bottom) + 34px);
+}
+.ringBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: var(--fs-md);
+}
+.round {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.round:active {
+  transform: translateY(5px);
+}
+.accept {
+  background: var(--alpine);
+  box-shadow: 0 6px 0 var(--alpine-shadow);
+}
+.accept:active {
+  box-shadow: 0 1px 0 var(--alpine-shadow);
+}
+.decline {
+  background: var(--poppy);
+  box-shadow: 0 6px 0 var(--poppy-shadow);
+}
+.decline:active {
+  box-shadow: 0 1px 0 var(--poppy-shadow);
+}
+
+/* ───── in the call ───── */
+.portraitWrap {
+  position: relative;
+  margin: 26px auto 0;
+  flex: none;
+}
+.bars {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  box-shadow: 0 3px 0 var(--soca-shadow);
+}
+.huh {
+  position: absolute;
+  right: -14px;
+  top: -6px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 5px 0 var(--gold-shadow);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 58px;
+  text-align: center;
+}
+
+.captionArea {
+  flex: 1;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px var(--s5) 24px;
+}
+/* while the reply sheet is up, the caption sits right under the caller, above the sheet */
+.captionTop {
+  align-items: flex-start;
+}
+.bubble {
+  position: relative;
+  max-width: 100%;
+  padding: 14px 20px;
+  border-radius: var(--r-xl);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 0 var(--soca-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.bubble::before {
+  /* the tail points up at the caller */
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  margin-left: -10px;
+  border: 10px solid transparent;
+  border-top: 0;
+  border-bottom-color: #fff;
+}
+/* "Kaj?": a solid gold bubble, the same gold as the "?" badge (never translucent over the teal) */
+.bubbleHuh {
+  background: var(--gold);
+  box-shadow: 0 4px 0 var(--gold-shadow);
+}
+.bubbleHuh::before {
+  border-bottom-color: var(--gold);
+}
+.bubbleHuh .bubbleEn {
+  color: var(--ink);
+}
+.endCard {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+.endCard span {
+  flex: 1;
+  padding: 12px 6px;
+  border-radius: var(--r-lg);
+  background: var(--soca-shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--soca-light);
+}
+.endCard b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-2xl);
+  color: #fff;
+}
+.bubbleMine {
+  background: var(--alpine-light);
+  box-shadow: 0 4px 0 var(--alpine-shadow);
+}
+.bubbleMine::before {
+  display: none;
+}
+.youTag {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--alpine-shadow);
+}
+.bubbleSl {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+}
+.bubbleEn {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.bubbleHint {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--soca-shadow);
+}
+
+/* ───── reply sheet ───── */
+.sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 18px var(--s5) calc(var(--safe-bottom) + 22px);
+  border-radius: 28px 28px 0 0;
+  background: #fff;
+  color: var(--ink);
+}
+.prompt {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.option {
+  min-height: 56px;
+  padding: 12px 16px;
+  border-radius: var(--r-lg);
+  border: 2px solid var(--line);
+  box-shadow: 0 4px 0 var(--line);
+  background: #fff;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-lg);
+  color: var(--ink);
+  text-align: left;
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.option:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+}
+.option:disabled {
+  cursor: default;
+}
+.optionOff {
+  color: var(--ink-faint);
+  background: #f4f6f6;
+  border-style: dashed;
+  box-shadow: none;
+  transform: translateY(4px);
+}
+
+/* ───── footer: hang up / continue ───── */
+.footer {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  padding: 0 var(--s5) calc(var(--safe-bottom) + 30px);
+}
+.hangup {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--poppy);
+  box-shadow: 0 5px 0 var(--poppy-shadow);
+}
+.hangup:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--poppy-shadow);
+}
+.endBox {
+  width: 100%;
+}
+
+/* ───── transcript ───── */
+.transcript {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: var(--snow);
+  display: flex;
+  flex-direction: column;
+}
+.tHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--safe-top) + 16px) var(--s4) 10px;
+}
+.tClose {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+}
+.tTitle {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.tLines {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px var(--s5) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tKicker {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--soca-shadow);
+}
+.tHeading {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--fs-2xl);
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.tLine {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  text-align: left;
+}
+.tLineYou {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.tYou {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--alpine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tBubble {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: #fff;
+  max-width: 78%;
+}
+.tLineYou .tBubble {
+  background: var(--alpine-light);
+  border-color: var(--alpine-light);
+}
+.tLineOn .tBubble {
+  border-color: var(--soca);
+}
+.tWho {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.tSl {
+  font-size: var(--fs-md);
+  font-weight: 800;
+  color: var(--ink);
+}
+.tEn {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-soft);
+}

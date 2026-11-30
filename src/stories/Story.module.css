@@ -1,0 +1,545 @@
+.screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--snow);
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: calc(var(--safe-top) + 24px) var(--s4) 10px;
+}
+.close {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  border-radius: var(--r-sm);
+  flex-shrink: 0;
+}
+.bar {
+  flex: 1;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--s2) var(--s5) var(--s8);
+  scrollbar-width: none;
+}
+.scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ───── cover ───── */
+.cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: var(--s6);
+}
+.coverArt {
+  width: 100%;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  height: 150px;
+}
+.coverArt img,
+.coverArt svg {
+  height: 100%;
+  object-fit: cover;
+}
+.coverCast {
+  margin-top: -112px;
+  margin-bottom: 8px;
+  position: relative;
+}
+.kicker {
+  margin-top: var(--s2);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--soca-shadow);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+
+/* ───── the story flow ───── */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.sl {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.en {
+  display: block;
+  overflow: hidden;
+  margin-top: 4px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.note {
+  display: block;
+  margin-top: var(--s2);
+  padding: 8px 10px;
+  border-radius: var(--r-sm);
+  background: var(--gold-light);
+  color: var(--gold-deep);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.4;
+}
+.lineText {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.replay {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--sea-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.narrator {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-start;
+  padding: 0 2px;
+}
+.narrator .sl {
+  font-weight: 600;
+}
+
+.castRow {
+  display: flex;
+  gap: var(--s2);
+  align-items: flex-end;
+}
+/* the speaker's head tile (characters/HeadAvatar): its expression follows the line's mood */
+.avatar {
+  flex: none;
+  position: relative;
+  margin-bottom: 2px;
+}
+.bubbleCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+  align-items: flex-start;
+}
+.name {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-soft);
+  padding-left: 4px;
+}
+.bubble {
+  display: flex;
+  gap: var(--s2);
+  align-items: flex-start;
+  max-width: 100%;
+  padding: 10px 14px 10px 10px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+}
+
+.youRow {
+  display: flex;
+  justify-content: flex-end;
+}
+.youBubble {
+  padding: 10px 14px;
+  border-radius: 18px 18px 6px 18px;
+  background: var(--soca-mist);
+  border-color: var(--soca-light);
+  max-width: 85%;
+}
+.youBubble .sl {
+  color: var(--soca-deep);
+}
+
+/* ───── challenges ───── */
+.challenge {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s4);
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  background: #fff;
+}
+.dim {
+  opacity: 0.5;
+}
+.challengeKicker {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soca-shadow);
+}
+.challengeQ {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: -4px;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.choice {
+  position: relative;
+  min-height: 50px;
+  padding: 11px 14px;
+  text-align: left;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--r-md);
+  background: #fff;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+  transition: transform 0.06s;
+}
+.choice:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  margin-bottom: 2px;
+}
+.choiceRight {
+  background: var(--alpine-light);
+  border-color: var(--alpine);
+  color: #1b7a3b;
+}
+.choiceWrong {
+  background: var(--poppy-light);
+  border-color: var(--poppy);
+  color: var(--poppy-shadow);
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+
+.blank {
+  display: inline-block;
+  width: 72px;
+  height: 1em;
+  margin: 0 4px;
+  border-bottom: 3px solid var(--line-strong);
+  vertical-align: -3px;
+}
+
+.wordBank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.word {
+  min-height: 46px;
+  padding: 8px 16px;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--r-sm);
+  background: #fff;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.pairsDone {
+  border-color: var(--alpine-light);
+}
+.learned {
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--alpine-light);
+  color: #1b7a3b;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.learned b {
+  font-weight: 800;
+}
+
+.footer {
+  padding: var(--s4) var(--s5) calc(var(--safe-bottom) + var(--s5));
+  border-top: 2px solid var(--line);
+  background: var(--snow);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+/* after a solved question: green feedback strip with the explanation, like the lesson feedback sheet */
+.footerRight {
+  background: var(--alpine-light);
+  border-top-color: transparent;
+}
+.explain {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  overflow: hidden;
+}
+.explainBadge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.explainText {
+  margin: 0 0 var(--s4);
+  padding-top: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #1b7a3b;
+}
+.explainText b {
+  font-weight: 900;
+}
+
+/* ───── the question ladder ───── */
+.qHead {
+  display: flex;
+  gap: var(--s3);
+  align-items: center;
+}
+.qHead .avatar {
+  margin-bottom: 0;
+}
+.qText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.qText .challengeQ {
+  margin-top: 0;
+}
+
+.narrBubble {
+  border-radius: 18px;
+  background: var(--paper);
+}
+.bubbleRight {
+  border-color: var(--alpine);
+  background: var(--alpine-light);
+}
+.bubbleBad {
+  border-color: var(--poppy);
+  background: var(--poppy-light);
+}
+
+/* true / false: two big chunky cards */
+.tfRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+.tfCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 124px;
+  border: 2px solid var(--line);
+  border-bottom-width: 5px;
+  border-radius: var(--r-lg);
+  background: #fff;
+  transition: transform 0.06s, opacity 0.2s;
+}
+.tfCard:active:not(:disabled) {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.tfLabel {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--ink);
+}
+.tfRight {
+  background: var(--alpine-light);
+  border-color: var(--alpine);
+}
+.tfRight .tfLabel {
+  color: #1b7a3b;
+}
+.tfBad {
+  background: var(--poppy-light);
+  border-color: var(--poppy);
+  opacity: 0.55;
+}
+.tfBad .tfLabel {
+  color: var(--poppy-shadow);
+  text-decoration: line-through;
+}
+.tfFaded {
+  opacity: 0.35;
+}
+
+/* chunk: the line made of tappable pieces */
+.chunks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chunk {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px solid var(--soca-light);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  background: #fff;
+  font-size: var(--fs-md);
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.chunk:active:not(:disabled) {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+.chunkRight {
+  background: var(--alpine-light);
+  border-color: var(--alpine);
+  color: #1b7a3b;
+}
+.chunkBad {
+  background: var(--poppy-light);
+  border-color: var(--poppy);
+  color: var(--poppy-shadow);
+  opacity: 0.6;
+}
+.chunk:disabled:not(.chunkRight):not(.chunkBad) {
+  border-color: var(--line);
+  color: var(--ink-soft);
+}
+
+.blankWide {
+  width: 96px;
+}
+
+/* hear: tiles fill the speech bubble */
+.hearBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+  flex: 1;
+}
+.hearRow {
+  display: flex;
+  gap: var(--s3);
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1;
+}
+.hearRow .hearSlots {
+  flex: 1;
+  min-width: 0;
+}
+.hearPlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.hearBtn {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--soca);
+  box-shadow: 0 4px 0 var(--soca-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+.hearBtn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--soca-shadow);
+}
+.hearSlow {
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: var(--sea-light);
+  color: var(--soca-deep);
+  font-size: var(--fs-sm);
+  font-weight: 800;
+}
+.hearSlots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 44px;
+  align-items: flex-end;
+}
+.hearBlank {
+  width: 44px;
+  height: 30px;
+  border-bottom: 3px solid var(--line-strong);
+}
+.hearTile {
+  min-height: 42px;
+  padding: 6px 12px;
+}
+.wordGhost {
+  background: var(--line);
+  border-color: var(--line);
+  color: transparent;
+}
+.hearActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.cantListen {
+  min-height: 44px;
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}

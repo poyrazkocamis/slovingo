@@ -1,0 +1,177 @@
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  flex: none;
+  margin: 0 auto;
+}
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 375px;
+  height: 270px;
+  transform-origin: 0 0;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.host {
+  position: absolute;
+  left: 101px;
+  top: 50px;
+}
+
+.lampText {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.deskName {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  fill: #fff;
+}
+
+/* mixer meters: LEDs dim at rest, pumping while on air */
+.meter rect {
+  opacity: 0.25;
+}
+.meter .led0,
+.meter .led1 {
+  opacity: 0.85;
+}
+.meterOn rect {
+  animation: led 0.62s steps(1) infinite;
+  animation-delay: inherit;
+}
+.meterOn .led0 {
+  animation: none;
+}
+.meterOn .led1 {
+  animation-duration: 0.41s;
+}
+.meterOn .led2 {
+  animation-duration: 0.53s;
+}
+.meterOn .led3 {
+  animation-duration: 0.77s;
+}
+.meterOn .led4 {
+  animation-duration: 1.3s;
+}
+@keyframes led {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+/* guest bubble, top left: a round face with a little tail and bouncing bars */
+.guest {
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  width: 132px;
+  height: 92px;
+  transform-origin: 40px 46px;
+}
+.bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 4px 0 #9fe3dd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.face {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: block;
+}
+.tail {
+  position: absolute;
+  left: 62px;
+  top: 64px;
+  width: 22px;
+  height: 22px;
+  background: #fff;
+  border-radius: 0 0 14px 0;
+  transform: rotate(-12deg);
+  box-shadow: 3px 4px 0 #9fe3dd;
+  z-index: -1;
+}
+.bars {
+  position: absolute;
+  left: 92px;
+  top: 28px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 7px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  box-shadow: 0 3px 0 #9fe3dd;
+}
+.bars i {
+  display: block;
+  width: 6px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--soca);
+  transition: height 0.2s;
+}
+.barsOn i {
+  animation: bar 0.5s ease-in-out infinite alternate;
+}
+.barsOn i:nth-child(2) {
+  animation-delay: -0.22s;
+  animation-duration: 0.38s;
+}
+.barsOn i:nth-child(3) {
+  animation-delay: -0.4s;
+  animation-duration: 0.57s;
+}
+/* the same bars inline (under the title while playing): no pill, taller */
+.plain {
+  position: static;
+  height: 26px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.plain i {
+  width: 7px;
+}
+
+@keyframes bar {
+  from {
+    height: 6px;
+  }
+  to {
+    height: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barsOn i,
+  .meterOn rect {
+    animation: none;
+  }
+}

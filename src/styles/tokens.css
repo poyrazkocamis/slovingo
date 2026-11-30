@@ -1,0 +1,137 @@
+/*
+ * Slovingo design tokens.
+ * Palette inspired by Slovenia's landscape. Every colour has base / shadow / highlight tones.
+ */
+:root {
+  /* Soča turquoise: primary */
+  --soca: #12b3ae;
+  --soca-shadow: #0a8783;
+  --soca-deep: #06615e;
+  --soca-light: #c6f1ee;
+  --soca-mist: #e9f8f7;
+
+  /* Alpine green: correct / success */
+  --alpine: #3cc062;
+  --alpine-shadow: #24934a;
+  --alpine-light: #d4f5dc;
+
+  /* Zlatorog gold: XP, rewards */
+  --gold: #ffbd2e;
+  --gold-shadow: #e0930a;
+  --gold-deep: #a86800;
+  --gold-light: #fff0c4;
+
+  /* Legendary: a deeper, warmer gold on a dark night (the Julian Alps after sunset) */
+  --legend: #f2a20c;
+  --legend-shadow: #a86200;
+  --legend-cream: #fff3d1;
+  --night: #1d1a15;
+  --night-2: #29241c;
+  --night-3: #3a3226;
+  --night-ink: #f4ead6;
+  --night-soft: #b9ac94;
+
+  /* Friendly red: errors, hearts */
+  --poppy: #ff5c5c;
+  --poppy-shadow: #d93b3f;
+  --poppy-light: #ffe2e0;
+
+  /* Piran sea blue: secondary accent */
+  --sea: #3a8ef0;
+  --sea-shadow: #2568c4;
+  --sea-light: #dbeafe;
+
+  /* Ember: streak flame */
+  --ember: #ff8a1f;
+  --ember-shadow: #d9650a;
+  --ember-light: #ffe6cc;
+
+  /* Radio studio: warm beech desk and slate gear */
+  --wood: #e9a868;
+  --wood-shadow: #c7834a;
+  --wood-light: #f7cf9c;
+  --slate: #3b4649;
+  --slate-shadow: #262f31;
+  --slate-light: #5b6a6e;
+
+  /*
+   * Unit colours: one per unit on the map (sticky header, nodes, popovers, guidebook).
+   * Each has base / shadow (3D edge) / light (bonus-node face) / ink (text on base).
+   * Ink is white on the deep ones and a dark tone of the same hue on the bright ones,
+   * so text on every unit is at least 4.5:1 (checked in src/content/unitColors.test.ts).
+   */
+  --unit-soca: #12b3ae; /* Soča river */
+  --unit-soca-shadow: #0a8783;
+  --unit-soca-light: #c6f1ee;
+  --unit-soca-ink: #043b39;
+  --unit-gold: #ffbd2e; /* Zlatorog's horns */
+  --unit-gold-shadow: #e0930a;
+  --unit-gold-light: #fff0c4;
+  --unit-gold-ink: #5c3a00;
+  --unit-sea: #2370d6; /* Adriatic off Piran */
+  --unit-sea-shadow: #1a55a6;
+  --unit-sea-light: #dbeafe;
+  --unit-sea-ink: #ffffff;
+  --unit-alpine: #3cc062; /* alpine pasture */
+  --unit-alpine-shadow: #24934a;
+  --unit-alpine-light: #d4f5dc;
+  --unit-alpine-ink: #0b3d1c;
+  --unit-gentian: #7a44d4; /* Triglav gentian (svišč), the alpine flower; not red, so it never reads as an error */
+  --unit-gentian-shadow: #5a2fa8;
+  --unit-gentian-light: #ece3fc;
+  --unit-gentian-ink: #ffffff;
+  --unit-terracotta: #ff8a2a; /* Piran's roof tiles */
+  --unit-terracotta-shadow: #d9650a;
+  --unit-terracotta-light: #ffe6cc;
+  --unit-terracotta-ink: #4a1d00;
+  --unit-teran: #c4306a; /* Teran wine from the Karst */
+  --unit-teran-shadow: #92204d;
+  --unit-teran-light: #fbdbe7;
+  --unit-teran-ink: #ffffff;
+  --unit-meadow: #a3d12e; /* Pohorje meadows in May */
+  --unit-meadow-shadow: #78a312;
+  --unit-meadow-light: #eef8cf;
+  --unit-meadow-ink: #2a4a05;
+
+  /* Triglav snow & ink */
+  --snow: #ffffff;
+  --paper: #ffffff;
+  --line: #e3e7e8;
+  --line-strong: #cfd6d8;
+  --ink: #3b4649;
+  --ink-soft: #67767a; /* 4.7:1 on white: readable secondary text */
+  --ink-faint: #afb9bb;
+
+  /* Typography */
+  --font: 'Nunito', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-display: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  --fs-xs: 13px;
+  --fs-sm: 15px;
+  --fs-md: 17px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 30px;
+  --fs-3xl: 38px;
+
+  /* Shape */
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+  --edge: 4px; /* chunky 3D bottom edge */
+
+  /* Spacing */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+
+  --app-width: 430px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

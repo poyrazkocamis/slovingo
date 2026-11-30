@@ -1,0 +1,139 @@
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--safe-top) + 14px) var(--s4) 10px;
+  border-bottom: 2px solid var(--line);
+  background: var(--snow);
+}
+.back {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.topTitle {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+.scroll {
+  padding: var(--s5) var(--s5) 0;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+  border-radius: var(--r-xl);
+  padding: var(--s5) var(--s3) 0 var(--s5);
+  color: #fff;
+  overflow: hidden;
+  margin-bottom: var(--s6);
+}
+.heroText {
+  flex: 1;
+  padding-bottom: var(--s5);
+}
+.kicker {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 4px 0 6px;
+}
+.desc {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+.heroArt {
+  flex: none;
+  margin-bottom: -6px;
+}
+
+.section {
+  font-family: var(--font-display);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: var(--s6) 0 var(--s3);
+}
+
+.phrases {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+.phrase {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+}
+.avatar {
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--soca-mist);
+  overflow: hidden;
+}
+.avatar > * {
+  position: absolute;
+  left: 50%;
+  top: 2px;
+  transform: translateX(-50%);
+}
+.bubble {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 14px 10px 10px;
+  border: 2px solid var(--line);
+  border-radius: 18px 18px 18px 6px;
+  background: #fff;
+}
+.bubbleTop {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.sl {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--ink);
+}
+.en {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--ink-soft);
+  padding-left: 2px;
+}
+
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+.card {
+  border: 2px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: var(--s5) var(--s4);
+  background: #fff;
+}
+.infoCard {
+  border-color: var(--gold-light);
+  background: #fffcf3;
+}

@@ -1,0 +1,346 @@
+.wrap {
+  padding: var(--s4) var(--s4) var(--s8);
+}
+.hero {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s3);
+  background: var(--soca);
+  border-radius: var(--r-xl);
+  padding: var(--s3) var(--s4) var(--s4);
+  box-shadow: 0 6px 0 var(--soca-shadow);
+  color: #fff;
+  overflow: hidden;
+  position: relative;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  left: -30px;
+  bottom: -40px;
+  width: 210px;
+  height: 120px;
+  border-radius: 50%;
+  background: #2cc1bc;
+}
+.stage {
+  position: relative;
+  flex-shrink: 0;
+  width: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stage > div:first-child {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -26px;
+}
+.podium {
+  width: 120px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--soca-shadow);
+}
+.who {
+  position: relative;
+  flex: 1;
+  padding-bottom: var(--s2);
+}
+.who h1 {
+  font-size: var(--fs-xl);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.who p {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  opacity: 0.9;
+  margin: 4px 0 var(--s3);
+}
+.level {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lvlBadge {
+  background: var(--gold);
+  color: #6b3f00;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  white-space: nowrap;
+}
+.lvlNum {
+  font-size: 11px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  white-space: nowrap;
+}
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+  margin-top: var(--s5);
+}
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-md);
+  padding: var(--s3);
+}
+.stat div {
+  display: flex;
+  flex-direction: column;
+}
+.stat b {
+  font-size: var(--fs-lg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.stat span {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.chestRow {
+  margin-top: var(--s3);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  background: var(--gold-light);
+  border: 2px solid #ffd97a;
+  border-bottom-width: 4px;
+  border-radius: var(--r-md);
+  padding: var(--s3);
+  text-align: left;
+}
+.chestRow span {
+  display: flex;
+  flex-direction: column;
+}
+.chestRow b {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--gold-deep);
+}
+.chestRow em {
+  font-style: normal;
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--gold-shadow);
+}
+.section {
+  font-size: var(--fs-lg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  margin: var(--s6) 0 var(--s3);
+}
+.wardrobe {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+}
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--r-md);
+  padding: var(--s3) 4px var(--s2);
+  text-align: center;
+}
+.item:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+.item b {
+  font-size: 13px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.item span {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+.itemOn {
+  border-color: var(--soca);
+  background: var(--soca-mist);
+}
+.itemOn span {
+  color: var(--soca-shadow);
+}
+.itemLocked b {
+  color: var(--ink-faint);
+}
+.swatch {
+  position: relative;
+  height: 66px;
+  display: flex;
+  align-items: center;
+}
+.lock {
+  position: absolute;
+  right: -4px;
+  bottom: 0;
+}
+.settings {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.rowBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  min-height: 58px;
+  border-bottom: 2px solid var(--paper);
+  text-align: left;
+  font-weight: 800;
+  font-size: var(--fs-md);
+}
+.rowBtn:last-child {
+  border-bottom: 0;
+}
+.rowBtn > span:nth-child(2) {
+  flex: 1;
+}
+.rowBtn em {
+  font-style: normal;
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+.toggle {
+  width: 50px;
+  height: 30px;
+  border-radius: var(--r-pill);
+  background: var(--line-strong);
+  padding: 3px;
+  display: flex;
+  transition: background 0.2s;
+}
+.toggleOn {
+  background: var(--alpine);
+}
+.knob {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+}
+.note {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--ink-soft);
+  padding: 0 var(--s4) var(--s3);
+  border-bottom: 2px solid var(--paper);
+}
+.danger {
+  margin-top: var(--s5);
+}
+.confirm {
+  background: var(--poppy-light);
+  border-radius: var(--r-lg);
+  padding: var(--s4);
+  font-weight: 800;
+  color: var(--poppy-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+.confirmBtns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+.version {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin-top: var(--s4);
+}
+
+/* achievements + medallions */
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.more {
+  border: 0;
+  background: none;
+  font: 800 var(--fs-sm) var(--font);
+  color: var(--soca-shadow);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  padding: 4px 0;
+}
+.achievements {
+  background: #fff;
+  border: 2px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.medals {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--r-lg);
+  padding: var(--s3) var(--s4);
+  font-family: var(--font);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.medalRow {
+  display: flex;
+  gap: var(--s3);
+}
+.medalItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.medalItem em,
+.medalEmpty em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.medalEmpty {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.medalEmpty > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.medalEmpty em {
+  font-size: var(--fs-sm);
+}

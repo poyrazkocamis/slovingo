@@ -1,0 +1,41 @@
+.card {
+  --bg: #fff;
+  --bd: var(--line);
+  background: var(--bg);
+  border: 2px solid var(--bd);
+  border-bottom-width: 4px;
+  border-radius: var(--r-lg);
+  padding: var(--s4);
+}
+
+.pressable {
+  cursor: pointer;
+}
+.pressable:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+  margin-bottom: 2px;
+}
+
+.white {
+}
+.soca {
+  --bg: var(--soca-mist);
+  --bd: var(--soca-light);
+}
+.gold {
+  --bg: var(--gold-light);
+  --bd: #ffd97a;
+}
+.alpine {
+  --bg: var(--alpine-light);
+  --bd: #a6e6b8;
+}
+.poppy {
+  --bg: var(--poppy-light);
+  --bd: #ffbab6;
+}
+.sea {
+  --bg: var(--sea-light);
+  --bd: #b4d3fb;
+}
