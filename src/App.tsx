@@ -40,6 +40,7 @@ import { useGame } from './store/game';
 import { dueWords, weakestWords } from './lib/srs';
 import { GoalSheet, HeartsSheet, StreakSheet } from './components/Sheets';
 import { ReminderBanner, type WelcomeBack } from './components/ReminderBanner';
+import { LessonLaunchOverlay } from './components/LessonLaunch';
 
 type Sheet = 'streak' | 'goal' | 'hearts' | null;
 const TABS = ['', 'home', 'practice', 'quests', 'league', 'profile'];
@@ -210,6 +211,7 @@ export default function App() {
   return (
     <div className="app-frame">
       {content}
+      <LessonLaunchOverlay />
       <AnimatePresence>
         {/* week-end league result: only over the tab screens, never mid-lesson */}
         {leagueResult && onboarded && TABS.includes(path) && <LeagueWeekEnd key="league-weekend" result={leagueResult} onClose={() => useGame.getState().dismissLeagueResult()} />}

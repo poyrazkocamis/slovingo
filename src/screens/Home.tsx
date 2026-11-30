@@ -17,6 +17,7 @@ import { CAST, MASCOT_NAME, type CastId } from '../characters/names';
 import { BookGlyph, ControllerGlyph, HeadphonesGlyph, PhoneGlyph } from '../stories/glyphs';
 import { LESSON_BY_ID } from '../content/units';
 import { SECTIONS } from '../content/sections';
+import { launchLesson } from '../components/LessonLaunch';
 import { navigate } from '../lib/router';
 import { sfx } from '../lib/sound';
 import { dayKey } from '../lib/date';
@@ -377,6 +378,7 @@ function Node({ n, pal, onTap, progress = 0 }: { n: MapNode; pal: UnitPalette; o
   return (
     <motion.button
       className={`${s.node} ${n.kind === 'chest' ? s.chestNode : ''}`}
+      data-node={n.id}
       style={{ background: edge }}
       onClick={(e) => {
         e.stopPropagation();
@@ -402,7 +404,7 @@ function Node({ n, pal, onTap, progress = 0 }: { n: MapNode; pal: UnitPalette; o
           />
         </svg>
       )}
-      <span className={s.nodeFace} style={{ background: face }}>
+      <span className={s.nodeFace} style={{ background: face }} data-face>
         {icon}
       </span>
       {done && (
@@ -436,7 +438,7 @@ function Popover({ n, pal, x }: { n: MapNode; pal: UnitPalette; x: number }) {
     if (!locked)
       action = (
         <>
-          <Button block variant="white" style={{ ['--text' as string]: label }} onClick={() => navigate(`/lesson/${n.id}`)}>
+          <Button block variant="white" style={{ ['--text' as string]: label }} onClick={() => launchLesson(`/lesson/${n.id}`, { from: document.querySelector(`[data-node="${n.id}"]`), color: base, ink })}>
             {n.status === 'current' || rec?.skipped ? 'Start  +10 XP' : 'Practise  +10 XP'}
           </Button>
           {rec && canLegendary(n.lesson) && (
