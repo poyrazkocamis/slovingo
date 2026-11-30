@@ -53,8 +53,8 @@ export default function Welcome({ onStart, onSignIn }: { onStart: () => void; on
 
         <div className={s.stage}>
           {/* Zlatko climbs up from behind the peaks */}
-          <motion.div className={s.mascot} initial={{ y: 170 }} animate={{ y: 0 }} transition={{ delay: 0.15, type: 'spring', stiffness: 150, damping: 13 }}>
-            <Zlatko state="happy" size={short ? 160 : 190} cosmetic="scarf-poppy" />
+          <motion.div className={s.mascot} initial={{ y: 220 }} animate={{ y: 0 }} transition={{ delay: 0.15, type: 'spring', stiffness: 150, damping: 13 }}>
+            <Zlatko state="happy" size={short ? 160 : 240} cosmetic="scarf-poppy" />
           </motion.div>
           <svg className={s.peaks} viewBox="0 0 375 150" preserveAspectRatio="none" aria-hidden>
             {/* back range */}

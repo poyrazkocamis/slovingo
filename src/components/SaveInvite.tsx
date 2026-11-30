@@ -23,7 +23,7 @@ export function SaveInviteSheet() {
         <div>
           <h2 className={s.title}>Save your progress</h2>
           <p className={s.text}>
-            Your first <b>{xp} XP</b> live only on this phone. Sign in with your email to keep them safe and join the weekly league.
+            Your <b>{xp} XP</b> live only on this phone. Sign in with your email to keep them safe and join the weekly league.
           </p>
         </div>
       </div>

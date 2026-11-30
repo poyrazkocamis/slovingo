@@ -14,7 +14,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: calc(var(--safe-top) + 44px);
+  padding-top: calc(var(--safe-top) + clamp(26px, 9vh, 88px));
   overflow: hidden;
 }
 .sun {
@@ -30,14 +30,14 @@
   height: auto;
 }
 .cloudA {
-  width: 96px;
-  top: calc(var(--safe-top) + 18px);
-  left: 18px;
+  width: 92px;
+  top: 40%;
+  left: -18px;
 }
 .cloudB {
   width: 72px;
-  top: calc(var(--safe-top) + 150px);
-  right: 14px;
+  top: 31%;
+  right: 12px;
   opacity: 0.9;
 }
 .brand {
@@ -75,8 +75,8 @@
 .mascot {
   position: absolute;
   left: 50%;
-  bottom: 52px;
-  margin-left: -95px;
+  bottom: 78px;
+  margin-left: -120px;
   z-index: 1;
 }
 .peaks {
@@ -85,7 +85,7 @@
   right: 0;
   bottom: -1px;
   width: 100%;
-  height: 150px;
+  height: 190px;
   z-index: 1;
 }
 .panel {
@@ -117,10 +117,10 @@
     font-size: 48px;
   }
   .mascot {
-    bottom: 40px;
+    bottom: 52px;
     margin-left: -80px;
   }
   .peaks {
-    height: 120px;
+    height: 130px;
   }
 }

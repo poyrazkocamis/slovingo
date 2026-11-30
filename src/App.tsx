@@ -45,6 +45,7 @@ import { dueWords, weakestWords } from './lib/srs';
 import { GoalSheet, HeartsSheet, StreakSheet } from './components/Sheets';
 import { ReminderBanner, type WelcomeBack } from './components/ReminderBanner';
 import { LessonLaunchOverlay } from './components/LessonLaunch';
+import { shouldPrimeNotifications } from './components/NotifyPrimer';
 
 type Sheet = 'streak' | 'goal' | 'hearts' | null;
 const TABS = ['', 'home', 'practice', 'quests', 'league', 'profile'];
@@ -95,7 +96,9 @@ export default function App() {
   const userId = useAccount((a) => a.userId);
   const inviteSeen = useAccount((a) => a.inviteSeen);
   const lessonCount = useGame((g) => Object.keys(g.lessons).length);
-  // re-evaluated on every save change (xp, lessons) through the subscriptions above
+  // the notification primer comes first on the map; the save invite waits for it
+  const priming = useGame((g) => shouldPrimeNotifications(g));
+  // needsWelcome() reads the save: re-render when XP changes (lessons are subscribed just above)
   useGame((g) => g.xpTotal);
   // "Get started" on the welcome screen when already onboarded (no progress yet): don't show it again this visit
   const [welcomeDone, setWelcomeDone] = useState(false);
@@ -252,7 +255,7 @@ export default function App() {
       </AnimatePresence>
       <AnimatePresence>
         {/* after the first lesson, once: invite a guest to save their progress (never over the week-end result) */}
-        {!userId && !inviteSeen && onboarded && lessonCount > 0 && !leagueResult && (path === '' || path === 'home') && !sheet && <SaveInviteSheet key="save-invite" />}
+        {!userId && !inviteSeen && onboarded && lessonCount > 0 && !leagueResult && !priming && (path === '' || path === 'home') && !sheet && <SaveInviteSheet key="save-invite" />}
       </AnimatePresence>
       <AnimatePresence>
         {sheet === 'streak' && <StreakSheet key="streak" onClose={() => setSheet(null)} />}

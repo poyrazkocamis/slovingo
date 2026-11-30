@@ -351,6 +351,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--s1);
+  margin-top: var(--s2);
 }
 .deleteLink {
   min-height: 44px;
