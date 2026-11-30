@@ -995,6 +995,9 @@
   text-transform: uppercase;
   transition: transform 0.08s, border-bottom-width 0.08s;
 }
+.micBtn:disabled {
+  opacity: 0.5;
+}
 .micBtn:active:not(:disabled) {
   transform: translateY(3px);
   border-bottom-width: 2px;

@@ -32,7 +32,7 @@ await page.addInitScript((s) => {
     sessionStorage.setItem('seeded', '1');
   }
 }, seed);
-// --fakemic=wrong|right: a fake speech recogniser (headless Chrome has none) so speaking exercises can be tested
+// --fakemic=wrong|right|unavailable|denied: a fake speech recogniser (headless Chrome has none) so speaking exercises can be tested
 if (flags.fakemic)
   await page.addInitScript((mode) => {
     class FakeRec {
@@ -44,6 +44,12 @@ if (flags.fakemic)
       onerror = null;
       onend = null;
       start() {
+        // --fakemic=unavailable / denied: the errors iOS Safari gives (Dictation off or no Slovenian / mic refused)
+        if (mode === 'unavailable' || mode === 'denied')
+          return setTimeout(() => {
+            this.onerror?.({ error: mode === 'denied' ? 'not-allowed' : 'service-not-allowed' });
+            this.onend?.();
+          }, 200);
         setTimeout(() => {
           const said = mode === 'right' ? (window.__ex?.text ?? '') : 'banana banana banana';
           this.onresult?.({ results: [Object.assign([{ transcript: said }], { isFinal: true })] });
@@ -163,7 +169,10 @@ for (let guard = 0; guard < 60; guard++) {
       await page.waitForTimeout(500);
     }
     await shot('speak-final');
-    await page.getByRole('button', { name: /Continue|Got it/ }).click();
+    // a refused microphone leaves the exercise open: skip it like a learner would
+    const cont = page.getByRole('button', { name: /Continue|Got it/ });
+    if (await cont.isVisible().catch(() => false)) await cont.click();
+    else await page.getByRole('button', { name: "Can't speak now" }).click();
     await page.waitForTimeout(450);
     continue;
   }

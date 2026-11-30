@@ -89,6 +89,8 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
   const [queue, setQueue] = useState<Exercise[]>(initial);
   const [pos, setPos] = useState(0);
   const [speakTries, setSpeakTries] = useState(0);
+  // speech recognition reported it can't run here (iPhone: Dictation off / no Slovenian): skip speaking
+  const [speakDead, setSpeakDead] = useState(false);
   useEffect(() => setSpeakTries(0), [pos]);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
@@ -291,8 +293,12 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
 
   /** "Can't speak now": drop the speaking exercises for an hour. */
   const cantSpeak = () => {
-    sfx.tap();
     pauseSpeaking(60);
+    dropSpeaking();
+  };
+  /** Removes this and the remaining speaking exercises from the lesson. */
+  const dropSpeaking = () => {
+    sfx.tap();
     const rest = queue.filter((e, i) => i > pos && e.kind !== 'speak');
     const nextQueue = [...queue.slice(0, pos), ...rest];
     setQueue(nextQueue);
@@ -468,7 +474,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
             {ex.kind === 'say' && <PeekEx ex={ex} />}
             {ex.kind === 'choice' && <ChoiceEx ex={ex} {...exProps} />}
             {ex.kind === 'listen' && <ListenEx ex={ex} {...exProps} />}
-            {ex.kind === 'speak' && <SpeakEx ex={ex} {...exProps} />}
+            {ex.kind === 'speak' && <SpeakEx ex={ex} {...exProps} onUnavailable={() => setSpeakDead(true)} />}
             {ex.kind === 'tiles' && <TilesEx ex={ex} {...exProps} />}
             {ex.kind === 'type' && <TypeEx ex={ex} {...exProps} />}
             {ex.kind === 'dialogue' && <DialogueEx ex={ex} {...exProps} />}
@@ -507,7 +513,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
           </div>
         ) : (
           <div className={s.footerStack}>
-            {ex.kind === 'speak' && !verdict && (
+            {ex.kind === 'speak' && !verdict && !speakDead && (
               <Button block variant="ghost" onClick={cantSpeak}>
                 Can't speak now
               </Button>
@@ -517,9 +523,16 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
                 Can't listen now
               </Button>
             )}
-            <Button block variant="success" disabled={!answer} onClick={check} silent>
-              Check
-            </Button>
+            {ex.kind === 'speak' && speakDead ? (
+              // recognition can't run on this device: move on (speaking is hidden from now on, no heart lost)
+              <Button block onClick={dropSpeaking}>
+                Continue
+              </Button>
+            ) : (
+              <Button block variant="success" disabled={!answer} onClick={check} silent>
+                Check
+              </Button>
+            )}
           </div>
         )}
       </div>

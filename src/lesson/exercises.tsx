@@ -13,7 +13,7 @@ import { CAST } from '../characters/names';
 import { useGame } from '../store/game';
 import s from './Lesson.module.css';
 import { GlossText, plainText } from '../components/Gloss';
-import { listen, type Listening } from '../lib/listen';
+import { listen, type Listening, type ListenError } from '../lib/listen';
 import { useShortScreen } from '../lib/useShortScreen';
 import { matchSpoken } from '../lib/speakMatch';
 
@@ -508,8 +508,21 @@ function MicGlyph({ size = 26 }: { size?: number }) {
   );
 }
 
-export function SpeakEx({ ex, locked, onAnswer, mascot }: ExProps<'speak'>) {
-  const [phase, setPhase] = useState<'ready' | 'listening' | 'nothing' | 'denied' | 'failed'>('ready');
+const IOS = typeof navigator !== 'undefined' && /iP(hone|ad|od)/.test(navigator.userAgent);
+/** What the note under the mic says after a failed try. */
+const MIC_NOTES: Record<'nothing' | 'denied' | 'unavailable' | 'failed', string> = {
+  nothing: "I didn't catch that. Tap and try again.",
+  denied: IOS
+    ? 'Microphone access is off. Allow it in Settings → Apps → Safari → Microphone, then try again.'
+    : 'Microphone access is off. Allow it in your browser’s site settings, then try again.',
+  unavailable: IOS
+    ? 'Your iPhone can’t listen in Slovenian here. Dictation must be on (Settings → General → Keyboard), and Apple doesn’t support Slovenian yet. I’ll skip speaking for now.'
+    : 'This browser can’t recognise Slovenian speech. I’ll skip speaking for now.',
+  failed: "Speech recognition isn't working right now. Tap \"Can't speak now\" to skip.",
+};
+
+export function SpeakEx({ ex, locked, onAnswer, mascot, onUnavailable }: ExProps<'speak'> & { onUnavailable?: () => void }) {
+  const [phase, setPhase] = useState<'ready' | 'listening' | ListenError>('ready');
   const [partial, setPartial] = useState('');
   const [heardWords, setHeardWords] = useState<boolean[] | null>(null);
   const rec = useRef<Listening | null>(null);
@@ -532,7 +545,10 @@ export function SpeakEx({ ex, locked, onAnswer, mascot }: ExProps<'speak'>) {
         setHeardWords(matchSpoken(alts, ex.accepted).words.map((w) => w.ok));
         onAnswer({ kind: 'spoken', alts });
       },
-      onError: (r) => setPhase(r),
+      onError: (r) => {
+        setPhase(r);
+        if (r === 'unavailable') onUnavailable?.();
+      },
     });
   };
 
@@ -551,7 +567,7 @@ export function SpeakEx({ ex, locked, onAnswer, mascot }: ExProps<'speak'>) {
             : <HintText text={ex.text} />}
         </span>
       </PromptRow>
-      <button className={`${s.micBtn} ${phase === 'listening' ? s.micOn : ''}`} onClick={start} disabled={locked} aria-label={phase === 'listening' ? 'Stop' : 'Tap to speak'}>
+      <button className={`${s.micBtn} ${phase === 'listening' ? s.micOn : ''}`} onClick={start} disabled={locked || phase === 'unavailable'} aria-label={phase === 'listening' ? 'Stop' : 'Tap to speak'}>
         {phase === 'listening' ? (
           <span className={s.micBars} aria-hidden>
             {[0, 1, 2, 3, 4].map((i) => (
@@ -566,7 +582,7 @@ export function SpeakEx({ ex, locked, onAnswer, mascot }: ExProps<'speak'>) {
         )}
       </button>
       <p className={s.micNote} aria-live="polite">
-        {phase === 'listening' ? partial || 'Listening…' : phase === 'nothing' ? "I didn't catch that. Tap and try again." : phase === 'denied' ? "Microphone is blocked. Allow it in your browser, or tap \"Can't speak now\"." : phase === 'failed' ? "Speech recognition isn't working right now. Tap \"Can't speak now\" to skip." : ''}
+        {phase === 'listening' ? partial || 'Listening…' : phase === 'ready' ? '' : MIC_NOTES[phase]}
       </p>
     </div>
   );
