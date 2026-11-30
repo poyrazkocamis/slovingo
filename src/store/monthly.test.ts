@@ -105,11 +105,12 @@ describe('monthly challenge in the store', () => {
     at('2026-11-25T12:00:00');
     useGame.setState({ leagueTier: 0, lastLeagueWeek: '2026-11-23', xpByDay: { '2026-11-25': 5000 }, leagueTop3: 1 });
     at('2026-12-01T09:00:00');
-    useGame.getState().settleLeagueWeek();
+    const board = () => [...Array.from({ length: 9 }, (_, i) => ({ userId: `r${i}`, nickname: `R${i}`, xp: 300 - i * 30 })), { userId: 'me', nickname: 'Alex', xp: 5000 }];
+    useGame.getState().settleLeagueWeek(board, { id: 'me', name: 'Alex' });
     expect(useGame.getState().leagueTop3).toBe(2);
     expect(useGame.getState().leagueTier).toBe(1);
     // settling again the same week adds nothing
-    useGame.getState().settleLeagueWeek();
+    useGame.getState().settleLeagueWeek(board, { id: 'me', name: 'Alex' });
     expect(useGame.getState().leagueTop3).toBe(2);
   });
 });

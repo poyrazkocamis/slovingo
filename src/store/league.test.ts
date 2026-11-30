@@ -25,34 +25,41 @@ describe('league tiers in the store', () => {
   });
   afterEach(() => vi.useRealTimers());
 
+  // a ten-player board where 5000 XP is first and 3 XP is last
+  const ME = { id: 'me', name: 'Alex' };
+  const board = (myXp: number) => () => [...Array.from({ length: 9 }, (_, i) => ({ userId: `r${i}`, nickname: `R${i}`, xp: 300 - i * 30 })), { userId: 'me', nickname: 'Alex', xp: myXp }];
+
   it('an old save without league fields keeps working: starts this week, no result', () => {
     useGame.setState({ leagueTier: undefined, lastLeagueWeek: undefined, leagueResult: undefined, xpByDay: { '2026-11-25': 500 } });
-    expect(useGame.getState().settleLeagueWeek()).toBeNull();
+    expect(useGame.getState().settleLeagueWeek(board(500), ME)).toBeNull();
     expect(useGame.getState()).toMatchObject({ leagueTier: 0, lastLeagueWeek: '2026-11-30' });
     expect(useGame.getState().leagueResult ?? null).toBeNull();
   });
 
-  it('a big week promotes on the next open and leaves a result to show', () => {
+  it('a big week promotes once the boards are in and leaves a result to show', () => {
     useGame.setState({ leagueTier: 1, lastLeagueWeek: '2026-11-23', xpByDay: { '2026-11-25': 5000 } });
+    // opening the app alone settles nothing (no board yet, e.g. offline or a guest)
     useGame.getState().hydrateDay();
+    expect(useGame.getState().lastLeagueWeek).toBe('2026-11-23');
+    useGame.getState().settleLeagueWeek(board(5000), ME);
     const g = useGame.getState();
     expect(g.leagueTier).toBe(2);
     expect(g.lastLeagueWeek).toBe('2026-11-30');
     expect(g.leagueResult).toMatchObject({ outcome: 'promoted', rank: 1, fromTier: 1, toTier: 2 });
     // settling again is a no-op, and the result stays until dismissed
-    expect(useGame.getState().settleLeagueWeek()).toBeNull();
+    expect(useGame.getState().settleLeagueWeek(board(5000), ME)).toBeNull();
     expect(useGame.getState().leagueResult).toBeTruthy();
     useGame.getState().dismissLeagueResult();
     expect(useGame.getState().leagueResult).toBeNull();
     expect(useGame.getState().leagueTier).toBe(2);
   });
 
-  it('XP earned after midnight Sunday counts for the new week, after the old one is settled', () => {
+  it('a lesson never settles a week by itself (that needs the real board)', () => {
     useGame.setState({ leagueTier: 2, lastLeagueWeek: '2026-11-23', xpByDay: { '2026-11-24': 3 } });
     useGame.getState().completeLesson({ lessonId: null, correct: 5, total: 5, mistakes: 0, maxCombo: 5, words: [], wordResults: {} } as never);
     const g = useGame.getState();
-    expect(g.leagueTier).toBe(1); // demoted for 3 XP last week
-    expect(g.leagueResult?.outcome).toBe('demoted');
+    expect(g.leagueTier).toBe(2);
+    expect(g.leagueResult ?? null).toBeNull();
     expect(g.xpByDay['2026-11-30']).toBeGreaterThan(0);
   });
 });

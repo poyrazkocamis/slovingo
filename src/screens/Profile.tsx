@@ -17,6 +17,9 @@ import { BellIcon, BookIcon, ChestIcon, FlameIcon, LockIcon, SpeakerIcon, StarIc
 import { ACHIEVEMENTS } from '../lib/achievements';
 import { AchievementRow } from '../components/Achievements';
 import { Medallion, monthIndex, monthName } from '../components/Medallion';
+import { deleteAccount, signOut, useAccount } from '../cloud/account';
+import { SaveCard } from '../components/SaveInvite';
+import { CloudIcon } from '../components/icons';
 import s from './Profile.module.css';
 
 interface Props {
@@ -84,6 +87,8 @@ export default function Profile({ onStreak, onHearts, onXp, onGoal }: Props) {
           <Stat icon={<BookIcon size={28} />} value={words} label="Words learned" />
           <Stat icon={<StarIcon size={28} />} value={lessonsDone} label="Lessons done" />
         </div>
+
+        <AccountSection />
 
         <div className={s.sectionHead}>
           <h2 className={s.section}>Achievements</h2>
@@ -206,6 +211,84 @@ export default function Profile({ onStreak, onHearts, onXp, onGoal }: Props) {
       <BottomNav active="profile" />
       <AnimatePresence>{chest && <ChestModal chestId={chest} onClose={() => setChest(null)} />}</AnimatePresence>
     </div>
+  );
+}
+
+/** Guest: the "Save your progress" card. Signed in: nickname, sync state, sign out, delete account. */
+function AccountSection() {
+  const userId = useAccount((a) => a.userId);
+  const nickname = useAccount((a) => a.nickname);
+  const status = useAccount((a) => a.status);
+  const dirty = useAccount((a) => a.meta.dirty);
+  const [ask, setAsk] = useState<null | 'out' | 'unsynced' | 'delete'>(null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+
+  if (!userId) return <SaveCard />;
+
+  const sync =
+    status === 'syncing' ? 'Saving…' : status === 'offline' ? (dirty ? 'Will sync when online' : 'Offline') : status === 'not-ready' ? 'Cloud not set up yet' : status === 'error' ? 'Sync problem, retrying' : dirty ? 'Saving soon' : 'All saved';
+  const out = async (force: boolean) => {
+    setBusy(true);
+    const r = await signOut(force);
+    setBusy(false);
+    if (r === 'unsynced') setAsk('unsynced');
+    else navigate('/');
+  };
+  const del = async () => {
+    setBusy(true);
+    const r = await deleteAccount();
+    setBusy(false);
+    setAsk(null);
+    setMsg(r === 'ok' ? 'Your account is deleted. Your progress stays on this phone.' : r === 'offline' ? 'You’re offline. Connect and try again.' : 'Couldn’t delete the account. Try again later.');
+  };
+
+  return (
+    <>
+      <h2 className={s.section}>Account</h2>
+      <div className={s.settings} data-testid="profile-account">
+        <button className={s.rowBtn} onClick={() => (sfx.tap(), navigate('/signin/nickname'))}>
+          <CloudIcon size={26} />
+          <span>{nickname ? 'League nickname' : 'Pick a nickname'}</span>
+          <em data-testid="profile-nickname">{nickname ?? 'Not set'}</em>
+        </button>
+        <div className={s.rowBtn} role="status">
+          <span className={`${s.syncDot} ${status === 'idle' && !dirty ? s.syncOk : status === 'syncing' || dirty ? s.syncBusy : s.syncOff}`} aria-hidden />
+          <span>Cloud save</span>
+          <em>{sync}</em>
+        </div>
+        {msg && <p className={s.note}>{msg}</p>}
+      </div>
+      {ask === null && (
+        <div className={s.accountBtns}>
+          <Button size="md" variant="white" block onClick={() => setAsk('out')}>
+            Sign out
+          </Button>
+          <button className={s.deleteLink} onClick={() => (sfx.tap(), setAsk('delete'))}>
+            Delete my account
+          </button>
+        </div>
+      )}
+      {ask && (
+        <div className={s.confirm}>
+          <p>
+            {ask === 'out'
+              ? 'Sign out? Your progress stays safe in your account, and this phone starts fresh.'
+              : ask === 'unsynced'
+                ? 'Some progress hasn’t reached the cloud yet (you seem to be offline). Sign out anyway and lose it on this phone?'
+                : 'Delete your account? This removes your nickname, league scores and cloud save for good. Your progress on this phone stays.'}
+          </p>
+          <div className={s.confirmBtns}>
+            <Button size="md" variant="white" onClick={() => setAsk(null)} disabled={busy}>
+              Cancel
+            </Button>
+            <Button size="md" variant={ask === 'out' ? 'primary' : 'danger'} disabled={busy} onClick={() => void (ask === 'delete' ? del() : out(ask === 'unsynced'))} data-testid="profile-confirm">
+              {busy ? '…' : ask === 'delete' ? 'Delete' : 'Sign out'}
+            </Button>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 

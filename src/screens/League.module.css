@@ -138,3 +138,92 @@
   flex-shrink: 0;
 }
 
+
+/* guest / nickname / not-ready card */
+.join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--s3);
+  background: #fff;
+  border: 2px solid var(--line);
+  border-bottom-width: 4px;
+  border-radius: var(--r-xl);
+  padding: var(--s4) var(--s4) var(--s5);
+}
+.join h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+.join p {
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  line-height: 1.4;
+  max-width: 300px;
+}
+.joinArt {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--s3);
+}
+.joinRows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 10px;
+}
+.ghostRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--soca-mist);
+  border: 2px solid var(--soca-light);
+  border-radius: var(--r-sm);
+  padding: 5px 8px;
+}
+.ghostRow i {
+  display: block;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--soca-light);
+}
+.ghostRow b {
+  display: block;
+  width: 26px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  background: var(--gold-light);
+}
+
+/* loading rows */
+.skeleton .rank {
+  height: 14px;
+}
+.skelDot {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--line);
+  flex: none;
+}
+.skelBar {
+  height: 14px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+}
+.skeleton {
+  animation: skel 1.2s ease-in-out infinite alternate;
+}
+@keyframes skel {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
+  }
+}

@@ -1,6 +1,5 @@
 import { motion } from 'motion/react';
 import { TIERS, zoneFor, rowsAround, type LeagueNudge } from '../lib/league';
-import { useGame } from '../store/game';
 import { Avatar } from '../components/Avatar';
 import { LeagueBadge, RankMedal } from '../components/LeagueArt';
 import s from './LeagueNudge.module.css';
@@ -12,7 +11,6 @@ const ROW_H = 64; // row height incl. gap: how far your row slides when you pass
  * Only shown when it says something (see `leagueNudge`).
  */
 export function LeagueNudgeSlide({ nudge, tier }: { nudge: LeagueNudge; tier: number }) {
-  const myName = useGame((g) => g.name);
   const rows = rowsAround(nudge.rows, 3);
   const moved = nudge.kind === 'movedUp';
   const passedId = moved ? nudge.rows[nudge.rank]?.id : null;
@@ -52,8 +50,8 @@ export function LeagueNudgeSlide({ nudge, tier }: { nudge: LeagueNudge; tier: nu
               transition={slide ? { type: 'spring', stiffness: 260, damping: 18, delay: 0.55 } : { delay: 0.15 + i * 0.06 }}
             >
               <span className={s.rank}>{rank <= 3 ? <RankMedal rank={rank as 1 | 2 | 3} size={28} /> : rank}</span>
-              <Avatar name={r.isYou ? myName || 'You' : r.name} size={38} />
-              <span className={s.name}>{r.isYou ? myName || 'You' : r.name}</span>
+              <Avatar name={r.name} size={38} />
+              <span className={s.name}>{r.name}</span>
               <span className={s.xp}>{r.xp} XP</span>
             </motion.li>
           );

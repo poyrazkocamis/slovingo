@@ -1,7 +1,9 @@
 import { motion } from 'motion/react';
-import { Fragment, useMemo } from 'react';
+import { Fragment, useEffect, useMemo } from 'react';
 import { useGame } from '../store/game';
-import { DEMOTE, PROMOTE, TIERS, canDemote, canPromote, clampTier, daysLeftInWeek, leagueSource, userWeekXp, zoneFor } from '../lib/league';
+import { DEMOTE, MIN_FOR_PROMOTION, PROMOTE, TIERS, canPromote, clampTier, daysLeftInWeek, hasDownZone, hasUpZone, standings, userWeekXp, zoneFor } from '../lib/league';
+import { weekId } from '../lib/date';
+import { fetchBoard, pushWeekly, useAccount } from '../cloud/account';
 import { TopBar } from '../components/ui/TopBar';
 import { BottomNav } from '../components/ui/BottomNav';
 import { Avatar } from '../components/Avatar';
@@ -17,35 +19,20 @@ interface Props {
   onXp?: () => void;
 }
 
+/**
+ * The weekly league: one shared board of real Slovingo learners (Supabase), ranked by this week's XP.
+ * Guests see an invitation instead; there are no simulated rivals.
+ */
 export default function League({ onStreak, onHearts, onXp }: Props) {
-  const xpByDay = useGame((g) => g.xpByDay);
-  const cosmetic = useGame((g) => g.cosmeticEquipped);
-  const myName = useGame((g) => g.name);
+  const userId = useAccount((a) => a.userId);
+  const nickname = useAccount((a) => a.nickname);
   const tier = clampTier(useGame((g) => g.leagueTier));
-  const now = useMemo(() => new Date(), []);
-  const mine = userWeekXp(xpByDay, now);
-  const rows = useMemo(() => leagueSource.standings(mine, now, tier), [mine, now, tier]);
-  const myRank = rows.findIndex((r) => r.isYou) + 1;
-  const myZone = zoneFor(myRank, rows.length, tier);
-  const left = daysLeftInWeek(now);
-  const ahead = myRank > 1 ? rows[myRank - 2] : null;
-  const league = TIERS[tier].name;
+  const left = daysLeftInWeek(new Date());
 
-  const mood = mine === 0 ? 'idle' : myRank === 1 || myZone === 'up' ? 'celebrate' : myZone === 'down' ? 'worried' : 'idle';
-  const line =
-    mine === 0
-      ? 'Finish a lesson to join this week’s race.'
-      : myRank === 1
-        ? 'You’re top of the league! Zlatko is doing a happy hop.'
-        : myZone === 'up'
-          ? 'You’re in the promotion zone. Hold on to it!'
-          : myZone === 'down' && ahead
-            ? `Demotion zone! ${ahead.xp - mine || 1} XP lifts you past ${ahead.name}.`
-            : ahead
-              ? `Only ${Math.max(1, ahead.xp - mine)} XP to overtake ${ahead.name}.`
-              : 'Every lesson counts. Let’s climb!';
-
-  const sub = canPromote(tier) ? `Top ${PROMOTE} move up to the ${TIERS[tier + 1].name} League` : 'The top of the ladder: stay in the top 8';
+  let body;
+  if (!userId) body = <JoinCard tier={tier} />;
+  else if (!nickname) body = <NicknameCard tier={tier} />;
+  else body = <Board tier={tier} me={{ id: userId, name: nickname }} />;
 
   return (
     <div className="screen">
@@ -67,52 +54,176 @@ export default function League({ onStreak, onHearts, onXp }: Props) {
         <div className={s.head}>
           <div>
             <h1 className={s.title} data-testid="league-title">
-              {league} League
+              {TIERS[tier].name} League
             </h1>
             <p className={s.sub}>
-              {sub} · <b>{left} day{left === 1 ? '' : 's'} left</b>
+              Weekly race · <b>{left} day{left === 1 ? '' : 's'} left</b>
             </p>
           </div>
         </div>
+        {body}
+      </div>
+      <BottomNav active="league" />
+    </div>
+  );
+}
 
-        <div className={s.zline}>
-          <Zlatko state={mood} size={70} cosmetic={cosmetic} />
-          <p>{line}</p>
+function JoinCard({ tier }: { tier: number }) {
+  const cosmetic = useGame((g) => g.cosmeticEquipped);
+  return (
+    <motion.div className={s.join} data-testid="league-guest" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }}>
+      <div className={s.joinArt}>
+        <Zlatko state="happy" size={104} cosmetic={cosmetic} />
+        <div className={s.joinRows} aria-hidden>
+          {[0, 1, 2].map((i) => (
+            <motion.span key={i} className={s.ghostRow} initial={{ x: 30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.15 + i * 0.08 }}>
+              <RankMedal rank={(i + 1) as 1 | 2 | 3} size={22} />
+              <i style={{ width: 70 - i * 12 }} />
+              <b />
+            </motion.span>
+          ))}
         </div>
+      </div>
+      <h2>Sign in to join the league</h2>
+      <p>Save your progress and race other Slovingo learners each week in the {TIERS[tier].name} League. Only your nickname is shown.</p>
+      <Button block onClick={() => navigate('/signin')}>
+        Save my progress
+      </Button>
+    </motion.div>
+  );
+}
 
+function NicknameCard({ tier }: { tier: number }) {
+  const cosmetic = useGame((g) => g.cosmeticEquipped);
+  return (
+    <motion.div className={s.join} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
+      <div className={s.joinArt}>
+        <Zlatko state="talking" size={96} cosmetic={cosmetic} />
+      </div>
+      <h2>One last step</h2>
+      <p>Pick a nickname for the {TIERS[tier].name} League board. Your email is never shown.</p>
+      <Button block onClick={() => navigate('/signin/nickname')}>
+        Pick a nickname
+      </Button>
+    </motion.div>
+  );
+}
+
+function Board({ tier, me }: { tier: number; me: { id: string; name: string } }) {
+  const xpByDay = useGame((g) => g.xpByDay);
+  const cosmetic = useGame((g) => g.cosmeticEquipped);
+  const cached = useAccount((a) => a.board);
+  const status = useAccount((a) => a.status);
+  const now = useMemo(() => new Date(), []);
+  const week = weekId(now);
+  const board = cached && cached.week === week ? cached.rows : null;
+
+  useEffect(() => {
+    void pushWeekly().finally(() => fetchBoard());
+  }, []);
+
+  const mine = userWeekXp(xpByDay, now);
+  // you are on the board once you earn XP this week
+  const rows = useMemo(() => (board ? standings(board, mine > 0 || board.some((r) => r.userId === me.id) ? { ...me, xp: mine } : null) : []), [board, mine, me]);
+  const size = rows.length;
+  const myRank = rows.findIndex((r) => r.isYou) + 1;
+  const myZone = myRank ? zoneFor(myRank, size, tier) : '';
+  const ahead = myRank > 1 ? rows[myRank - 2] : null;
+  const others = rows.filter((r) => !r.isYou).length;
+
+  if (status === 'not-ready' && !board) {
+    return (
+      <div className={s.join}>
+        <div className={s.joinArt}>
+          <Zlatko state="sleeping" size={96} cosmetic={cosmetic} />
+        </div>
+        <h2>The league opens soon</h2>
+        <p>The board isn’t set up yet. Your XP still counts on this phone, and you’ll join as soon as it opens.</p>
+      </div>
+    );
+  }
+
+  if (!board) {
+    return (
+      <>
+        <div className={s.zline}>
+          <Zlatko state={status === 'offline' ? 'sleeping' : 'talking'} size={70} cosmetic={cosmetic} />
+          <p>{status === 'offline' || status === 'error' ? 'You’re offline. The board shows up when you’re connected again.' : 'Fetching this week’s board…'}</p>
+        </div>
+        {status !== 'offline' && status !== 'error' && (
+          <ol className={s.list} aria-busy="true">
+            {[0, 1, 2, 3].map((i) => (
+              <li key={i} className={`${s.row} ${s.skeleton}`}>
+                <span className={s.rank} />
+                <span className={s.skelDot} />
+                <span className={s.skelBar} style={{ width: `${55 - i * 8}%` }} />
+              </li>
+            ))}
+          </ol>
+        )}
+      </>
+    );
+  }
+
+  const mood = !myRank ? 'idle' : myRank === 1 && others > 0 ? 'celebrate' : myZone === 'up' ? 'celebrate' : myZone === 'down' ? 'worried' : 'idle';
+  const line = !myRank
+    ? 'Finish a lesson to join this week’s race.'
+    : others === 0
+      ? 'You’re the first one here this week. Invite a friend to race you!'
+      : myRank === 1
+        ? 'You’re top of the league! Zlatko is doing a happy hop.'
+        : myZone === 'up'
+          ? 'You’re in the promotion zone. Hold on to it!'
+          : myZone === 'down' && ahead
+            ? `Demotion zone! ${Math.max(1, ahead.xp - mine)} XP lifts you past ${ahead.name}.`
+            : ahead
+              ? `Only ${Math.max(1, ahead.xp - mine)} XP to overtake ${ahead.name}.`
+              : 'Every lesson counts. Let’s climb!';
+  const zones = canPromote(tier) ? (hasUpZone(size, tier) ? `Top ${PROMOTE} move up to the ${TIERS[tier + 1].name} League.` : `Promotion starts once ${MIN_FOR_PROMOTION} learners are racing this week.`) : 'You’re at the top of the ladder.';
+
+  return (
+    <>
+      <div className={s.zline}>
+        <Zlatko state={mood} size={70} cosmetic={cosmetic} />
+        <p>{line}</p>
+      </div>
+
+      {rows.length > 0 && (
         <ol className={s.list} data-testid="league-table">
           {rows.map((r, i) => {
             const rank = i + 1;
-            const zone = zoneFor(rank, rows.length, tier);
+            const zone = zoneFor(rank, size, tier);
             return (
               <Fragment key={r.id}>
-                {rank === rows.length - DEMOTE + 1 && canDemote(tier) && <ZoneDivider kind="down" />}
+                {rank === size - DEMOTE + 1 && hasDownZone(size, tier) && <ZoneDivider kind="down" />}
                 <motion.li
                   className={`${s.row} ${r.isYou ? s.you : ''}`}
                   data-you={r.isYou ? '' : undefined}
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.04 }}
+                  transition={{ delay: Math.min(i, 12) * 0.04 }}
                 >
                   <span className={`${s.rank} ${zone ? s[zone] : ''}`}>{rank <= 3 ? <RankMedal rank={rank as 1 | 2 | 3} size={34} /> : rank}</span>
-                  <Avatar name={r.isYou ? myName || 'You' : r.name} size={42} />
+                  <Avatar name={r.name} size={42} />
                   <span className={s.name}>
-                    <span className={s.nameText}>{r.isYou && myName ? myName : r.name}</span>
-                    <em>{r.from}</em>
+                    <span className={s.nameText}>{r.name}</span>
+                    {r.isYou && <em>you</em>}
                   </span>
                   <span className={s.xp}>{r.xp} XP</span>
                 </motion.li>
-                {rank === PROMOTE && canPromote(tier) && <ZoneDivider kind="up" />}
+                {rank === PROMOTE && hasUpZone(size, tier) && <ZoneDivider kind="up" />}
               </Fragment>
             );
           })}
         </ol>
-        {rows.length > 0 && <p className={s.note}>Rivals are simulated on this device for now. Friends' leagues can sync once Slovingo has a server.</p>}
-        <Button block onClick={() => navigate('/')}>
-          Earn XP
-        </Button>
-      </div>
-      <BottomNav active="league" />
-    </div>
+      )}
+      <p className={s.note}>
+        {zones}
+        {status === 'offline' ? ' You’re offline: this is the last board Slovingo saw.' : ''}
+      </p>
+      <Button block onClick={() => navigate('/')}>
+        Earn XP
+      </Button>
+    </>
   );
 }

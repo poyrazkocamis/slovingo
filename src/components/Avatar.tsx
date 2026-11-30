@@ -1,10 +1,8 @@
-import type { Competitor } from '../lib/league';
-
 // Solid, saturated circles with the first letter: how a profile without a photo looks.
 const COLORS = ['#1fb0e8', '#ff9600', '#ce82ff', '#58c25a', '#ff5c7a', '#2fc2b2', '#ffc53d', '#7b8cff'];
 
 /** Initial avatar for a league rival (or you). */
-export function Avatar({ name, size = 44 }: { a?: Competitor['avatar']; name: string; size?: number }) {
+export function Avatar({ name, size = 44 }: { name: string; size?: number }) {
   const code = [...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
   const bg = COLORS[code % COLORS.length];
   return (

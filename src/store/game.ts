@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import { dayKey, daysBetween } from '../lib/date';
-import { settleLeague, type LeagueWeekResult } from '../lib/league';
+import { settleLeague, type BoardFor, type LeagueWeekResult } from '../lib/league';
 import { emptyStreak, reconcileStreak, recordActivity, type Streak } from '../lib/streak';
 import { currentHearts, gainHearts, loseHeart, MAX_HEARTS } from '../lib/hearts';
 import { legendaryXp, lessonXp, levelFor, SKIP_XP, type XpBreakdown } from '../lib/xp';
@@ -162,8 +162,13 @@ export interface GameState {
   equip: (id: string) => void;
   markTipSeen: (id: string) => void;
   setStreakGoal: (days: number) => void;
-  /** Settles league weeks that ended (also run by hydrateDay); a counted week leaves `leagueResult` to show. */
-  settleLeagueWeek: () => LeagueWeekResult | null;
+  /**
+   * Settles league weeks that ended, against the real boards (fetched by `src/cloud`); a counted week leaves
+   * `leagueResult` to show. Guests have no boards, so their weeks are never settled (no fake results).
+   */
+  settleLeagueWeek: (boardFor: BoardFor, me: { id: string; name: string }) => LeagueWeekResult | null;
+  /** Replaces the whole save with one downloaded from the cloud (older saves get today's defaults for missing fields). */
+  loadSave: (data: Partial<SaveData>) => void;
   dismissLeagueResult: () => void;
   resetAll: () => void;
 }
@@ -205,6 +210,13 @@ const initial = () => ({
   leagueTop3: 0,
 });
 
+/** The persisted part of the store: every field, no actions. This JSON is also the cloud save. */
+export type SaveData = ReturnType<typeof initial>;
+const SAVE_KEYS = new Set(Object.keys(initial()));
+export function saveData(s: GameState): SaveData {
+  return Object.fromEntries(Object.entries(s).filter(([k, v]) => typeof v !== 'function' && SAVE_KEYS.has(k))) as SaveData;
+}
+
 export const useGame = create<GameState>()(
   persist(
     (set, get) => ({
@@ -217,7 +229,6 @@ export const useGame = create<GameState>()(
         const daysAway = Math.floor((Date.now() - s.lastOpen) / 86_400_000);
         set({ streak: res.streak, freezes: res.freezes, lastOpen: Date.now() });
         get().syncHearts();
-        get().settleLeagueWeek();
         return { usedFreezes: res.usedFreezes, lost: res.lost, daysAway };
       },
 
@@ -254,7 +265,6 @@ export const useGame = create<GameState>()(
       },
 
       completeLesson(r) {
-        get().settleLeagueWeek();
         const s = get();
         const achBefore = { streak: s.streak, xpTotal: s.xpTotal, srs: s.srs, legendaryCount: s.legendaryCount, leagueTop3: s.leagueTop3 };
         const now = new Date();
@@ -454,9 +464,9 @@ export const useGame = create<GameState>()(
       setStreakGoal(days) {
         set({ streakGoal: days });
       },
-      settleLeagueWeek() {
+      settleLeagueWeek(boardFor, me) {
         const s = get();
-        const r = settleLeague(s, new Date());
+        const r = settleLeague(s, new Date(), boardFor, me);
         if (r.leagueTier === s.leagueTier && r.lastLeagueWeek === s.lastLeagueWeek && !r.result && !r.top3) return null;
         // a newer result replaces an unseen older one (its tier change is already in leagueTier)
         set({ leagueTier: r.leagueTier, lastLeagueWeek: r.lastLeagueWeek, leagueTop3: (s.leagueTop3 ?? 0) + r.top3, ...(r.result ? { leagueResult: r.result } : {}) });
@@ -471,14 +481,18 @@ export const useGame = create<GameState>()(
       resetAll() {
         set({ ...initial() });
       },
+      loadSave(data) {
+        const clean = Object.fromEntries(Object.entries(data ?? {}).filter(([k]) => SAVE_KEYS.has(k)));
+        set({ ...initial(), ...clean });
+        setMuted(get().muted);
+      },
     }),
     {
       name: 'slovingo-save-v1',
       storage: createJSONStorage(() => localStorage),
       partialize: (s) => {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const { hydrateDay, setOnboarded, setDailyGoal, setName, toggleMute, setNotifications, setNotifyPrimed, syncHearts, spendHeart, completeLesson, bankXp, finishRush, passSkipTest, finishAdventure, grantChest, openChest, equip, markTipSeen, setStreakGoal, settleLeagueWeek, dismissLeagueResult, resetAll, ...data } = s;
-        return data;
+        return saveData(s);
       },
       onRehydrateStorage: () => (state) => {
         if (state) setMuted(state.muted);

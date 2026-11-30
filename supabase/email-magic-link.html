@@ -1,0 +1,17 @@
+<!--
+  Supabase → Authentication → Emails → "Magic Link".
+  Subject:  Your Slovingo code: {{ .Token }}
+  Body:     everything below this comment (Source / HTML view).
+-->
+<div style="font-family: Nunito, 'Segoe UI', Arial, sans-serif; max-width: 420px; margin: 0 auto; padding: 24px; color: #17343d;">
+  <h2 style="margin: 0 0 8px; font-size: 22px;">Živjo! Here is your Slovingo code</h2>
+  <p style="margin: 0 0 16px; font-size: 16px;">Type this code into Slovingo to sign in:</p>
+  <p style="margin: 0 0 20px; font-size: 36px; font-weight: 900; letter-spacing: 8px; color: #0a8783;">{{ .Token }}</p>
+  <p style="margin: 0 0 8px; font-size: 14px; color: #52666c;">
+    On iPhone, type the code into the Slovingo app on your Home Screen: the link below opens Safari, which keeps its own separate copy of the app.
+  </p>
+  <p style="margin: 0 0 20px; font-size: 14px;">
+    On this device and browser you can also <a href="{{ .ConfirmationURL }}" style="color: #0a8783; font-weight: 800;">sign in with one tap</a>.
+  </p>
+  <p style="margin: 0; font-size: 12px; color: #8a9a9e;">The code expires in one hour. If you didn't ask for it, you can ignore this email.</p>
+</div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildMap, currentLessonId } from './progress';
-import { LocalLeagueSource, rivalXp, userWeekXp } from '../lib/league';
+import { userWeekXp } from '../lib/league';
 import { STORIES } from '../content/stories';
 import { PODCASTS, podcastParts } from '../content/podcasts';
 import { LESSON_BY_ID } from '../content/units';
@@ -37,30 +37,10 @@ describe('map progression', () => {
   });
 });
 
-describe('league (local-only)', () => {
-  it('rival XP is deterministic and grows over the week', () => {
-    const src = new LocalLeagueSource();
-    const mon = new Date(2026, 10, 16, 20); // Monday evening
-    const sun = new Date(2026, 10, 22, 22);
-    const a = src.standings(0, mon);
-    const b = src.standings(0, mon);
-    expect(a).toEqual(b);
-    const total = (d: Date) => src.standings(0, d).reduce((s, c) => s + c.xp, 0);
-    expect(total(sun)).toBeGreaterThan(total(mon));
-    expect(a).toHaveLength(10);
-    expect(a.filter((c) => c.isYou)).toHaveLength(1);
-  });
-  it('sorts the learner by weekly XP', () => {
-    const src = new LocalLeagueSource();
-    const top = src.standings(99999, new Date(2026, 10, 20));
-    expect(top[0].isYou).toBe(true);
-  });
+describe('league week XP', () => {
   it('sums only this week for the learner', () => {
     const now = new Date(2026, 10, 21); // Saturday
     expect(userWeekXp({ '2026-11-16': 10, '2026-11-21': 5, '2026-11-15': 100 }, now)).toBe(15);
-  });
-  it('rival XP never negative', () => {
-    expect(rivalXp({ id: 'x', name: 'X', from: 'XX', pace: 100, skipChance: 0, avatar: { bg: '', hair: '', skin: '', style: 0 } }, new Date(2026, 10, 16, 0, 1))).toBeGreaterThanOrEqual(0);
   });
 });
 

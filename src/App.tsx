@@ -26,6 +26,10 @@ import { LeagueWeekEnd } from './screens/LeagueWeekEnd';
 import WordRush from './screens/WordRush';
 import Profile from './screens/Profile';
 import Onboarding from './screens/Onboarding';
+import Welcome from './screens/Welcome';
+import SignIn from './screens/SignIn';
+import { SaveInviteSheet } from './components/SaveInvite';
+import { initCloud, needsWelcome, onAppHidden, onAppVisible, onOnline, useAccount } from './cloud/account';
 const IconArt = lazy(() => import('./screens/Brand').then((m) => ({ default: m.IconArt })));
 const SplashArt = lazy(() => import('./screens/Brand').then((m) => ({ default: m.SplashArt })));
 import { STORY_BY_ID } from './content/stories';
@@ -58,12 +62,17 @@ export default function App() {
       unlockSpeech();
     };
     window.addEventListener('pointerdown', unlock, { once: true });
+    initCloud();
+    window.addEventListener('online', onOnline);
     const prev = useGame.getState().streak.count;
     const r = hydrateDay();
     if (r.lost || r.usedFreezes) setWelcome({ lost: r.lost, usedFreezes: r.usedFreezes, prevStreak: prev });
     const onVis = () => {
-      if (document.visibilityState === 'visible') hydrateDay();
-      else {
+      if (document.visibilityState === 'visible') {
+        hydrateDay();
+        onAppVisible();
+      } else {
+        onAppHidden();
         const g = useGame.getState();
         void maybeNotify({ enabled: g.notifications, doneToday: g.streak.lastDay === dayKey(), today: dayKey() });
       }
@@ -73,6 +82,7 @@ export default function App() {
     return () => {
       clearInterval(heartTimer);
       window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('online', onOnline);
       document.removeEventListener('visibilitychange', onVis);
     };
   }, [hydrateDay]);
@@ -82,12 +92,36 @@ export default function App() {
 
   const onboarded = useGame((g) => g.onboarded);
   const leagueResult = useGame((g) => g.leagueResult);
-  const path = !onboarded && !['dev', 'lesson', 'welcome'].includes(route.path) ? 'welcome' : route.path;
+  const userId = useAccount((a) => a.userId);
+  const inviteSeen = useAccount((a) => a.inviteSeen);
+  const lessonCount = useGame((g) => Object.keys(g.lessons).length);
+  // re-evaluated on every save change (xp, lessons) through the subscriptions above
+  useGame((g) => g.xpTotal);
+  // "Get started" on the welcome screen when already onboarded (no progress yet): don't show it again this visit
+  const [welcomeDone, setWelcomeDone] = useState(false);
+  // Welcome: first launch, or signed out with nothing on this device. Signed in but never onboarded: onboarding.
+  const showWelcome = !userId && (!onboarded || (!welcomeDone && needsWelcome()));
+  const free = ['dev', 'lesson', 'welcome', 'signin'];
+  const path = showWelcome && !free.includes(route.path) ? 'hi' : !onboarded && !free.includes(route.path) ? 'welcome' : route.path;
 
   let content;
   switch (path) {
+    case 'hi':
+      content = (
+        <Welcome
+          onStart={() => {
+            setWelcomeDone(true);
+            navigate(onboarded ? '/' : '/welcome');
+          }}
+          onSignIn={() => navigate('/signin')}
+        />
+      );
+      break;
     case 'welcome':
       content = <Onboarding />;
+      break;
+    case 'signin':
+      content = <SignIn key={route.params[0] ?? ''} start={route.params[0]} />;
       break;
     case 'dev':
       if (import.meta.env.DEV && route.params[0] === 'icon') return <Suspense fallback={null}><IconArt /></Suspense>;
@@ -215,6 +249,10 @@ export default function App() {
       <AnimatePresence>
         {/* week-end league result: only over the tab screens, never mid-lesson */}
         {leagueResult && onboarded && TABS.includes(path) && <LeagueWeekEnd key="league-weekend" result={leagueResult} onClose={() => useGame.getState().dismissLeagueResult()} />}
+      </AnimatePresence>
+      <AnimatePresence>
+        {/* after the first lesson, once: invite a guest to save their progress (never over the week-end result) */}
+        {!userId && !inviteSeen && onboarded && lessonCount > 0 && !leagueResult && (path === '' || path === 'home') && !sheet && <SaveInviteSheet key="save-invite" />}
       </AnimatePresence>
       <AnimatePresence>
         {sheet === 'streak' && <StreakSheet key="streak" onClose={() => setSheet(null)} />}

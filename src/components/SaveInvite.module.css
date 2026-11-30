@@ -1,0 +1,59 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+}
+.text {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.text b {
+  color: var(--gold-deep);
+  font-weight: 800;
+}
+.card {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  text-align: left;
+  background: var(--soca-mist);
+  border: 2px solid var(--soca-light);
+  border-bottom-width: 4px;
+  border-radius: var(--r-lg);
+  padding: var(--s3) var(--s4);
+  min-height: 64px;
+}
+.card:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+.cardIcon {
+  flex: none;
+}
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cardText b {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  color: var(--soca-deep);
+}
+.cardText em {
+  font-style: normal;
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  color: var(--ink-soft);
+}

@@ -7,6 +7,8 @@ export interface Route {
 }
 
 function parse(hash: string): Route {
+  // a magic-link landing (#access_token=…) or an auth error (#error=…) is not a route: Supabase reads it, we show home
+  if (/^#\/?[a-z_]+=/.test(hash)) return { path: '', params: [] };
   const clean = hash.replace(/^#\/?/, '');
   const [path = '', ...params] = clean.split('/').filter(Boolean);
   return { path, params };

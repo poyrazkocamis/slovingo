@@ -13,6 +13,7 @@ import { LegendarySlide } from './Legendary';
 import { SkipSlide } from './SkipTest';
 import { LeagueNudgeSlide } from './LeagueNudge';
 import { clampTier, leagueNudge, userWeekXp } from '../lib/league';
+import { currentBoard, useAccount } from '../cloud/account';
 import type { Unit } from '../content/types';
 import { MonthCard, QuestList } from '../components/Quests';
 import { Medallion, MONTH_MEDALS, monthIndex, monthName } from '../components/Medallion';
@@ -100,7 +101,10 @@ export function Results({ summary, accuracy, maxCombo, practice, newWords = 0, h
     const now = new Date();
     const after = userWeekXp(g.xpByDay, now);
     const tier = clampTier(g.leagueTier);
-    return { tier, n: summary.xp.total > 0 ? leagueNudge(after - summary.xp.total, after, now, tier) : null };
+    // real board only: guests (and anyone without this week's board cached) get no league slide
+    const { userId, nickname } = useAccount.getState();
+    const board = userId && nickname ? currentBoard(now) : null;
+    return { tier, n: summary.xp.total > 0 && board && userId && nickname ? leagueNudge(after - summary.xp.total, after, board, { id: userId, name: nickname }) : null };
   });
   const [slides] = useState<Slide[]>(() => {
     const out: Slide[] = extrasOnly ? [] : ['results'];

@@ -126,3 +126,16 @@ export function ArrowLeftIcon(p: IconProps & { color?: string }) {
     </svg>
   );
 }
+
+/** Cloud save: a chunky white cloud (Soča-tinted belly) with a gold up-arrow badge. Flat, three tones. */
+export function CloudIcon({ size = 24, style, className, muted }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden className={className} style={{ display: 'block', flex: 'none', ...(muted ? MUTED : null), ...style }}>
+      <path d="M12 38h24a9 9 0 0 0 1.6-17.85A12 12 0 0 0 14.3 17.2 10.5 10.5 0 0 0 12 38Z" fill="#fff" />
+      <path d="M5.2 31A10.5 10.5 0 0 0 12 38h24a9 9 0 0 0 8.9-7.6C42 33 39 34 36 34H12c-2.6 0-5-1.1-6.8-3Z" fill="var(--soca-light)" />
+      <path d="M12 38h24a9 9 0 0 0 1.6-17.85A12 12 0 0 0 14.3 17.2 10.5 10.5 0 0 0 12 38Z" fill="none" stroke="var(--soca-shadow)" strokeWidth="3" strokeLinejoin="round" />
+      <circle cx="35" cy="34" r="9" fill="var(--gold)" />
+      <path d="M35 39.5v-10m-4 4 4-4 4 4" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+  );
+}

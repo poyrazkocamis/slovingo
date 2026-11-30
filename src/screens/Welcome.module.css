@@ -1,0 +1,126 @@
+.wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  overflow: hidden;
+}
+.sky {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: var(--soca);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(var(--safe-top) + 44px);
+  overflow: hidden;
+}
+.sun {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  top: -150px;
+  right: -130px;
+}
+.cloudA,
+.cloudB {
+  position: absolute;
+  height: auto;
+}
+.cloudA {
+  width: 96px;
+  top: calc(var(--safe-top) + 18px);
+  left: 18px;
+}
+.cloudB {
+  width: 72px;
+  top: calc(var(--safe-top) + 150px);
+  right: 14px;
+  opacity: 0.9;
+}
+.brand {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.word {
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: #fff;
+  /* a chunky darker edge under the letters, like the buttons */
+  text-shadow: 0 4px 0 var(--soca-shadow);
+}
+.word span {
+  display: inline-block;
+}
+.tag {
+  margin-top: 10px;
+  font-weight: 800;
+  font-size: var(--fs-md);
+  color: var(--soca-mist);
+}
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+.mascot {
+  position: absolute;
+  left: 50%;
+  bottom: 52px;
+  margin-left: -95px;
+  z-index: 1;
+}
+.peaks {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 150px;
+  z-index: 1;
+}
+.panel {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s2) var(--s5) calc(var(--safe-bottom) + var(--s5));
+  background: var(--paper);
+}
+.hello {
+  text-align: center;
+  font-weight: 800;
+  font-size: var(--fs-md);
+  color: var(--ink-soft);
+  margin-bottom: var(--s1);
+}
+.hello b {
+  color: var(--soca-deep);
+  font-family: var(--font-display);
+}
+
+@media (max-height: 700px) {
+  .sky {
+    padding-top: calc(var(--safe-top) + 26px);
+  }
+  .word {
+    font-size: 48px;
+  }
+  .mascot {
+    bottom: 40px;
+    margin-left: -80px;
+  }
+  .peaks {
+    height: 120px;
+  }
+}
