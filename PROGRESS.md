@@ -1,6 +1,6 @@
 # Slovingo: progress
 
-_Last updated: 2026-11-30, after feature 15 (the last one in docs/FEATURE-PLAN.md). All 15 planned features are built and committed; 314 Vitest tests green, production build green. The original overnight-build notes follow below the feature summary._
+_Last updated: 2026-11-30, after **accounts + real league** (Supabase). All 15 planned features are built; 354 Vitest tests green, production build green. **Before accounts work live, the owner must do the steps at the very end of this file.** The original overnight-build notes follow below the feature summary._
 
 ## Status
 - [x] M1 Setup: Vite 8 / React 19 / TS, design tokens, self-hosted Nunito, PWA config
@@ -31,9 +31,21 @@ Each was built in its own session between 2026-11-23 and 11-30; details are in t
 | 10 | Radio-style podcast | map + Practice, `#/podcast/<id>` | skip jumps a line, not 5 s; mixed-language host lines switch voice mid-sentence; no keyboard |
 | 11 | Phone call with the cast | map + Practice, `#/call/<id>` | final screenshots not re-reviewed after a layout tweak; real call length unmeasured; calls don't ring off the map |
 | 12 | Maribor Adventures | map, `#/adventure/<id>` | only the pekarna scene has art; no word glosses in chat lines; no zoom on the speaker |
-| 13 | League upgrades (tiers, nudge, week end) | League tab, Results | no promotion reward; days left rounds up; rivals are still LOCAL-ONLY |
+| 13 | League upgrades (tiers, nudge, week end) | League tab, Results | no promotion reward; days left rounds up; rivals replaced by real users (see "Accounts" below) |
 | 14 | Monthly challenge + badges | Quests tab, Profile, Results | no past-year badge grid; achievement level-ups from chest XP get no slide; chest modal art overlaps its title on open (pre-existing); the month slide can repeat up to 3× a day |
 | 15 | Sections "I can…" + unit colours | `#/sections` (from the map's section divider), map, guidebook | sections 2–4 have no units yet (their cards show "the trail ahead"); white glyphs on the bright units' nodes are decorative (under 3:1 on lime, gold, turquoise) |
+
+## Update 2026-11-30 (12): accounts, cloud save, real league, welcome screen
+- **Welcome screen** (`#/hi`, `src/screens/Welcome.tsx`): Zlatko climbs up over the Julian Alps, the wordmark drops in letter by letter, then **Get started** (guest → the existing onboarding) and **I already have an account** (sign in). Shown on first launch and whenever someone is signed out with no progress on the device.
+- **Sign-in** (`#/signin`, `src/screens/SignIn.tsx`): email → 6-digit code (six chunky cells, `autocomplete=one-time-code`, shake on a wrong code, resend after 30 s) → nickname (live validation, suggestion from the first name, "taken" handled) → "Progress saved!". Privacy note on the email step. The magic link in the email also works (same browser).
+- **Guest-first**: nothing needs an account; guests never load the Supabase client. After the first lesson a one-time **Save your progress** sheet appears on the map (after the notification primer); Profile and League keep an entry point.
+- **Cloud save** (`src/cloud/sync.ts` rules, `src/cloud/account.ts` network): the whole save as JSON in `progress`, newest wins, an empty side never wins a first link; pushed ~3 s after changes and when the app is hidden, pulled on start / return / `online`. Offline and "tables not created yet" fail soft. Old `slovingo-save-v1` saves load (missing fields get defaults).
+- **Real weekly league**: `weekly_xp` per ISO week; League shows everyone with XP this week by nickname (no emails anywhere), with medals; promotion zone from 5 players, demotion from 8 (see DECISIONS.md). Guests get a "Sign in to join the league" card. The after-lesson league slide uses the real (cached) board and is hidden for guests. Week-end results settle against the real boards.
+- **Profile → Account**: nickname (tap to change), cloud-save status, Sign out (pushes first; warns if offline; clears the device → welcome), Delete my account (removes cloud rows + the auth user; local progress stays).
+- **Database**: `supabase/schema.sql` (idempotent: tables, RLS on all three, indexes, grants, `delete_my_account()`), email template in `supabase/email-magic-link.html`.
+- Tests: `src/cloud/sync.test.ts` (merge rules, week keys incl. ISO year ends, nickname rules vs the DB check) and `src/cloud/account.test.ts` (sign-in, upload / download, nickname taken, missing tables, offline, board without emails, week settling, sign out, delete; Supabase faked); `src/lib/league.test.ts` rewritten for real boards.
+- Script: `node scripts/play-accounts.mjs [--h=812|630]` runs every flow against a `page.route` fake of the Supabase auth/REST endpoints and writes `screenshots/accounts-*-{812,630}.png` (welcome, email, code, nickname, done, save invite, guest league, real league, profile signed in / guest). Replaces `play-league.mjs`.
+- Known: nothing is verified against the live project yet (the tables don't exist until the owner runs the SQL). Supabase's built-in mailer only delivers to the project team's addresses and a few mails per hour, so friends need custom SMTP (step 4 below). Client clocks stamp the save, so a phone with a wrong clock can lose a conflict it should win. Nicknames are ASCII only. XP is client-reported (a friend could cheat). Signing out clears the device's progress by design.
 
 ## Update 2026-11-30: real-iPhone fixes (Safari, iPhone 12 mini)
 - **Screens fit the real Safari viewport (~375 × 630).** The page never scrolls: `#root` is pinned and short-screen rules (`@media (max-height: 700px)`, `useShortScreen()`) tighten the spacing, mascots and art. Long content scrolls inside its own area. `node scripts/fit-audit.mjs` checks 22 screens at 375 × 630 (`SHOT_H=812` for tall). Every screenshot script honours `SHOT_H`. New shots are in `screenshots/short/` and `screenshots/webkit/`.
@@ -135,6 +147,7 @@ Hidden debug page: `http://localhost:5173/#/dev` (every Zlatko state, every cast
 - `node scripts/play-extra.mjs <story-…|pod-…>`: plays a whole story or podcast episode, answers everything, screenshots it and checks it was saved.
 - `node scripts/brand.mjs`: re-render app icons + splash from the live Zlatko rig.
 - `node scripts/offline-check.mjs`: after `npm run build && npx vite preview --port 4173`.
+- `node scripts/play-accounts.mjs`: welcome, sign-in, league and profile with Supabase mocked (needs `npm run dev`).
 
 ## Suggested next steps
 1. Try the speaking exercise on the iPhone (Safari, sl-SI). Then native-speaker review of `src/content/REVIEW.md`, then flip `verified: true`.
@@ -361,3 +374,24 @@ Six small visual fixes from the screenshot review, each in its own commit. No ne
 - Published history starts at one squashed commit; the full pre-publish history is in `../slovingo-history-backup.bundle` (local only).
 - Not in the repo (git-ignored, kept locally): `CLAUDE.md`, Duolingo research notes and transcript, and `public/audio/` (Edge voice clips). The live site ships without voice clips and falls back to the device's voice; listening exercises hide when there is no Slovenian voice.
 - To add voices: create an Azure Speech (free F0) resource, put `AZURE_SPEECH_KEY` / `AZURE_SPEECH_REGION` in `.env.local`, run `npm run audio -- --force` then `npm run lipsync`, stop ignoring `public/audio/`, and drop the "{}" audio.json step from the workflow.
+
+## Owner steps: turn on accounts (do these once, in this order)
+Until step 1 is done the live app keeps working as before: sign-in emails go out, but the league says "opens soon" and nothing syncs.
+
+1. **Create the tables.** Supabase → *SQL Editor* → New query → paste the whole of `supabase/schema.sql` → **Run**. It is safe to run again later.
+2. **Paste the email template** (the code must be in the email). Supabase → *Authentication* → *Emails* (Templates):
+   - **Magic Link**: Subject `Your Slovingo code: {{ .Token }}`. Body: everything below the comment in `supabase/email-magic-link.html`.
+   - **Confirm signup**: the same subject and body. A brand-new email address gets this template on its first sign-in, not "Magic Link".
+   - The body, for reference:
+     ```html
+     <h2>Živjo! Here is your Slovingo code</h2>
+     <p>Type this code into Slovingo to sign in:</p>
+     <p style="font-size:36px;font-weight:900;letter-spacing:8px">{{ .Token }}</p>
+     <p>On iPhone, type the code into the Slovingo app on your Home Screen: the link below opens Safari, which keeps its own separate copy of the app.</p>
+     <p>On this device and browser you can also <a href="{{ .ConfirmationURL }}">sign in with one tap</a>.</p>
+     <p>The code expires in one hour. If you didn't ask for it, you can ignore this email.</p>
+     ```
+3. **URLs.** *Authentication* → *URL Configuration*: **Site URL** = `https://poyrazkocamis.github.io/slovingo/`. **Redirect URLs**: add `https://poyrazkocamis.github.io/slovingo/` and `http://localhost:5173/**`.
+4. **Code length and mail delivery.** *Authentication* → *Providers* (or *Sign In / Providers*) → *Email*: keep **Email OTP Length = 6** (the app has six boxes) and email sign-in enabled. Supabase's built-in mailer only sends to your own project team's addresses and only a few mails per hour, so for friends set up custom SMTP under *Authentication* → *Emails* → *SMTP Settings* (a free Resend or Brevo account works).
+5. **Check**: open the live app, Profile → *Save your progress*, sign in with your email, pick a nickname. The League tab should show you; Profile → Account should say "All saved".
+
