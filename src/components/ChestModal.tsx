@@ -95,7 +95,7 @@ export function ChestModal({ chestId, onClose }: { chestId: string; onClose: () 
           </motion.div>
           <AnimatePresence>
             {phase === 'open' && reward && (
-              <motion.div className={s.reward} initial={{ y: 40, scale: 0.2, opacity: 0 }} animate={{ y: -70, scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.15 }}>
+              <motion.div className={s.reward} initial={{ y: 40, scale: 0.2, opacity: 0 }} animate={{ y: -50, scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.15 }}>
                 <RewardArt r={reward} />
               </motion.div>
             )}

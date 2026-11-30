@@ -52,6 +52,8 @@
 .stage {
   position: relative;
   height: 240px;
+  /* room above the chest for the reward to rise into without covering the title */
+  margin-top: var(--s6);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -78,4 +80,14 @@
 .actions {
   width: 100%;
   margin-top: var(--s3);
+}
+
+@media (max-height: 700px) {
+  .inner {
+    padding-top: calc(var(--safe-top) + 12px);
+    padding-bottom: calc(var(--safe-bottom) + 16px);
+  }
+  .stage {
+    height: 210px;
+  }
 }

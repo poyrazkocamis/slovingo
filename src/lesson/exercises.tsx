@@ -14,6 +14,7 @@ import { useGame } from '../store/game';
 import s from './Lesson.module.css';
 import { GlossText, plainText } from '../components/Gloss';
 import { listen, type Listening } from '../lib/listen';
+import { useShortScreen } from '../lib/useShortScreen';
 import { matchSpoken } from '../lib/speakMatch';
 
 export type Answer = { kind: 'option'; id: string } | { kind: 'tiles'; words: string[] } | { kind: 'text'; value: string } | { kind: 'spoken'; alts: string[] };
@@ -158,12 +159,13 @@ export function HintText({ text, karaoke }: { text: string; karaoke?: number | n
 }
 
 function PromptRow({ mascot, children, speak }: { mascot: ZlatkoState; children: React.ReactNode; speak?: string }) {
+  const short = useShortScreen();
   const cosmetic = useGame((g) => g.cosmeticEquipped);
   useAutoplay(speak, 450);
   return (
     <div className={s.promptRow}>
       <div className={s.promptMascot}>
-        <Zlatko state={mascot} size={96} cosmetic={cosmetic} />
+        <Zlatko state={mascot} size={short ? 74 : 96} cosmetic={cosmetic} />
       </div>
       <motion.div className={s.bubble} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 400, damping: 22 }}>
         {speak && <SpeakButton text={speak} />}
@@ -250,6 +252,7 @@ export function Sparkles() {
 
 /** Between exercises: Zlatko leans in from the screen edge with a short line. */
 export function PeekEx({ ex }: { ex: Extract<Exercise, { kind: 'say' }> }) {
+  const short = useShortScreen();
   const cosmetic = useGame((g) => g.cosmeticEquipped);
   return (
     <div className={s.peek}>
@@ -263,7 +266,7 @@ export function PeekEx({ ex }: { ex: Extract<Exercise, { kind: 'say' }> }) {
         animate={{ y: 0, rotate: [-4, 4, -4] }}
         transition={{ y: { type: 'spring', stiffness: 260, damping: 15 }, rotate: { duration: 1.8, repeat: Infinity, ease: 'easeInOut' } }}
       >
-        <Zlatko state={ex.mood === 'cheer' ? 'celebrate' : 'talking'} size={230} cosmetic={cosmetic} />
+        <Zlatko state={ex.mood === 'cheer' ? 'celebrate' : 'talking'} size={short ? 180 : 230} cosmetic={cosmetic} />
       </motion.div>
     </div>
   );
@@ -313,6 +316,7 @@ function AudioPrompt({ text }: { text: string }) {
 /* ───────────── teach ───────────── */
 
 export function TeachEx({ ex }: { ex: Extract<Exercise, { kind: 'teach' }> }) {
+  const short = useShortScreen();
   const w = ex.word;
   const cosmetic = useGame((g) => g.cosmeticEquipped);
   useAutoplay(w.sl, 350);
@@ -323,7 +327,7 @@ export function TeachEx({ ex }: { ex: Extract<Exercise, { kind: 'teach' }> }) {
         New word
       </motion.span>
       <motion.div className={s.teachArt} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 16, delay: 0.05 }}>
-        {w.pic ? <Pic id={w.pic} size={150} /> : <Zlatko state="talking" size={140} cosmetic={cosmetic} />}
+        {w.pic ? <Pic id={w.pic} size={short ? 108 : 150} /> : <Zlatko state="talking" size={short ? 104 : 140} cosmetic={cosmetic} />}
       </motion.div>
       <button className={s.teachWord} onClick={() => say(w.sl)}>
         {w.sl}
@@ -342,6 +346,7 @@ export function TeachEx({ ex }: { ex: Extract<Exercise, { kind: 'teach' }> }) {
 /* ───────────── choice (pick / meaning / choose) ───────────── */
 
 export function ChoiceEx({ ex, locked, verdict, onAnswer, mascot }: ExProps<'choice'>) {
+  const short = useShortScreen();
   const [sel, setSel] = useState<string | null>(null);
   const pick = (id: string) => {
     setSel(id);
@@ -369,7 +374,7 @@ export function ChoiceEx({ ex, locked, verdict, onAnswer, mascot }: ExProps<'cho
                   pick(o.id);
                 }}
               >
-                {o.pic && <Pic id={o.pic} size={86} />}
+                {o.pic && <Pic id={o.pic} size={short ? 64 : 86} />}
                 <span className={s.cardLabel}>{o.label}</span>
                 {locked && verdict === 'right' && isSel && <Sparkles />}
               </motion.button>
@@ -905,6 +910,7 @@ export function MatchEx({ ex, onDone, onMistake }: { ex: Extract<Exercise, { kin
 /* ───────────── dialogue ───────────── */
 
 export function DialogueEx({ ex, locked, verdict, onAnswer }: ExProps<'dialogue'>) {
+  const short = useShortScreen();
   const [shown, setShown] = useState(0);
   const [sel, setSel] = useState<string | null>(null);
   const [showEn, setShowEn] = useState<number | null>(null);
@@ -943,7 +949,7 @@ export function DialogueEx({ ex, locked, verdict, onAnswer }: ExProps<'dialogue'
       <h2 className={s.exTitle}>{ex.prompt}</h2>
       <div className={s.dialogue}>
         <div className={s.castStage}>
-          <CastMember who={ex.cast} state={castState} size={104} />
+          <CastMember who={ex.cast} state={castState} size={short ? 84 : 104} />
           <span className={s.castName}>{CAST[ex.cast].name}</span>
         </div>
         <div className={s.chat}>

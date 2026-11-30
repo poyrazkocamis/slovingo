@@ -1101,3 +1101,118 @@
 .kNext {
   color: var(--ink-faint);
 }
+
+/* ───── short screens (iPhone Safari with its bars: ~375 × 630) ───── */
+@media (max-height: 700px) {
+  .header {
+    padding-top: calc(var(--safe-top) + 12px);
+    padding-bottom: 2px;
+  }
+  .comboRow {
+    height: 16px;
+  }
+  .body {
+    padding-top: 2px;
+    padding-bottom: var(--s3);
+  }
+  .footer {
+    padding: var(--s3) var(--s5) calc(var(--safe-bottom) + var(--s3));
+  }
+  /* the "Can't listen / speak now" escape is secondary: a slim text row above the main button */
+  .footerStack {
+    gap: 2px;
+  }
+  .footerStack > button:not(:last-child) > span {
+    min-height: 34px;
+  }
+  .exWrap {
+    gap: var(--s3);
+  }
+  .exTitle {
+    font-size: 21px;
+  }
+  .promptRow {
+    margin-bottom: 0;
+  }
+  .bubble {
+    margin-bottom: 22px;
+    font-size: var(--fs-md);
+    padding: 10px var(--s3);
+  }
+  .optList {
+    gap: var(--s2);
+  }
+  .opt {
+    min-height: 48px;
+    padding: 8px var(--s3);
+  }
+  .optBig {
+    min-height: 52px;
+  }
+  .card {
+    min-height: 0;
+    padding: var(--s2) var(--s2) var(--s2);
+    gap: 4px;
+  }
+  .cards {
+    gap: var(--s2);
+  }
+  .listenRow {
+    margin: var(--s2) 0 var(--s2);
+  }
+  .teach {
+    gap: 4px;
+    padding-top: 0;
+  }
+  .teachArt {
+    height: 112px;
+    margin: 4px 0;
+  }
+  .teachSpeak {
+    margin: 2px 0;
+  }
+  .answerLine {
+    min-height: 100px;
+  }
+  .input {
+    min-height: 84px;
+    padding: var(--s3);
+  }
+  .numStage {
+    min-height: 150px;
+    margin: 0 0 var(--s2);
+  }
+  .matchGrid,
+  .matchCol {
+    gap: var(--s2);
+  }
+  .matchCell {
+    min-height: 52px;
+  }
+  .dialogue {
+    min-height: 0;
+  }
+  .micBtn {
+    margin-top: var(--s3);
+    min-height: 56px;
+  }
+  .gapSentence {
+    margin: var(--s2) 0 var(--s4);
+  }
+  .peek {
+    min-height: 380px;
+  }
+  .sheet {
+    padding: var(--s4) var(--s5) calc(var(--safe-bottom) + var(--s4));
+  }
+  .sheetText {
+    margin-bottom: var(--s3);
+  }
+  .tip {
+    gap: var(--s3);
+    padding-top: 0;
+  }
+  .tipRow {
+    padding: 8px var(--s3);
+  }
+}

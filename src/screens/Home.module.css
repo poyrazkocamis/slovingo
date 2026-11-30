@@ -84,26 +84,34 @@
   justify-content: center;
 }
 
-/* Lesson node: an oval 70 × 57 face on an 8px darker edge (70 × 65 overall), Duolingo's proportions. */
+/*
+ * Lesson node: an oval 70 × 57 face on an 8px darker edge (70 × 65 overall), Duolingo's proportions.
+ * The face is placed absolutely, not stretched by flexbox: iOS Safari wraps a <button>'s children in an
+ * anonymous inner box, so a flex-stretched face kept only its content height there and the node turned
+ * into a tall "pot" (a thin oval on a deep edge). Absolute insets size it the same in every engine.
+ */
 .node {
   position: relative;
+  display: block;
   width: 70px;
   height: 65px;
   flex-shrink: 0;
   border-radius: 50%;
-  padding-bottom: 8px;
-  display: flex;
+  padding: 0;
   margin-left: -35px;
   margin-right: -35px;
 }
 .nodeFace {
-  flex: 1;
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 8px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: transform 0.12s cubic-bezier(0.3, 1.6, 0.5, 1);
-  position: relative;
 }
 .node:active .nodeFace {
   transform: translateY(8px);

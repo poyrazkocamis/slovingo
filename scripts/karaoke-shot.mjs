@@ -10,7 +10,7 @@ const [id = 'story-gregor', linesArg = '3'] = process.argv.slice(2);
 const base = process.env.SHOT_URL ?? 'http://localhost:5173/';
 const seed = fs.readFileSync('scripts/seeds/progress.json', 'utf8');
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chromium' })).catch(() => chromium.launch({ channel: 'chrome' }));
-const page = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+const page = await browser.newPage({ viewport: { width: 375, height: Number(process.env.SHOT_H ?? 812) }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 await page.addInitScript((s) => {

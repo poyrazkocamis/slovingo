@@ -17,7 +17,7 @@ const clicks = process.argv.slice(4).filter((a) => a.startsWith('--click=')).map
 const base = process.env.SHOT_URL ?? 'http://localhost:5173/';
 
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chromium' })).catch(() => chromium.launch({ channel: 'chrome' }));
-const page = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+const page = await browser.newPage({ viewport: { width: 375, height: Number(process.env.SHOT_H ?? 812) }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
 page.on('pageerror', (e) => console.error('PAGE ERROR:', e.message));
 page.on('console', (m) => m.type() === 'error' && console.error('CONSOLE:', m.text()));
 const seed = flags.seed ? fs.readFileSync(flags.seed, 'utf8') : null;

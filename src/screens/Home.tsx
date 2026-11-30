@@ -31,6 +31,7 @@ import s from './Home.module.css';
 
 const STEP = 100; // vertical distance between nodes
 const xOffset = (i: number) => Math.round(Math.sin(i * 0.85) * 86);
+const STICKY_COVER = 80; // height of the compact sticky unit header (wrap padding + header), from the top of the map
 
 interface Props {
   banner?: ReactNode;
@@ -67,8 +68,9 @@ export default function Home({ banner, onStreak, onHearts, onXp, onTips }: Props
     const top = sc.getBoundingClientRect().top;
     let idx: number | null = null;
     bannerRefs.current.forEach((b, i) => {
-      // switch as soon as a unit's banner slides under the sticky header (~70px), not only once it's fully gone
-      if (b && b.getBoundingClientRect().top < top + 60) idx = i;
+      // Show a unit's compact header only once its big banner (and its 5px edge) is fully under it. Switching
+      // earlier left the banner's bottom edge peeking out below the sticky header, like a second teal strip.
+      if (b && b.getBoundingClientRect().bottom + 5 <= top + STICKY_COVER) idx = i;
     });
     setStickyUnit(idx);
   };

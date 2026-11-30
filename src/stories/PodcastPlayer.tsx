@@ -27,6 +27,7 @@ import { useGame, type LessonSummary } from '../store/game';
 import { useSpeakingVoice } from './useSpeakingVoice';
 import { PauseGlyph, PlayGlyph, SkipGlyph, TrueMark, FalseMark, HeadphonesGlyph } from './glyphs';
 import { RadioStudio, SoundBars, STAGE_W } from './RadioStudio';
+import { useShortScreen } from '../lib/useShortScreen';
 import { backIndex, canForward, checkChoice, checkPick, checkTf, hear3Chips, hear3Speaker, interactions, radioAccuracy, warmupOrder } from './radio';
 import s from './Podcast.module.css';
 
@@ -190,7 +191,9 @@ export function PodcastPlayer({ podcastId, onExit }: { podcastId: string; onExit
     return () => ro.disconnect();
   }, []);
   const compact = phase === 'warmup' || phase === 'match' || asking;
-  const scale = (Math.min(width, 400) / STAGE_W) * (compact ? (phase === 'match' ? 0.5 : 0.62) : 1);
+  // short screens (Safari with its bars) get a smaller studio so the intro and the player fit without scrolling
+  const short = useShortScreen();
+  const scale = (Math.min(width, 400) / STAGE_W) * (compact ? (phase === 'match' ? 0.5 : 0.62) : short ? 0.8 : 1);
 
   const hostTalking = speaking === 'zlatko' || speaking === 'zlatko_en';
   const hostState: ZlatkoState = reaction ?? (phase === 'done' ? 'happy' : hostTalking ? 'talking' : 'idle');

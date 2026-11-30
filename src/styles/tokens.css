@@ -135,3 +135,20 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
+/*
+ * Short screens: iPhone Safari with its address bar and toolbar leaves ~375 × 630 (iPhone 12 mini).
+ * Spacing and big type tighten so every screen fits without scrolling the page; screens fine-tune
+ * their own mascots and art under the same query.
+ */
+@media (max-height: 700px) {
+  :root {
+    --s4: 14px;
+    --s5: 16px;
+    --s6: 18px;
+    --s8: 24px;
+    --fs-xl: 22px;
+    --fs-2xl: 26px;
+    --fs-3xl: 32px;
+  }
+}

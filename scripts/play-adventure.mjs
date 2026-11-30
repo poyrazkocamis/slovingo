@@ -20,7 +20,7 @@ const launch = { args: ['--autoplay-policy=no-user-gesture-required'] };
 const browser = await chromium.launch(launch).catch(() => chromium.launch({ ...launch, channel: 'chromium' })).catch(() => chromium.launch({ ...launch, channel: 'chrome' }));
 fs.mkdirSync('screenshots', { recursive: true });
 
-const page = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+const page = await browser.newPage({ viewport: { width: 375, height: Number(process.env.SHOT_H ?? 812) }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
 const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 await page.addInitScript((s) => {

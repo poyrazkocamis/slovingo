@@ -24,7 +24,7 @@ fs.mkdirSync('screenshots', { recursive: true });
 let failed = false;
 for (const id of ids) {
   const call = CALL_BY_ID[id];
-  const page = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+  const page = await browser.newPage({ viewport: { width: 375, height: Number(process.env.SHOT_H ?? 812) }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.addInitScript((s) => {

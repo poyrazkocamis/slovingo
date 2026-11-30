@@ -2,7 +2,7 @@
 import { chromium } from '@playwright/test';
 const tier = process.argv[2] ?? 'gold';
 const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2 });
+const p = await b.newPage({ viewport: { width: 375, height: Number(process.env.SHOT_H ?? 812) }, deviceScaleFactor: 2 });
 await p.goto('http://localhost:5173/#/dev');
 await p.waitForTimeout(800);
 await p.getByRole('button', { name: tier === 'gold' ? 'Gold chest' : 'Wood chest' }).click();

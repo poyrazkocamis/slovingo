@@ -19,7 +19,7 @@ const base = process.env.SHOT_URL ?? 'http://localhost:5173/';
 
 // falls back to the full Chromium build, then installed Chrome, when Playwright's own browser can't start
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chromium' })).catch(() => chromium.launch({ channel: 'chrome' }));
-const page = await browser.newPage({ viewport: { width: 375, height: 812 }, deviceScaleFactor: 2, hasTouch: true });
+const page = await browser.newPage({ viewport: { width: 375, height: Number(process.env.SHOT_H ?? 812) }, deviceScaleFactor: 2, hasTouch: true });
 // --clock=2026-12-02T18:00 fixes Date (timers keep running): for date-dependent seeds like the league ones
 if (flags.clock) await page.clock.setFixedTime(new Date(flags.clock));
 const errors = [];
@@ -87,7 +87,16 @@ if (skip) {
   }
 } else await page.goto(base + (legendary ? '#/legendary/' + lessonId : lessonId === 'practice' ? '#/review' : lessonId.startsWith('story') ? '#/story/' + lessonId : '#/lesson/' + lessonId));
 await page.waitForTimeout(800);
-const shot = async (n) => page.screenshot({ path: `screenshots/${prefix}-${n}.png` });
+const shot = async (n) => {
+  // SHOT_H=630 (iPhone Safari with its bars): report any content that doesn't fit, page or exercise body
+  const over = await page.evaluate(() => {
+    const d = document.scrollingElement.scrollHeight - innerHeight;
+    const b = [...document.querySelectorAll('[class*=_body_], .scroll')].map((el) => el.scrollHeight - el.clientHeight).filter((x) => x > 1);
+    return { d, b };
+  });
+  if (over.d > 0 || over.b.length) console.log(`OVERFLOW ${n}: page ${over.d}px, inner ${over.b.join(',')}px`);
+  return page.screenshot({ path: `screenshots/${prefix}-${n}.png` });
+};
 
 if (legendary) {
   await page.waitForTimeout(1400);
