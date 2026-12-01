@@ -80,6 +80,14 @@ describe('unlocking', () => {
     expect(nearForms('kruh')).toEqual(['kruh', 'kruha', 'kruhu']);
     expect(nearForms('mleko')).toEqual(['mleko', 'mleka', 'mleku']);
   });
+  it('"Yesterday I …" accepts the woman\'s form too', () => {
+    const p = PATTERNS.find((x) => x.id === 'yesterday')!;
+    const s = fill(p, [p.slots[0].find((x) => x.sl === 'gledal film')!]);
+    expect(s).toEqual({ sl: 'Včeraj sem gledal film.', slAlts: ['Včeraj sem gledala film.'], en: 'Yesterday I watched a film.' });
+    const turn = patternBlock(p, everything.learned, seededRng('y')).find((e) => e.kind === 'type' && e.title.startsWith('Your turn')) as Extract<Exercise, { kind: 'type' }>;
+    expect(checkAnswer('Včeraj sem šla na sprehod.', turn.accepted).ok).toBe(true);
+    expect(checkAnswer('Včeraj sem grem na sprehod.', turn.accepted).ok).toBe(false);
+  });
   it('only uses words the learner knows', () => {
     for (const at of ['u2l3', 'u2l5', 'u4l3', 'u6l3', 'u10l1']) {
       const { learned, done } = learnerAt(at);

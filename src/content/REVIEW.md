@@ -3,7 +3,7 @@
 Every Slovenian string used in the app. Tick the box when it is correct and natural, or write a correction.
 All items are currently `verified: false` in the source files (`src/content/*.ts`).
 
-Generated 2026-12-01 · 257 words · 229 sentences · 48 tips · 17 stories · 8 podcast episodes · 2 phone calls · 1 adventures
+Generated 2026-12-01 · 276 words · 255 sentences · 51 tips · 18 stories · 8 podcast episodes · 2 phone calls · 1 adventures
 
 ## Vocabulary
 
@@ -266,6 +266,25 @@ Generated 2026-12-01 · 257 words · 229 sentences · 48 tips · 17 stories · 8
 | [ ] | **kosilo** | lunch | n |  |
 | [ ] | **večerja** | dinner / supper | f |  |
 | [ ] | **malica** | snack break / snack / mid-morning meal | f |  |
+| [ ] | **včeraj** | yesterday |  |  |
+| [ ] | **sem bil** (also: sem bila, bil sem, bila sem) | I was |  | A man says bil, a woman says bila. Sem takes second place: Včeraj sem bil doma. / Bil sem doma. |
+| [ ] | **si bil** (also: si bila) | you were |  | Informal (ti). To a woman: si bila. Kje si bil? = Where were you? |
+| [ ] | **je bilo** (also: bilo je) | it was |  | For "it was" (weather, how something went): Bilo je lepo. |
+| [ ] | **delal** (also: delala) | worked / did / was working |  | Past of delam. A woman says delala: delala sem. Kaj si delal? = What did you do? |
+| [ ] | **gledal** (also: gledala) | watched / was watching |  | Past of gledam: gledal / gledala sem. |
+| [ ] | **poslušal** (also: poslušala) | listened to / listened / was listening to |  | Past of poslušam: poslušal / poslušala sem. |
+| [ ] | **spal** (also: spala) | slept / was sleeping |  | Past of spim: spal / spala sem. |
+| [ ] | **sem šel** (also: sem šla, šel sem, šla sem) | I went |  | The past of grem is irregular: šel (man), šla (woman). |
+| [ ] | **si šel** (also: si šla) | you went |  | Informal (ti). Kam si šel? = Where did you go? |
+| [ ] | **smo šli** (also: smo šle, šli smo, šle smo) | we went |  | A group with at least one man: šli. Only women: šle. |
+| [ ] | **jedel** (also: jedla) | ate / had / was eating |  | Irregular: jedel (man), jedla (woman). |
+| [ ] | **pil** (also: pila) | drank / had / was drinking |  | Past of pijem: pil / pila sem. |
+| [ ] | **kupil** (also: kupila) | bought |  | A woman says kupila: kupila sem kruh. |
+| [ ] | **za zajtrk** | for breakfast |  | Also: za kosilo (for lunch), za večerjo (for dinner). |
+| [ ] | **kako je bilo** | how was it |  |  |
+| [ ] | **super** | great / super / awesome |  | Very common and casual. Never changes its ending. |
+| [ ] | **zabavno** | fun / entertaining |  | Bilo je zabavno. = It was fun. |
+| [ ] | **dolgočasno** | boring |  | Bilo je dolgočasno. = It was boring. |
 
 ## Sentences
 
@@ -500,6 +519,32 @@ Generated 2026-12-01 · 257 words · 229 sentences · 48 tips · 17 stories · 8
 | [ ] | **Kosilo je ob dveh.** | Lunch is at two. |  |
 | [ ] | **Večerja je ob sedmih.** | Dinner is at seven. |  |
 | [ ] | **Ob desetih je malica.** | At ten there is a snack break. |  |
+| [ ] | **Včeraj sem bil doma.**<br>also accepted: Včeraj sem bila doma. | I was at home yesterday. |  |
+| [ ] | **Kje si bila včeraj?**<br>also accepted: Kje si bil včeraj? | Where were you yesterday? |  |
+| [ ] | **Bil sem v kinu.**<br>also accepted: Bila sem v kinu. | I was at the cinema. |  |
+| [ ] | **Bila sem na univerzi.**<br>also accepted: Bil sem na univerzi. | I was at the university. |  |
+| [ ] | **Včeraj je bilo lepo.** | It was nice yesterday. |  |
+| [ ] | **Kaj si delal včeraj?**<br>also accepted: Kaj si delala včeraj? · Kaj si včeraj delal? · Kaj si včeraj delala? | What did you do yesterday? |  |
+| [ ] | **Gledala sem film.**<br>also accepted: Gledal sem film. | I watched a film. |  |
+| [ ] | **Poslušal sem glasbo.**<br>also accepted: Poslušala sem glasbo. | I listened to music. |  |
+| [ ] | **Včeraj sem delal v knjižnici.**<br>also accepted: Včeraj sem delala v knjižnici. | Yesterday I worked in the library. |  |
+| [ ] | **V soboto sem spala do devetih.**<br>also accepted: V soboto sem spal do devetih. | On Saturday I slept until nine. |  |
+| [ ] | **Šel sem v kino.**<br>also accepted: Šla sem v kino. | I went to the cinema. |  |
+| [ ] | **Kam si šla?**<br>also accepted: Kam si šel? | Where did you go? |  |
+| [ ] | **Včeraj sem šel na sprehod.**<br>also accepted: Včeraj sem šla na sprehod. | Yesterday I went for a walk. |  |
+| [ ] | **V soboto smo šli na Pohorje.**<br>also accepted: V soboto smo šle na Pohorje. | On Saturday we went to Pohorje. |  |
+| [ ] | **Šli smo na kavo.**<br>also accepted: Šle smo na kavo. | We went for a coffee. |  |
+| [ ] | **Za zajtrk sem jedel burek.**<br>also accepted: Za zajtrk sem jedla burek. | I had a burek for breakfast. |  |
+| [ ] | **Pila sem kavo.**<br>also accepted: Pil sem kavo. | I drank coffee. |  |
+| [ ] | **Kaj si jedel?**<br>also accepted: Kaj si jedla? | What did you eat? |  |
+| [ ] | **V pekarni sem kupila kruh.**<br>also accepted: V pekarni sem kupil kruh. | I bought bread at the bakery. |  |
+| [ ] | **Kako je bilo?** | How was it? |  |
+| [ ] | **Bilo je super!** | It was great! |  |
+| [ ] | **Bilo je zelo zabavno.** | It was a lot of fun. |  |
+| [ ] | **Bilo je dolgočasno.** | It was boring. |  |
+| [ ] | **Film je bil dober.** | The film was good. |  |
+| [ ] | **Kava je bila dobra.** | The coffee was good. |  |
+| [ ] | **Kosilo je bilo dobro.** | The lunch was good. |  |
 
 ## Lesson dialogues (lines + reply options)
 
@@ -751,6 +796,31 @@ Generated 2026-12-01 · 257 words · 229 sentences · 48 tips · 17 stories · 8
 - [ ] correct reply: **Ob dveh.**: At two.
 - [ ] wrong options (should be clearly wrong, but real Slovenian): **Ob desetih.**, **Kosilo je dobro.**
 
+**u13l1 · Where were you?**: Answer: at home
+- [ ] nika: **Kje si bil včeraj?**: Where were you yesterday?
+- [ ] correct reply: **Doma.**: At home.
+- [ ] wrong options (should be clearly wrong, but real Slovenian): **Domov.**, **Jutri.**
+
+**u13l2 · What did you do?**: Say you watched a film
+- [ ] nika: **Kaj si delala včeraj?**: What did you do yesterday?
+- [ ] correct reply: **Gledala sem film.**: I watched a film.
+- [ ] wrong options (should be clearly wrong, but real Slovenian): **Gledam film.**, **Grem v kino.**
+
+**u13l3 · Where did you go?**: Say you went to Pohorje
+- [ ] luka: **Kam si šel v soboto?**: Where did you go on Saturday?
+- [ ] correct reply: **Šel sem na Pohorje.**: I went to Pohorje.
+- [ ] wrong options (should be clearly wrong, but real Slovenian): **Grem na Pohorje.**, **Bil sem doma.**
+
+**u13l4 · What did you eat?**: Say you had a burek
+- [ ] gregor: **Dober dan! Kaj ste jedli za zajtrk?**: Good day! What did you have for breakfast?
+- [ ] correct reply: **Jedla sem burek.**: I had a burek.
+- [ ] wrong options (should be clearly wrong, but real Slovenian): **Burek, prosim.**, **Pila sem kavo.**
+
+**u13l5 · How was it?**: Say it was great
+- [ ] nika: **Kako je bilo v kinu?**: How was it at the cinema?
+- [ ] correct reply: **Bilo je super!**: It was great!
+- [ ] wrong options (should be clearly wrong, but real Slovenian): **Kako je bilo?**, **Grem v kino.**
+
 ## Fill in the blank (lessons)
 
 Lessons also generate these automatically from the sentences above: one word is blanked and the wrong options are other endings of that word (kava → kavo / kave / kavi), taken from the course itself or from regular -a / -o noun endings. They are wrong on purpose; please flag any that would actually also be correct in the sentence. Hand-authored ones:
@@ -760,6 +830,8 @@ Lessons also generate these automatically from the sentences above: one word is 
 - [ ] u6l1: **Rad imam kavo.** _(blank: kavo; distractors: generated endings)_
 - [ ] u6l3: **Želim kavo z mlekom.** _(blank: kavo … mlekom; distractors: generated endings)_
 - [ ] u6l4: **Poslušam glasbo.** _(blank: glasbo; distractors: generated endings)_
+- [ ] u13l1: **Včeraj je bilo lepo.** _(blank: bilo; distractors: bil, bila)_
+- [ ] u13l5: **Kosilo je bilo dobro.** _(blank: bilo; distractors: bil, bila)_
 
 ## Type the number (generated)
 
@@ -845,6 +917,13 @@ Each pattern is filled with words the learner knows. Every slot form is hand-wri
 - [ ] note: Nimam (I don't have) takes the "not" ending: kava → nimam kave, kruh → nimam kruha, mleko → nimam mleka.
 - [ ] slot 1: **kruha** (any bread), **mleka** (any milk), **kave** (any coffee), **vode** (any water), **sira** (any cheese), **ključa** (a key), **vozovnice** (a ticket), **brata** (a brother), **sestre** (a sister)
 - makes 9 sentences
+
+### Yesterday I … (`yesterday`): **Včeraj sem {0}.**
+
+- [ ] example: **Včeraj sem bil doma.** = Yesterday I was at home.
+- [ ] note: Včeraj sem + what you did. A man says gledal, šel, bil; a woman says gledala, šla, bila. Both are always right here.
+- [ ] slot 1: **bil doma** (was at home), **bil na univerzi** (was at the university), **gledal film** (watched a film), **poslušal glasbo** (listened to music), **delal v knjižnici** (worked in the library), **šel v kino** (went to the cinema), **šel na sprehod** (went for a walk), **šel na kavo** (went for a coffee), **jedel pico** (ate a pizza), **pil kavo** (drank coffee), **kupil kruh** (bought bread)
+- makes 11 sentences
 
 ## Stories
 
@@ -1073,6 +1152,18 @@ Read in order, like a little scene. "you" is Alex, an Erasmus student. Wrong opt
 - [ ] nika: **Zvečer gremo v kino. Greš?**: In the evening we are going to the cinema. Are you coming?
 - [ ] you (Say you can't, you have an exam): **Ne morem, imam izpit.**: I can't, I have an exam. _(wrong options: Ja, grem! · Lahko noč!)_
 - [ ] nika: **Škoda! Srečno na izpitu!**: Too bad! Good luck with the exam!
+
+### story-saturday · So, how was Saturday?
+- [ ] nika: **Živjo, Alex! Kako je bilo v soboto?**: Hi, Alex! How was Saturday?
+- [ ] you (Say it was great): **Bilo je super!**: It was great! _(wrong options: Bilo je dolgočasno. · Grem domov.)_
+- [ ] nika: **Super! Kaj si delal?**: Great! What did you do?
+- [ ] you (Say you went to Pohorje): **Šel sem na Pohorje.**: I went to Pohorje. _(wrong options: Grem na Pohorje. · Bil sem doma.)_
+- [ ] nika: **Jaz sem bila doma.**: I was at home.
+- [ ] nika: **Spala sem do devetih.**: I slept until nine. _(form the sentence you hear; decoy tiles: spim, devet)_
+- [ ] nika: **Potem sem gledala film.**: Then I watched a film.
+- [ ] nika: **Bilo je dolgočasno!**: It was boring! _(gap: dolgočasno; distractors: zabavno, super)_
+- [ ] you (Suggest going for a coffee): **Gremo na kavo?**: Shall we go for a coffee? _(wrong options: Kako je bilo? · Lahko noč!)_
+- [ ] nika: **Ja! Gremo!**: Yes! Let's go!
 
 ## Podcasts (Slovenian bits only; the rest is English)
 
@@ -1913,6 +2004,55 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 > In Slovenia, malica is a proper meal break in the middle of the morning, at school and at work.
 > Students can get cheap lunches at many restaurants through the student meal scheme (študentska prehrana, often called boni). Ask your international office how to sign up.
 
+
+### Yesterday: the past tense (`past-tense`)
+> Slovenian has one past tense, and it is easy to build: sem (I am) + the l-form of the verb.
+> The l-form shows who did it: a man says bil, a woman says bila. Sem still takes second place: Včeraj sem bil doma. / Bil sem doma.
+
+|  | a man | a woman |
+|---|---|---|
+| I was | sem bil | sem bila |
+| you were | si bil | si bila |
+| he / she was | je bil | je bila |
+| it was | je bilo |  |
+
+- [ ] table checked
+- [ ] **Včeraj sem bil doma.**: I was at home yesterday. _(a man)_
+- [ ] **Včeraj sem bila doma.**: I was at home yesterday. _(a woman)_
+- [ ] **Včeraj je bilo lepo.**: It was nice yesterday.
+- [ ] note: In the app, both bil and bila are always right when you talk about yourself.
+
+### Making the l-form (`past-l-form`)
+> Most verbs make the l-form from the dictionary form: drop -ti, add -l (man) or -la (woman).
+> A few everyday verbs are irregular. Learn them as words: šel / šla (went), jedel / jedla (ate).
+
+| now | past (man) | past (woman) |
+|---|---|---|
+| delam | delal | delala |
+| gledam | gledal | gledala |
+| pijem | pil | pila |
+| spim | spal | spala |
+| grem | šel | šla |
+
+- [ ] table checked
+- [ ] **Gledal sem film.**: I watched a film.
+- [ ] **Šla sem v kino.**: I went to the cinema.
+- [ ] **Šli smo na kavo.**: We went for a coffee. _(a group: -li)_
+
+### The film was good (`past-agree`)
+> When a thing "was", the l-form matches the thing's gender, just like "good" does.
+
+| Gender | was | Example |
+|---|---|---|
+| masculine | je bil | Film je bil dober. |
+| feminine | je bila | Kava je bila dobra. |
+| neuter | je bilo | Kosilo je bilo dobro. |
+
+- [ ] table checked
+- [ ] **Film je bil dober.**: The film was good.
+- [ ] **Kava je bila dobra.**: The coffee was good.
+- [ ] **Kosilo je bilo dobro.**: The lunch was good.
+- [ ] note: Bilo je super! works for anything: a party, a trip, a weekend.
 
 ## In-app phrases outside lessons
 

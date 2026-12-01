@@ -1,6 +1,7 @@
 import type { ExerciseSpec, Lesson, Unit } from './types.ts';
 import { unitReview } from './unitReview.ts';
 import { A1_UNITS } from './a1/index.ts';
+import { A2_UNITS } from './a2/index.ts';
 
 // Small spec helpers keep lesson definitions readable.
 const teach = (word: string): ExerciseSpec => ({ type: 'teach', word });
@@ -695,7 +696,7 @@ const AUTHORED: Unit[] = [
 ];
 
 /** Every unit ends with a generated review lesson. */
-export const UNITS: Unit[] = [...AUTHORED, ...A1_UNITS].map((u) => (u.lessons.length ? { ...u, lessons: [...u.lessons, unitReview(u)] } : u));
+export const UNITS: Unit[] = [...AUTHORED, ...A1_UNITS, ...A2_UNITS].map((u) => (u.lessons.length ? { ...u, lessons: [...u.lessons, unitReview(u)] } : u));
 
 export const ALL_LESSONS: Lesson[] = UNITS.flatMap((u) => u.lessons);
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(ALL_LESSONS.map((l) => [l.id, l]));

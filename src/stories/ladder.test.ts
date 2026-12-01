@@ -68,8 +68,8 @@ describe('ladder beats: answer checking', () => {
 });
 
 describe('ladder beats: content', () => {
-  it('there are 17 stories', () => {
-    expect(STORIES).toHaveLength(17);
+  it('there are 18 stories', () => {
+    expect(STORIES).toHaveLength(18);
   });
 
   it.each(STORIES.map((s) => [s.id, s] as const))('%s: 2–4 ladder beats of 2+ kinds, all references resolve', (_id, s) => {

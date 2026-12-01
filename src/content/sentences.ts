@@ -1,5 +1,6 @@
 import type { Sentence } from './types.ts';
 import { A1_SENTENCES } from './a1/index.ts';
+import { A2_SENTENCES } from './a2/index.ts';
 
 /**
  * Sentence bank. Short, common, high-confidence sentences only.
@@ -100,6 +101,6 @@ const BASE: Sentence[] = [
   S({ id: 'lep_vikend', sl: 'Lep vikend!', en: 'Have a nice weekend!', enAlts: ['Nice weekend!', 'Have a good weekend!'], words: ['lep_vikend'] }),
 ];
 
-export const SENTENCES: Sentence[] = [...BASE, ...A1_SENTENCES];
+export const SENTENCES: Sentence[] = [...BASE, ...A1_SENTENCES, ...A2_SENTENCES];
 
 export const SENTENCE_BY_ID: Record<string, Sentence> = Object.fromEntries(SENTENCES.map((s) => [s.id, s]));

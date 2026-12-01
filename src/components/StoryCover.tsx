@@ -446,6 +446,34 @@ const COVERS: Record<string, Cover> = {
       </>
     ),
   },
+  // So, how was Saturday?: a photo of Pohorje from Alex's trip, sun over the green hills
+  'story-saturday': {
+    bg: '#dbe9ff',
+    disc: '#eef4ff',
+    art: (
+      <>
+        <Ground y={85} rx={27} />
+        <g transform="rotate(-7 50 52)">
+          <rect x="21" y="19" width="58" height="64" rx="5" fill={SNOW[1]} />
+          <rect x="21" y="17" width="58" height="64" rx="5" fill={SNOW[0]} />
+          <rect x="27" y="23" width="46" height="42" rx="3" fill={SEA[2]} />
+          <circle cx="62" cy="33" r="6" fill={GOLD[0]} />
+          <circle cx="62" cy="33" r="3.5" fill={GOLD[2]} />
+          <path d="M27 58 L41 38 L49 48 L57 41 L73 58 V65 H27 Z" fill={ALPINE[1]} />
+          <path d="M41 38 L45.5 44.5 L42 46 L39 43.5 L36.5 45 Z" fill={SNOW[0]} />
+          <path d="M27 60 Q40 50 50 58 T73 56 V65 H27 Z" fill={ALPINE[0]} />
+          <path d="M27 64 Q43 58 73 63 V65 H27 Z" fill={ALPINE[2]} />
+          <rect x="33" y="71" width="22" height="4" rx="2" fill={SNOW[1]} />
+        </g>
+        <g transform="rotate(14 70 74)">
+          <rect x="60" y="66" width="22" height="13" rx="3" fill={POPPY[1]} />
+          <rect x="60" y="64" width="22" height="13" rx="3" fill={POPPY[0]} />
+          <rect x="64" y="68" width="10" height="2.5" rx="1.25" fill={POPPY[2]} />
+          <rect x="64" y="72" width="14" height="2.5" rx="1.25" fill={POPPY[2]} />
+        </g>
+      </>
+    ),
+  },
 };
 
 export const COVER_IDS = Object.keys(COVERS);

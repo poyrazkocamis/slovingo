@@ -96,7 +96,7 @@ describe('story data: moods and covers', () => {
     }
   });
   it('every story has its own cover, and no cover is orphaned', () => {
-    expect(STORIES).toHaveLength(17);
+    expect(STORIES).toHaveLength(18);
     for (const st of STORIES) expect(hasCover(st.id), st.id).toBe(true);
     expect(new Set(COVER_IDS)).toEqual(new Set(STORIES.map((s) => s.id)));
   });

@@ -1,5 +1,6 @@
 import type { Tip } from './types.ts';
 import { A1_TIPS } from './a1/index.ts';
+import { A2_TIPS } from './a2/index.ts';
 
 /**
  * Guidebook pages (Duolingo-style "tips"). Lesson tips appear once before their lesson and always in the
@@ -303,6 +304,6 @@ const TIPS_U1_U4: Tip[] = [
   }),
 ];
 
-export const TIPS: Tip[] = [...TIPS_U1_U4, ...A1_TIPS];
+export const TIPS: Tip[] = [...TIPS_U1_U4, ...A1_TIPS, ...A2_TIPS];
 
 export const TIP_BY_ID: Record<string, Tip> = Object.fromEntries(TIPS.map((t) => [t.id, t]));

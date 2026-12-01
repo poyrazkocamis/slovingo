@@ -8,12 +8,14 @@ const rec = { completions: 1, bestAccuracy: 1, perfect: true, lastAt: '2026-11-3
 const s1Lessons = UNITS.filter((u) => (u.section ?? 1) === 1).flatMap((u) => u.lessons.map((l) => l.id));
 
 describe('section progress', () => {
-  it('a new learner is at the start of section 1; later sections are the trail ahead', () => {
+  it('a new learner is at the start of section 1; section 2 (has units) is next, later ones are the trail ahead', () => {
     const p = sectionProgress({});
-    expect(p.map((x) => x.state)).toEqual(['current', 'ahead', 'ahead', 'ahead']);
+    expect(p.map((x) => x.state)).toEqual(['current', 'next', 'ahead', 'ahead']);
     expect(p[0]).toMatchObject({ done: 0, fraction: 0, unitsDone: 0 });
     expect(p[0].total).toBe(s1Lessons.length);
-    expect(p[1]).toMatchObject({ total: 0, fraction: 0 });
+    const s2Lessons = UNITS.filter((u) => u.section === 2).flatMap((u) => u.lessons).length;
+    expect(p[1]).toMatchObject({ total: s2Lessons, fraction: 0 });
+    expect(p[2]).toMatchObject({ total: 0, fraction: 0 });
   });
 
   it('counts finished lessons (unit reviews too) and finished units', () => {

@@ -1,6 +1,7 @@
 import type { CastId } from '../characters/names.ts';
 import type { VoiceId } from '../lib/voices.ts';
 import { A1_PODCASTS } from './a1/index.ts';
+import { A2_PODCASTS } from './a2/index.ts';
 import { VOCAB_BY_ID } from './vocab.ts';
 
 /**
@@ -219,7 +220,7 @@ const BASE: Podcast[] = [
   }),
 ];
 
-export const PODCASTS: Podcast[] = [...BASE, ...A1_PODCASTS];
+export const PODCASTS: Podcast[] = [...BASE, ...A1_PODCASTS, ...A2_PODCASTS];
 
 export const PODCAST_BY_ID: Record<string, Podcast> = Object.fromEntries(PODCASTS.map((p) => [p.id, p]));
 

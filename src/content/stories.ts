@@ -1,5 +1,6 @@
 import type { CastId } from '../characters/names.ts';
 import { A1_STORIES } from './a1/index.ts';
+import { A2_STORIES } from './a2/index.ts';
 import { tf, chunk, missing, why, hear, feel } from './ladderKit.ts';
 
 /**
@@ -308,7 +309,7 @@ const BASE: Story[] = [
   }),
 ];
 
-export const STORIES: Story[] = [...BASE, ...A1_STORIES];
+export const STORIES: Story[] = [...BASE, ...A1_STORIES, ...A2_STORIES];
 
 export const STORY_BY_ID: Record<string, Story> = Object.fromEntries(STORIES.map((s) => [s.id, s]));
 

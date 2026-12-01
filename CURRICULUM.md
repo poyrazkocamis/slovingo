@@ -80,7 +80,9 @@ All 12 units are playable: 54 lessons, a guidebook per unit (key phrases, gramma
 | 11 | Talk about your family | video call home | family words, *imam brata / sestro* (accusative), possessives |
 | 12 | Describe your day | daily routine | reflexive *se*, frequency words |
 
-## Section 2: A2 "Living like a local" (units 13 to 28)
+## Section 2: A2 "Living like a local" (units 13 to 28): IN PROGRESS (unit 13 built 2026-12-02)
+
+Unit files live in `src/content/a2/` (one per unit, same shape as `a1/`), wired in through `a2/index.ts`. Unit 13: 5 lessons, 19 words, 26 sentences, 3 tips (past tense, l-form, past agreement), story "So, how was Saturday?", plus the Sentence builder pattern "Včeraj sem …". Every "I" sentence accepts both bil and bila.
 
 | # | Can-do title | Theme / scene | Grammar |
 |---|---|---|---|
@@ -198,6 +200,6 @@ Duolingo puts **stories** and **audio episodes** right on the path, between less
 
 ## Not done yet (honest)
 
-- Section 1 (A1, units 1 to 12) is built: 54 lessons, 17 stories, 8 podcast episodes, a guidebook per unit. Sections 2 to 4 (A2 to B2) are a plan, to be built one section at a time.
+- Section 1 (A1, units 1 to 12) is built: 54 lessons, 17 stories, 8 podcast episodes, a guidebook per unit. Section 2 (A2) has unit 13; units 14 to 28 and Sections 3 to 4 are a plan, built one unit at a time.
 - No data skeleton for units 5 to 60 yet: empty units in `src/content/units.ts` would show locked nodes with no lessons, so each unit is added only when it has verified sentences.
 - A Slovenian teacher should check the grammar order, especially when the dual and verbal aspect are introduced.

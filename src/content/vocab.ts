@@ -1,5 +1,6 @@
 import type { Word } from './types.ts';
 import { A1_WORDS } from './a1/index.ts';
+import { A2_WORDS } from './a2/index.ts';
 
 /**
  * Vocabulary bank. Simple, high-frequency, high-confidence items only.
@@ -133,6 +134,6 @@ const BASE: Word[] = [
   W({ id: 'lep_vikend', sl: 'lep vikend', en: 'have a nice weekend', enAlts: ['nice weekend'], pos: 'phrase' }),
 ];
 
-export const VOCAB: Word[] = [...BASE, ...A1_WORDS];
+export const VOCAB: Word[] = [...BASE, ...A1_WORDS, ...A2_WORDS];
 
 export const VOCAB_BY_ID: Record<string, Word> = Object.fromEntries(VOCAB.map((w) => [w.id, w]));

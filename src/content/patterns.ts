@@ -18,6 +18,8 @@ export interface Filler {
   /** dictionary form of the word that changes in this slot (kava for kavo): the near-form decoys in "fill in the blank" */
   nom?: string;
   g?: Gender;
+  /** the woman's form, when the slot talks about "I" in the past (gledala film for gledal film); also accepted */
+  alt?: string;
 }
 
 export interface Pattern {
@@ -160,6 +162,22 @@ const NOT_HAVE: Filler[] = [
   f('sestre', 'a sister', ['sestra'], 'sestra', 'f'),
 ];
 
+/** what you did: the l-form, a man's and a woman's (alt) */
+const w = (sl: string, alt: string, en: string, needs: string[]): Filler => ({ sl, alt, en, needs });
+const DID: Filler[] = [
+  w('bil doma', 'bila doma', 'was at home', ['sem_bil', 'doma']),
+  w('bil na univerzi', 'bila na univerzi', 'was at the university', ['sem_bil', 'univerza']),
+  w('gledal film', 'gledala film', 'watched a film', ['gledal', 'film']),
+  w('poslušal glasbo', 'poslušala glasbo', 'listened to music', ['poslusal', 'glasba']),
+  w('delal v knjižnici', 'delala v knjižnici', 'worked in the library', ['delal', 'knjiznica']),
+  w('šel v kino', 'šla v kino', 'went to the cinema', ['sem_sel', 'kino']),
+  w('šel na sprehod', 'šla na sprehod', 'went for a walk', ['sem_sel', 'sprehod']),
+  w('šel na kavo', 'šla na kavo', 'went for a coffee', ['sem_sel', 'na_kavo']),
+  w('jedel pico', 'jedla pico', 'ate a pizza', ['jedel', 'pica']),
+  w('pil kavo', 'pila kavo', 'drank coffee', ['pil', 'kava']),
+  w('kupil kruh', 'kupila kruh', 'bought bread', ['kupil', 'kruh']),
+];
+
 const WHEN: Filler[] = [
   f('Danes', 'Today', ['danes']),
   f('Jutri', 'Tomorrow', ['jutri']),
@@ -280,6 +298,17 @@ export const PATTERNS: Pattern[] = [
     note: 'Nimam (I don\'t have) takes the "not" ending: kava → nimam kave, kruh → nimam kruha, mleko → nimam mleka.',
     yourTurn: 'Say something you have run out of.',
   }),
+  P({
+    id: 'yesterday',
+    title: 'Yesterday I …',
+    after: 'u13l3',
+    frameWords: ['vceraj', 'sem_bil'],
+    sl: 'Včeraj sem {0}.',
+    en: 'Yesterday I {0}.',
+    slots: [DID],
+    note: 'Včeraj sem + what you did. A man says gledal, šel, bil; a woman says gledala, šla, bila. Both are always right here.',
+    yourTurn: 'Tell Nika one thing you really did yesterday.',
+  }),
 ];
 // Keep PATTERNS in course order (by `after`): the Sentence builder offers the newest unpractised pattern first.
 
@@ -292,9 +321,13 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** The pattern filled in: Slovenian (primary + accepted alternatives) and English. */
 export function fill(p: Pattern, picks: Filler[]): { sl: string; slAlts: string[]; en: string } {
-  const put = (frame: string, side: 'sl' | 'en') =>
-    cap(frame.replace(/\{(\d)\}/g, (_, i) => picks[+i][side]).replace('{adj}', picks[0].g ? GOOD[picks[0].g] : 'dobro'));
-  return { sl: put(p.sl, 'sl'), slAlts: (p.slAlts ?? []).map((a) => put(a, 'sl')), en: put(p.en, 'en') };
+  const put = (frame: string, side: 'sl' | 'en', woman = false) =>
+    cap(frame.replace(/\{(\d)\}/g, (_, i) => (woman && side === 'sl' ? picks[+i].alt ?? picks[+i].sl : picks[+i][side])).replace('{adj}', picks[0].g ? GOOD[picks[0].g] : 'dobro'));
+  const frames = [p.sl, ...(p.slAlts ?? [])];
+  const woman = picks.some((x) => x.alt) ? frames.map((f) => put(f, 'sl', true)) : [];
+  const sl = put(p.sl, 'sl');
+  const slAlts = [...frames.slice(1).map((f) => put(f, 'sl')), ...woman].filter((x, i, all) => x !== sl && all.indexOf(x) === i);
+  return { sl, slAlts, en: put(p.en, 'en') };
 }
 
 /** Every sentence the pattern can make from these fillers (no filler twice: "kavo in kavo" is not an order). */
