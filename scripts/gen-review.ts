@@ -15,6 +15,7 @@ import { NUMBER_VALUES, digitItem, priceText } from '../src/content/numbers.ts';
 import { ACHIEVEMENTS } from '../src/lib/achievements.ts';
 import { MONTH_MEDALS } from '../src/components/medalNames.ts';
 import { SECTIONS } from '../src/content/sections.ts';
+import { GOOD, PATTERNS, expansions, fill } from '../src/content/patterns.ts';
 
 const lines: string[] = [];
 const box = (v: boolean) => (v ? '[x]' : '[ ]');
@@ -79,6 +80,22 @@ lines.push('');
 lines.push(`- [ ] also accepted for 1 and 2: ${[1, 2].map((n) => digitItem(n)!.accepted.map((a) => `**${a}**`).join(' / ')).join('; ')}`);
 lines.push(`- [ ] prices: ${Object.values(NUMBER_VALUES).filter((n) => priceText(n)).map((n) => `${n} € = **${priceText(n)}**`).join(', ')}`);
 lines.push('');
+
+lines.push('## Sentence builder patterns (Practice)');
+lines.push('');
+lines.push('Each pattern is filled with words the learner knows. Every slot form is hand-written in `src/content/patterns.ts`; check the frame, then each slot form in the list.');
+lines.push('');
+for (const p of PATTERNS) {
+  const ex = fill(p, p.slots.map((slot, i) => slot[i] ?? slot[0]));
+  lines.push(`### ${p.title} (\`${p.id}\`): **${p.sl}**${p.slAlts?.length ? ` · also: ${p.slAlts.join(' / ')}` : ''}`);
+  lines.push('');
+  lines.push(`- ${box(p.verified)} example: **${ex.sl}** = ${ex.en}`);
+  lines.push(`- ${box(p.verified)} note: ${p.note}`);
+  p.slots.forEach((slot, i) => lines.push(`- ${box(p.verified)} slot ${i + 1}: ${slot.map((x) => `**${x.sl}** (${x.en})`).join(', ')}`));
+  if (p.sl.includes('{adj}')) lines.push(`- ${box(p.verified)} "good" by gender: ${Object.entries(GOOD).map(([g, w]) => `${g} **${w}**`).join(', ')}`);
+  lines.push(`- makes ${expansions(p).length} sentences`);
+  lines.push('');
+}
 
 lines.push('## Stories');
 lines.push('');

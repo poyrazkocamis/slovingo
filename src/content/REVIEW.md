@@ -768,6 +768,77 @@ A digit or a price is shown ("7", "5 €") and the learner writes it out. Digits
 - [ ] also accepted for 1 and 2: **ena** / **en**; **dva** / **dve**
 - [ ] prices: 1 € = **en evro**, 2 € = **dva evra**, 5 € = **pet evrov**, 6 € = **šest evrov**, 7 € = **sedem evrov**, 8 € = **osem evrov**, 9 € = **devet evrov**, 10 € = **deset evrov**, 11 € = **enajst evrov**, 12 € = **dvanajst evrov**, 15 € = **petnajst evrov**, 20 € = **dvajset evrov**, 30 € = **trideset evrov**, 50 € = **petdeset evrov**, 100 € = **sto evrov**
 
+## Sentence builder patterns (Practice)
+
+Each pattern is filled with words the learner knows. Every slot form is hand-written in `src/content/patterns.ts`; check the frame, then each slot form in the list.
+
+### The … is good (`good`): **{0} je {adj}.**
+
+- [ ] example: **Kruh je dober.** = The bread is good.
+- [ ] note: "Good" matches the word: kruh je dober (masculine), kava je dobra (feminine), mleko je dobro (neuter).
+- [ ] slot 1: **kruh** (the bread), **burek** (the burek), **čaj** (the tea), **rogljič** (the croissant), **sir** (the cheese), **sladoled** (the ice cream), **kava** (the coffee), **pica** (the pizza), **čokolada** (the chocolate), **mleko** (the milk), **pivo** (the beer), **vino** (the wine)
+- [ ] "good" by gender: m **dober**, f **dobra**, n **dobro**
+- makes 12 sentences
+
+### … and …, please (`two-things`): **{0} in {1}, prosim.**
+
+- [ ] example: **Kavo in čaj, prosim.** = A coffee and a tea, please.
+- [ ] note: Order two things at once with in (and). Feminine words take their ordering ending: kava → kavo.
+- [ ] slot 1: **kavo** (a coffee), **čaj** (a tea), **vodo** (water), **rogljič** (a croissant), **burek** (a burek), **kruh** (bread), **mleko** (milk), **sladoled** (an ice cream), **pico** (a pizza), **pivo** (a beer), **kozarec vode** (a glass of water)
+- [ ] slot 2: **kavo** (a coffee), **čaj** (a tea), **vodo** (water), **rogljič** (a croissant), **burek** (a burek), **kruh** (bread), **mleko** (milk), **sladoled** (an ice cream), **pico** (a pizza), **pivo** (a beer), **kozarec vode** (a glass of water)
+- makes 110 sentences
+
+### How much is …? (`price`): **Koliko stane {0}?**
+
+- [ ] example: **Koliko stane kruh?** = How much is the bread?
+- [ ] note: Koliko stane + the thing, as it is in the dictionary: Koliko stane kava?
+- [ ] slot 1: **kruh** (the bread), **burek** (the burek), **čaj** (the tea), **rogljič** (the croissant), **sir** (the cheese), **sladoled** (the ice cream), **kava** (the coffee), **pica** (the pizza), **čokolada** (the chocolate), **pivo** (the beer), **vino** (the wine), **vozovnica** (a ticket), **majica** (the T-shirt), **jakna** (the jacket), **pulover** (the sweater), **kapa** (the hat)
+- makes 16 sentences
+
+### Where is …? (`where`): **Kje je {0}?**
+
+- [ ] example: **Kje je postaja?** = Where is the stop?
+- [ ] note: Kje je + the place: Kje je postaja? Works for anything you are looking for.
+- [ ] slot 1: **postaja** (the stop), **univerza** (the university), **lekarna** (the pharmacy), **knjižnica** (the library), **kuhinja** (the kitchen), **stranišče** (the toilet), **pekarna** (the bakery), **kino** (the cinema)
+- makes 8 sentences
+
+### I have … (`have`): **Imam {0}.**
+
+- [ ] example: **Imam ključ.** = I have a key.
+- [ ] note: Imam + the thing, with the same ending as when you order: vozovnica → Imam vozovnico.
+- [ ] slot 1: **ključ** (a key), **vprašanje** (a question), **vozovnico** (a ticket), **jabolko** (an apple), **banano** (a banana), **izpit** (an exam), **kruh** (bread)
+- makes 7 sentences
+
+### Do you have …? (`do-you-have`): **Imate {0}?**
+
+- [ ] example: **Imate kruh?** = Do you have bread?
+- [ ] note: Polite, for shops and cafés: Imate kruh? Feminine words change: Imate kavo?
+- [ ] slot 1: **kruh** (bread), **mleko** (milk), **sir** (cheese), **kavo** (coffee), **vodo** (water), **pico** (pizza), **sladoled** (ice cream), **čokolado** (chocolate)
+- makes 8 sentences
+
+### I like … and … (`like`): **Rad imam {0} in {1}.** · also: Rada imam {0} in {1}.
+
+- [ ] example: **Rad imam kavo in čaj.** = I like coffee and tea.
+- [ ] note: A man says rad imam, a woman says rada imam. The things you like take the ordering ending: pica → pico.
+- [ ] slot 1: **kavo** (coffee), **čaj** (tea), **pico** (pizza), **sladoled** (ice cream), **čokolado** (chocolate), **glasbo** (music), **burek** (burek), **pivo** (beer), **vino** (wine), **sir** (cheese)
+- [ ] slot 2: **kavo** (coffee), **čaj** (tea), **pico** (pizza), **sladoled** (ice cream), **čokolado** (chocolate), **glasbo** (music), **burek** (burek), **pivo** (beer), **vino** (wine), **sir** (cheese)
+- makes 90 sentences
+
+### I'd like …, please (`want`): **Želim {0}, prosim.**
+
+- [ ] example: **Želim kavo, prosim.** = I'd like a coffee, please.
+- [ ] note: Želim + what you want, then prosim. Polite and simple for any order.
+- [ ] slot 1: **kavo** (a coffee), **čaj** (a tea), **vodo** (water), **rogljič** (a croissant), **burek** (a burek), **kruh** (bread), **mleko** (milk), **sladoled** (an ice cream), **pico** (a pizza), **pivo** (a beer), **kozarec vode** (a glass of water)
+- makes 11 sentences
+
+### Today I am going … (`going`): **{0} grem {1}.**
+
+- [ ] example: **Danes grem v center.** = Today I'm going to the city centre.
+- [ ] note: When comes first, then grem, then where: Danes grem v kino. After v and na, feminine places end in -o: v knjižnico, na univerzo.
+- [ ] slot 1: **Danes** (Today), **Jutri** (Tomorrow), **Zvečer** (In the evening)
+- [ ] slot 2: **v kino** (to the cinema), **v center** (to the city centre), **v knjižnico** (to the library), **v lekarno** (to the pharmacy), **v pekarno** (to the bakery), **na univerzo** (to the university), **na postajo** (to the stop), **na kavo** (for a coffee), **na koncert** (to a concert), **na izlet** (on a trip), **na sprehod** (for a walk), **domov** (home)
+- makes 36 sentences
+
 ## Stories
 
 Read in order, like a little scene. "you" is Alex, an Erasmus student. Wrong options in "say" should be real Slovenian that just does not fit; gap distractors may be wrong forms on purpose, and so may "missing phrase" look-alikes and "hear" decoy tiles. True/false and "why" questions are English only.

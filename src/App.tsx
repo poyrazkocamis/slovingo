@@ -13,6 +13,7 @@ import { LessonPlayer } from './lesson/LessonPlayer';
 import { LESSON_BY_ID } from './content/units';
 import { buildLegendary, buildLesson, buildPractice, buildRefresh, buildSkipTest, buildWeakSpot, canLegendary, findWeakSpot, REFRESH_MIN_WORDS, tipExample } from './engine/build';
 import { WeakSpotIntro } from './lesson/WeakSpot';
+import { buildDrill, unlockedPatterns } from './engine/drills';
 import { TIP_BY_ID } from './content/tips';
 import { LegendaryIntro } from './lesson/Legendary';
 import { SkipIntro } from './lesson/SkipTest';
@@ -167,6 +168,9 @@ export default function App() {
       break;
     case 'weak':
       content = <WeakRun />;
+      break;
+    case 'build':
+      content = <DrillRun />;
       break;
     case 'story': {
       const story = STORY_BY_ID[route.params[0]];
@@ -339,6 +343,27 @@ function RefreshRun() {
         heading: 'Daily refresh done!',
         message: setup.first ? "That's today's set. Here's a bonus chest, and a fresh set waits tomorrow." : 'Same set as earlier today. A fresh one waits tomorrow.',
       }}
+      onExit={() => navigate('/practice')}
+    />
+  );
+}
+
+/** Sentence builder: patterns filled with words you know (learned words and finished lessons frozen on entry). */
+function DrillRun() {
+  const [setup] = useState(() => {
+    const g = useGame.getState();
+    return { learned: new Set(Object.keys(g.srs)), done: new Set(Object.keys(g.lessons)) };
+  });
+  const ok = unlockedPatterns(setup.learned, setup.done).length > 0;
+  useEffect(() => {
+    if (!ok) navigate('/practice');
+  }, [ok]);
+  if (!ok) return null;
+  return (
+    <LessonPlayer
+      lessonId={null}
+      build={() => buildDrill(setup.learned, setup.done)}
+      resultsText={{ heading: 'Sentences built!', message: 'You made those sentences yourself. That is how real conversations start.' }}
       onExit={() => navigate('/practice')}
     />
   );

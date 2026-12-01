@@ -72,6 +72,19 @@ export function checkAnswer(input: string, accepted: string[], opts: CheckOpts =
   return { ok: false, expected };
 }
 
+/** The accepted answer nearest to what was written (ties: the first listed), to show after a miss. */
+export function closestAnswer(input: string, accepted: string[]): string {
+  const given = stripDiacritics(normalize(input));
+  if (!given || accepted.length < 2) return accepted[0];
+  let best = accepted[0];
+  let bestD = Infinity;
+  for (const a of accepted) {
+    const d = editDistance(given, stripDiacritics(normalize(a)));
+    if (d < bestD) [best, bestD] = [a, d];
+  }
+  return best;
+}
+
 /** Tile answers: compare the ordered word list against accepted sentences. */
 export function checkTiles(words: string[], accepted: string[]): CheckResult {
   return checkAnswer(words.join(' '), accepted, { typos: false });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkAnswer, checkTiles, normalize } from './answer';
+import { checkAnswer, checkTiles, closestAnswer, normalize } from './answer';
 import { reconcileStreak, recordActivity, streakStatus, emptyStreak } from './streak';
 import { lessonXp, levelFor } from './xp';
 import { currentHearts, loseHeart, MAX_HEARTS, REFILL_MS } from './hearts';
@@ -37,6 +37,11 @@ describe('answer checking', () => {
   });
   it('tiles get no typo tolerance (every tile is a real word)', () => {
     expect(checkTiles(['En', 'rogljiča', 'prosim'], ['En rogljič, prosim.']).ok).toBe(false);
+  });
+  it('after a miss, shows the right answer closest to what was written', () => {
+    const accepted = ['Želim kavo, prosim.', 'Želim čaj, prosim.', 'Želim pico, prosim.'];
+    expect(closestAnswer('Želim pica, prosim', accepted)).toBe('Želim pico, prosim.');
+    expect(closestAnswer('', accepted)).toBe('Želim kavo, prosim.');
   });
   it('rejects wrong and empty answers', () => {
     expect(checkAnswer('hvala', ['prosim']).ok).toBe(false);

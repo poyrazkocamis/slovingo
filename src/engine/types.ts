@@ -24,7 +24,8 @@ interface Base {
 
 export type Exercise = Base &
   (
-    | { kind: 'teach'; word: Word }
+    /** `badge`: replaces "New word" (a sentence-pattern example card is not a new word and gets no SRS card) */
+    | { kind: 'teach'; word: Word; badge?: string }
     | { kind: 'say'; text: string; mood: 'cheer' | 'fix' } // Zlatko peeks in between exercises
     | { kind: 'choice'; title: string; prompt: string; speak?: string; options: Option[]; answerId: string; layout: 'cards' | 'list'; answerText: string }
     | { kind: 'tiles'; title: string; prompt: string; promptLang: 'sl' | 'en'; speak?: string; tiles: { id: string; text: string }[]; accepted: string[]; audioOnly?: boolean }

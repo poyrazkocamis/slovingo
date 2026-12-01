@@ -27,6 +27,8 @@ import { WEAK_MIN_WORDS } from '../lib/srs';
 import { TIP_BY_ID } from '../content/tips';
 import { dayKey } from '../lib/date';
 import { RefreshArt, WeakArt } from '../lesson/WeakSpot';
+import { unlockedPatterns } from '../engine/drills';
+import { PATTERNS } from '../content/patterns';
 import s from './Practice.module.css';
 
 export function practiceWordIds(srs: Record<string, import('../lib/srs').SrsCard>, now = new Date()): string[] {
@@ -62,6 +64,7 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
   const learned = words.length;
   const refreshedToday = useGame((g) => !!g.refreshDone?.[dayKey(now)]);
   const weak = useMemo(() => findWeakSpot(srs, lessons, now), [srs, lessons, now]);
+  const patterns = useMemo(() => unlockedPatterns(new Set(Object.keys(srs)), new Set(Object.keys(lessons))), [srs, lessons]);
 
   return (
     <div className="screen">
@@ -125,6 +128,16 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
                 blurb={weak ? `${TIP_BY_ID[weak.tipId]?.title ?? ''} · ${WEAK_LEN} exercises` : ''}
                 lockedText={`Learn ${WEAK_MIN_WORDS} words of one grammar tip to unlock`}
                 action="Fix it"
+              />
+              <ExtraRow
+                href="/build"
+                unlocked={patterns.length > 0}
+                done={false}
+                art={<BuilderArt />}
+                title="Sentence builder"
+                blurb={`${patterns.length} pattern${patterns.length === 1 ? '' : 's'} · make your own sentences with words you know`}
+                lockedText={`Finish “${LESSON_BY_ID[PATTERNS[0].after]?.title}” to unlock`}
+                action="Build"
               />
             </div>
 
@@ -270,6 +283,25 @@ function ExtraRow({ href, unlocked, done, art, title, blurb, lockedText, action 
       </span>
       {done ? <CheckIcon size={26} color="var(--alpine)" /> : !unlocked ? <LockIcon size={26} /> : <span className={s.go}>{action}</span>}
     </button>
+  );
+}
+
+/** Sentence builder card art: two chunky word tiles and a gold slot tile dropping into place. */
+function BuilderArt() {
+  return (
+    <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden>
+      <rect x="6" y="40" width="28" height="20" rx="7" fill="var(--soca-shadow)" />
+      <rect x="6" y="36" width="28" height="20" rx="7" fill="var(--soca)" />
+      <rect x="12" y="44" width="16" height="4" rx="2" fill="#fff" />
+      <rect x="38" y="40" width="30" height="20" rx="7" fill="var(--line)" />
+      <rect x="40" y="42" width="26" height="16" rx="5" fill="none" stroke="var(--gold-shadow, #c99a1b)" strokeWidth="2.5" strokeDasharray="4 3" />
+      <g transform="rotate(-8 53 24)">
+        <rect x="38" y="16" width="30" height="20" rx="7" fill="var(--gold-shadow, #c99a1b)" />
+        <rect x="38" y="12" width="30" height="20" rx="7" fill="var(--gold)" />
+        <rect x="45" y="20" width="16" height="4" rx="2" fill="#fff" />
+      </g>
+      <path d="M53 37 L53 41" stroke="var(--gold)" strokeWidth="3" strokeLinecap="round" />
+    </svg>
   );
 }
 

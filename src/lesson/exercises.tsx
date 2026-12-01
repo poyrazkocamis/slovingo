@@ -324,7 +324,7 @@ export function TeachEx({ ex }: { ex: Extract<Exercise, { kind: 'teach' }> }) {
   return (
     <div className={s.teach}>
       <motion.span className={s.newBadge} initial={{ scale: 0, rotate: -10 }} animate={{ scale: 1, rotate: -3 }} transition={{ type: 'spring', stiffness: 500, damping: 15 }}>
-        New word
+        {ex.badge ?? 'New word'}
       </motion.span>
       <motion.div className={s.teachArt} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 300, damping: 16, delay: 0.05 }}>
         {w.pic ? <Pic id={w.pic} size={short ? 108 : 150} /> : <Zlatko state="talking" size={short ? 104 : 140} cosmetic={cosmetic} />}

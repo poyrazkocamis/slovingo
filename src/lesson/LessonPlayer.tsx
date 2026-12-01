@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Exercise } from '../engine/types';
 import { SKIP_HEARTS, isSloveneForm, toTextMatch } from '../engine/build';
-import { checkAnswer, checkTiles, type CheckResult } from '../lib/answer';
+import { checkAnswer, checkTiles, closestAnswer, type CheckResult } from '../lib/answer';
 import { sfx } from '../lib/sound';
 import { canSay, pauseListening, say, stopSpeech } from '../lib/speech';
 import { currentHearts } from '../lib/hearts';
@@ -212,7 +212,8 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
       // Slovenian: a slip that lands on another real form (kava for kavo) is a mistake, not a typo
       res = checkAnswer(answer.value, ex.accepted, answerSl ? { isWord: isSloveneForm } : {});
       ok = res.ok;
-      correctText = ex.accepted[0];
+      // several right answers (a "your turn" task, ti/vi): show the one closest to what was written
+      correctText = ok ? ex.accepted[0] : closestAnswer(answer.value, ex.accepted);
     }
     setVerdict({ ok, check: res, correct: correctText, picked, freeMiss: !ok && !practice && !ownHearts && (HEART_FREE.has(lessonId ?? '') || ex.kind === 'speak') });
     // Hear the right Slovenian after every answer (it's the sentence you just built, picked or missed).
@@ -236,7 +237,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
       setPhase('results');
       return;
     }
-    const allWords = Array.from(new Set(initial.flatMap((e) => (e.kind === 'teach' ? [e.word.id] : e.words))));
+    const allWords = Array.from(new Set(initial.flatMap((e) => (e.kind === 'teach' && !e.badge ? [e.word.id] : e.words))));
     const sum = completeLesson({ lessonId, correct, total: initial.length, mistakes, maxCombo, words: allWords, wordResults, legendary: legendary ? { passed: true, banked } : undefined, refresh: mode === 'refresh' || undefined });
     setSummary(sum);
     setPhase('results');
@@ -338,7 +339,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
 
   if (phase === 'results' && summary) {
     const acc = correct / Math.max(1, correct + mistakes);
-    return <Results summary={summary} accuracy={acc} maxCombo={maxCombo} practice={practice} newWords={initial.filter((e) => e.kind === 'teach').length} legendary={legendary ? { lessonTitle } : undefined} skipTest={test ? testUnit : undefined} heading={resultsText?.heading} message={resultsText?.message} onDone={onExit} />;
+    return <Results summary={summary} accuracy={acc} maxCombo={maxCombo} practice={practice} newWords={initial.filter((e) => e.kind === 'teach' && !e.badge).length} legendary={legendary ? { lessonTitle } : undefined} skipTest={test ? testUnit : undefined} heading={resultsText?.heading} message={resultsText?.message} onDone={onExit} />;
   }
 
   if (phase === 'checkpoint')
