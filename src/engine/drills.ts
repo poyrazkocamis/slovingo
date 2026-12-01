@@ -21,11 +21,14 @@ export function unlockedPatterns(learned: Set<string>, doneLessons: Set<string>)
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Regular near forms of a feminine -a noun (kava → kava, kavo, kave, kavi): decoys that make you look at the ending. */
-function nearForms(nom: string): string[] {
-  if (!nom.endsWith('a')) return [nom];
-  const stem = nom.slice(0, -1);
-  return ['a', 'o', 'e', 'i'].map((e) => stem + e);
+/**
+ * Regular near forms of a noun, decoys that make you look at the ending: feminine -a (kava, kavo, kave, kavi),
+ * neuter -o (mleko, mleka, mleku), masculine consonant (kruh, kruha, kruhu). Only used on fillers that give `nom`.
+ */
+export function nearForms(nom: string): string[] {
+  if (nom.endsWith('a')) return ['a', 'o', 'e', 'i'].map((e) => nom.slice(0, -1) + e);
+  if (nom.endsWith('o')) return ['o', 'a', 'u'].map((e) => nom.slice(0, -1) + e);
+  return [nom, nom + 'a', nom + 'u'];
 }
 
 let n = 0;
@@ -138,15 +141,25 @@ export function patternBlock(p: Pattern, learned: Set<string>, rng: Rng): Exerci
 }
 
 /**
- * A session: up to three unlocked patterns. Half the time the newest one leads (it is what the learner just met
- * in lessons); otherwise it is a random mix, so sessions don't always open the same way.
+ * Which patterns a session practises: never-practised ones first (newest first: it is what the learner just met in
+ * lessons), then the ones practised longest ago. Ties are shuffled so sessions don't always look the same.
  */
-export function buildDrill(learned: Set<string>, doneLessons: Set<string>, opts: { rng?: Rng; patterns?: number } = {}): Exercise[] {
+export function pickPatterns(open: Pattern[], lastDone: Record<string, number>, n: number, rng: Rng): Pattern[] {
+  const fresh = open.filter((p) => !lastDone[p.id]).reverse();
+  const seen = shuffle(open.filter((p) => lastDone[p.id]), rng).sort((a, b) => lastDone[a.id] - lastDone[b.id]);
+  return [...fresh, ...seen].slice(0, n);
+}
+
+/** A session: up to three unlocked patterns (see pickPatterns), one block each. */
+export function buildDrill(
+  learned: Set<string>,
+  doneLessons: Set<string>,
+  opts: { rng?: Rng; patterns?: number; lastDone?: Record<string, number> } = {},
+): Exercise[] {
   const rng = opts.rng ?? Math.random;
   const open = unlockedPatterns(learned, doneLessons);
-  if (!open.length) return [];
-  const newest = open[open.length - 1];
-  const order = rng() < 0.5 ? [newest, ...shuffle(open.slice(0, -1), rng)] : shuffle(open, rng);
-  const picked = order.slice(0, opts.patterns ?? 3);
-  return picked.flatMap((p) => patternBlock(p, learned, rng));
+  return pickPatterns(open, opts.lastDone ?? {}, opts.patterns ?? 3, rng).flatMap((p) => patternBlock(p, learned, rng));
 }
+
+/** The pattern ids a built session practises (from its example cards). */
+export const sessionPatterns = (exs: Exercise[]) => exs.flatMap((e) => (e.kind === 'teach' && e.word.id.startsWith('pattern:') ? [e.word.id.slice(8)] : []));

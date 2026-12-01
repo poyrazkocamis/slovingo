@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PATTERNS, expansions, fill } from '../content/patterns';
 import { ALL_LESSONS, LESSON_BY_ID } from '../content/units';
 import { VOCAB_BY_ID } from '../content/vocab';
-import { buildDrill, knownFillers, patternBlock, unlockedPatterns } from './drills';
+import { buildDrill, knownFillers, nearForms, patternBlock, pickPatterns, unlockedPatterns } from './drills';
 import { knownByLesson, seededRng } from './build';
 import { checkAnswer, checkTiles } from '../lib/answer';
 import type { Exercise } from './types';
@@ -58,6 +58,27 @@ describe('unlocking', () => {
     const pekarna = learnerAt('u2l3');
     expect(unlockedPatterns(pekarna.learned, pekarna.done).map((p) => p.id)).toEqual(['good']);
     expect(unlockedPatterns(everything.learned, everything.done).map((p) => p.id)).toEqual(PATTERNS.map((p) => p.id));
+  });
+  it('patterns are listed in course order', () => {
+    const at = (id: string) => ALL_LESSONS.findIndex((l) => l.id === id);
+    for (let i = 1; i < PATTERNS.length; i++) expect(at(PATTERNS[i].after), PATTERNS[i].id).toBeGreaterThanOrEqual(at(PATTERNS[i - 1].after));
+  });
+  it('sessions rotate: unpractised (newest first), then the ones practised longest ago', () => {
+    const open = unlockedPatterns(everything.learned, everything.done);
+    const ids = open.map((p) => p.id);
+    const fresh = pickPatterns(open, {}, 3, seededRng('a')).map((p) => p.id);
+    expect(fresh).toEqual(ids.slice(-3).reverse());
+    const lastDone = Object.fromEntries(ids.map((id, i) => [id, 1000 + i]));
+    lastDone['where'] = 1; // practised longest ago
+    expect(pickPatterns(open, lastDone, 3, seededRng('b')).map((p) => p.id)).toEqual(['where', ids[0], ids[1]]);
+  });
+  it('"I don\'t have" uses the not ending, with near forms as decoys', () => {
+    const p = PATTERNS.find((x) => x.id === 'not-have')!;
+    const sentences = expansions(p).map((picks) => fill(p, picks).sl);
+    expect(sentences).toContain('Nimam kruha.');
+    expect(sentences).toContain('Nimam kave.');
+    expect(nearForms('kruh')).toEqual(['kruh', 'kruha', 'kruhu']);
+    expect(nearForms('mleko')).toEqual(['mleko', 'mleka', 'mleku']);
   });
   it('only uses words the learner knows', () => {
     for (const at of ['u2l3', 'u2l5', 'u4l3', 'u6l3', 'u10l1']) {

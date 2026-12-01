@@ -839,6 +839,13 @@ Each pattern is filled with words the learner knows. Every slot form is hand-wri
 - [ ] slot 2: **v kino** (to the cinema), **v center** (to the city centre), **v knjižnico** (to the library), **v lekarno** (to the pharmacy), **v pekarno** (to the bakery), **na univerzo** (to the university), **na postajo** (to the stop), **na kavo** (for a coffee), **na koncert** (to a concert), **na izlet** (on a trip), **na sprehod** (for a walk), **domov** (home)
 - makes 36 sentences
 
+### I don't have … (`not-have`): **Nimam {0}.**
+
+- [ ] example: **Nimam kruha.** = I don't have any bread.
+- [ ] note: Nimam (I don't have) takes the "not" ending: kava → nimam kave, kruh → nimam kruha, mleko → nimam mleka.
+- [ ] slot 1: **kruha** (any bread), **mleka** (any milk), **kave** (any coffee), **vode** (any water), **sira** (any cheese), **ključa** (a key), **vozovnice** (a ticket), **brata** (a brother), **sestre** (a sister)
+- makes 9 sentences
+
 ## Stories
 
 Read in order, like a little scene. "you" is Alex, an Erasmus student. Wrong options in "say" should be real Slovenian that just does not fit; gap distractors may be wrong forms on purpose, and so may "missing phrase" look-alikes and "hear" decoy tiles. True/false and "why" questions are English only.

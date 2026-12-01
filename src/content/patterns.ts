@@ -147,6 +147,19 @@ const GOING: Filler[] = [
   f('domov', 'home', ['domov']),
 ];
 
+/** genitive after ne / nimam ("the not ending"): kava → kave, kruh → kruha, mleko → mleka */
+const NOT_HAVE: Filler[] = [
+  f('kruha', 'any bread', ['kruh'], 'kruh', 'm'),
+  f('mleka', 'any milk', ['mleko'], 'mleko', 'n'),
+  f('kave', 'any coffee', ['kava'], 'kava', 'f'),
+  f('vode', 'any water', ['voda'], 'voda', 'f'),
+  f('sira', 'any cheese', ['sir'], 'sir', 'm'),
+  f('ključa', 'a key', ['kljuc'], 'ključ', 'm'),
+  f('vozovnice', 'a ticket', ['vozovnica'], 'vozovnica', 'f'),
+  f('brata', 'a brother', ['brat'], 'brat', 'm'),
+  f('sestre', 'a sister', ['sestra'], 'sestra', 'f'),
+];
+
 const WHEN: Filler[] = [
   f('Danes', 'Today', ['danes']),
   f('Jutri', 'Tomorrow', ['jutri']),
@@ -256,7 +269,19 @@ export const PATTERNS: Pattern[] = [
     note: 'When comes first, then grem, then where: Danes grem v kino. After v and na, feminine places end in -o: v knjižnico, na univerzo.',
     yourTurn: 'Say when you are going somewhere, and where.',
   }),
+  P({
+    id: 'not-have',
+    title: "I don't have …",
+    after: 'u12l3',
+    frameWords: ['nimam'],
+    sl: 'Nimam {0}.',
+    en: "I don't have {0}.",
+    slots: [NOT_HAVE],
+    note: 'Nimam (I don\'t have) takes the "not" ending: kava → nimam kave, kruh → nimam kruha, mleko → nimam mleka.',
+    yourTurn: 'Say something you have run out of.',
+  }),
 ];
+// Keep PATTERNS in course order (by `after`): the Sentence builder offers the newest unpractised pattern first.
 
 export const PATTERN_BY_ID: Record<string, Pattern> = Object.fromEntries(PATTERNS.map((p) => [p.id, p]));
 

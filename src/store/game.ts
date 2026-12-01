@@ -121,6 +121,8 @@ export interface GameState {
   refreshDone?: Record<string, true>;
   /** Best stars per adventure scene (1–3). Optional for older saves. */
   adventureStars?: Record<string, number>;
+  /** Sentence builder: when each pattern was last practised (ms), so sessions rotate through them. Optional for older saves. */
+  patternsDone?: Record<string, number>;
   /** League tier index on the ladder (0 = Pohorje … 3 = Zlatorog). Optional for older saves (= 0). */
   leagueTier?: number;
   /** Monday dayKey of the league week last settled. Optional for older saves (set on first open, no result). */
@@ -202,6 +204,7 @@ const initial = () => ({
   rushBest: undefined as RushBest | undefined,
   refreshDone: {} as Record<string, true>,
   adventureStars: {} as Record<string, number>,
+  patternsDone: {} as Record<string, number>,
   leagueTier: 0,
   lastLeagueWeek: undefined as string | undefined,
   leagueResult: null as LeagueWeekResult | null,

@@ -13,7 +13,7 @@ import { LessonPlayer } from './lesson/LessonPlayer';
 import { LESSON_BY_ID } from './content/units';
 import { buildLegendary, buildLesson, buildPractice, buildRefresh, buildSkipTest, buildWeakSpot, canLegendary, findWeakSpot, REFRESH_MIN_WORDS, tipExample } from './engine/build';
 import { WeakSpotIntro } from './lesson/WeakSpot';
-import { buildDrill, unlockedPatterns } from './engine/drills';
+import { buildDrill, sessionPatterns, unlockedPatterns } from './engine/drills';
 import { TIP_BY_ID } from './content/tips';
 import { LegendaryIntro } from './lesson/Legendary';
 import { SkipIntro } from './lesson/SkipTest';
@@ -352,7 +352,7 @@ function RefreshRun() {
 function DrillRun() {
   const [setup] = useState(() => {
     const g = useGame.getState();
-    return { learned: new Set(Object.keys(g.srs)), done: new Set(Object.keys(g.lessons)) };
+    return { learned: new Set(Object.keys(g.srs)), done: new Set(Object.keys(g.lessons)), lastDone: g.patternsDone ?? {} };
   });
   const ok = unlockedPatterns(setup.learned, setup.done).length > 0;
   useEffect(() => {
@@ -362,7 +362,13 @@ function DrillRun() {
   return (
     <LessonPlayer
       lessonId={null}
-      build={() => buildDrill(setup.learned, setup.done)}
+      build={() => {
+        const exs = buildDrill(setup.learned, setup.done, { lastDone: setup.lastDone });
+        // remember the patterns as practised now, so the next session starts with others
+        const now = Date.now();
+        useGame.setState((g) => ({ patternsDone: { ...(g.patternsDone ?? {}), ...Object.fromEntries(sessionPatterns(exs).map((id) => [id, now])) } }));
+        return exs;
+      }}
       resultsText={{ heading: 'Sentences built!', message: 'You made those sentences yourself. That is how real conversations start.' }}
       onExit={() => navigate('/practice')}
     />
