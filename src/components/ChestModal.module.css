@@ -1,93 +1,152 @@
+/* Chest opening: white canvas like the rest of the app, one flat tinted disc behind the chest. */
 .overlay {
   position: absolute;
   inset: 0;
   z-index: 60;
-  background: #0f4f5b;
+  background: var(--paper);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
   overflow: hidden;
+  --disc: #fff0c4;
+  --ray: #fff3d1;
 }
-.overlay::before {
-  /* flat concentric rings: scenic but not a gradient */
-  content: '';
-  position: absolute;
-  width: 640px;
-  height: 640px;
-  border-radius: 50%;
-  background: #12606d;
-  box-shadow: 0 0 0 90px #0f5762;
-  top: 38%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.silver {
+  --disc: #e8eff6;
+  --ray: #eef3f8;
 }
-.inner {
+
+.head {
   position: relative;
-  width: 100%;
-  padding: calc(var(--safe-top) + 24px) var(--s5) calc(var(--safe-bottom) + 24px);
+  z-index: 3;
+  padding: calc(var(--safe-top) + 40px) var(--s5) 0;
+  min-height: calc(var(--safe-top) + 150px);
+  text-align: center;
+}
+.headInner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  text-align: center;
-  color: #fff;
-  gap: var(--s3);
+  gap: 6px;
 }
 .kicker {
-  position: relative;
-  z-index: 2;
-  font-size: var(--fs-xs);
+  font-size: var(--fs-sm);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--gold);
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
 }
 .title {
-  position: relative;
-  z-index: 2;
   font-size: var(--fs-2xl);
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
 }
-.stage {
-  position: relative;
-  height: 240px;
-  /* room above the chest for the reward to rise into without covering the title */
-  margin-top: var(--s6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-.reward {
-  position: absolute;
-  top: 40px;
-  left: 50%;
-  margin-left: -65px;
-  width: 130px;
-  display: flex;
-  justify-content: center;
+.won {
+  color: var(--gold-deep);
+  font-size: 36px;
+  font-variant-numeric: tabular-nums;
 }
 .sub {
-  position: relative;
-  z-index: 2;
   font-size: var(--fs-md);
   font-weight: 700;
-  color: #bfe6e4;
-  min-height: 2.6em;
+  color: var(--ink-soft);
   max-width: 300px;
 }
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  /* lift the chest a little above the middle: it reads as the hero, not as something sinking */
+  padding-bottom: 64px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.stage > * {
+  grid-area: 1 / 1;
+}
+.disc {
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  background: var(--disc);
+  /* the chest art is bottom-aligned in its canvas: centre the disc on the chest, not on the canvas */
+  transform: translateY(26px);
+}
+.rays {
+  width: 420px;
+  height: 420px;
+  margin-top: 52px;
+  overflow: visible;
+  pointer-events: none;
+}
+.rays path {
+  fill: var(--ray);
+}
+.spin {
+  animation: spin 18s linear infinite;
+  transform-origin: 0 0;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.chest {
+  position: relative;
+  z-index: 1;
+}
+.chestImg {
+  display: block;
+  object-fit: contain;
+  object-position: center bottom;
+  user-select: none;
+  pointer-events: none;
+}
+.reward {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.boost {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.boost b {
+  position: absolute;
+  right: -18px;
+  bottom: 2px;
+  font: 700 22px var(--font-display);
+  color: #fff;
+  background: var(--poppy);
+  border-radius: 12px;
+  padding: 2px 8px;
+  box-shadow: 0 3px 0 var(--poppy-shadow);
+}
+
 .actions {
-  width: 100%;
-  margin-top: var(--s3);
+  position: relative;
+  z-index: 3;
+  padding: var(--s4) var(--s5) calc(var(--safe-bottom) + 24px);
 }
 
 @media (max-height: 700px) {
-  .inner {
-    padding-top: calc(var(--safe-top) + 12px);
-    padding-bottom: calc(var(--safe-bottom) + 16px);
+  .head {
+    padding-top: calc(var(--safe-top) + 20px);
+    min-height: calc(var(--safe-top) + 120px);
   }
-  .stage {
+  .disc {
+    width: 210px;
     height: 210px;
+  }
+  .actions {
+    padding-bottom: calc(var(--safe-bottom) + 16px);
   }
 }

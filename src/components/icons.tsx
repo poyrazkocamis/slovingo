@@ -13,8 +13,8 @@ interface IconProps {
   muted?: boolean; // grey "inactive" version
 }
 
-const FILES = import.meta.glob('../assets/icons/*.webp', { eager: true, import: 'default' }) as Record<string, string>;
-const src = (name: string) => FILES[`../assets/icons/${name}.webp`];
+const FILES = import.meta.glob(['../assets/icons/*.webp', '../assets/chests/wood-closed.webp'], { eager: true, import: 'default' }) as Record<string, string>;
+const src = (name: string) => FILES[`../assets/icons/${name}.webp`] ?? FILES[`../assets/${name}.webp`];
 
 const MUTED: CSSProperties = { filter: 'grayscale(1) brightness(1.18) contrast(0.85)', opacity: 0.75 };
 
@@ -43,7 +43,10 @@ export const MapIcon = pic('path');
 export const PracticeIcon = pic('dumbbell');
 export const ShieldIcon = pic('shield');
 export const ProfileIcon = pic('profile');
-export const ChestIcon = pic('chest');
+/** Same flat wooden chest as the chest screen and quest rows. */
+export const ChestIcon = pic('chests/wood-closed');
+/** Streak freeze item: an ice cube (illustrated, same set as the other icons). */
+export const FreezeIcon = pic('freeze');
 /** Streak freeze: the streak flame frozen in a block of ice (flat, two tones per colour). */
 export function SnowflakeIcon({ size = 24, style, className, muted }: IconProps) {
   return (

@@ -32,7 +32,7 @@ Each was built in its own session between 2026-11-23 and 11-30; details are in t
 | 11 | Phone call with the cast | map + Practice, `#/call/<id>` | final screenshots not re-reviewed after a layout tweak; real call length unmeasured; calls don't ring off the map |
 | 12 | Maribor Adventures | map, `#/adventure/<id>` | only the pekarna scene has art; no word glosses in chat lines; no zoom on the speaker |
 | 13 | League upgrades (tiers, nudge, week end) | League tab, Results | no promotion reward; days left rounds up; rivals replaced by real users (see "Accounts" below) |
-| 14 | Monthly challenge + badges | Quests tab, Profile, Results | no past-year badge grid; achievement level-ups from chest XP get no slide; chest modal art overlaps its title on open (pre-existing); the month slide can repeat up to 3× a day |
+| 14 | Monthly challenge + badges | Quests tab, Profile, Results | no past-year badge grid; achievement level-ups from chest XP get no slide; the month slide can repeat up to 3× a day |
 | 15 | Sections "I can…" + unit colours | `#/sections` (from the map's section divider), map, guidebook | sections 2–4 have no units yet (their cards show "the trail ahead"); white glyphs on the bright units' nodes are decorative (under 3:1 on lime, gold, turquoise) |
 
 ## Update 2026-11-30 (12): accounts, cloud save, real league, welcome screen
@@ -95,7 +95,7 @@ Each was built in its own session between 2026-11-23 and 11-30; details are in t
 
 ## Update 2026-11-21 (5): Duolingo feel
 - White screens, neutral greys, 16px-radius chunky buttons with an instant press, flat map nodes (no gloss, no trail dots), sticky unit header no longer bleeds.
-- Illustrated assets everywhere: icons (`src/assets/icons`), 33 picture cards (`src/assets/pics`), chests (`src/assets/chests`, squash-pop opening), league badge ladder, region scenes (`src/assets/scenes`).
+- Illustrated assets everywhere: icons (`src/assets/icons`), 33 picture cards (`src/assets/pics`), chests (`src/assets/chests`, flat Duolingo-style set from `art/concepts/gemini/chests-flat2.jpg`; white opening screen: hop/wiggle → rattle → squash-pop open → reward rises out, amount rolls up; preview at `#/dev`, screenshots via `node scripts/chest-shot.mjs wood|silver|gold`), league badge ladder, region scenes (`src/assets/scenes`).
 - League rivals use initial avatars; wardrobe shows Zlatko wearing each item.
 - Dev page (`#/dev`) can preview chest opening; `node scripts/chest-shot.mjs gold` screenshots it.
 - Git Bash tip: run screenshot scripts with `MSYS_NO_PATHCONV=1` or `/league` gets rewritten to a Windows path.

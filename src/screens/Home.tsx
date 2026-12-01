@@ -8,8 +8,8 @@ import { Scene, REGION_NAMES } from '../components/Scenes';
 import { TopBar } from '../components/ui/TopBar';
 import { BottomNav } from '../components/ui/BottomNav';
 import { Button } from '../components/ui/Button';
-import { ChestModal } from '../components/ChestModal';
-import { BookIcon, CheckIcon, ChestIcon, LockIcon, TrophyIcon } from '../components/icons';
+import { ChestModal, chestSrc } from '../components/ChestModal';
+import { BookIcon, CheckIcon, LockIcon, TrophyIcon } from '../components/icons';
 import { Zlatko, type ZlatkoState } from '../characters/Zlatko';
 import { NotifyPrimer, shouldPrimeNotifications } from '../components/NotifyPrimer';
 import { CastMember } from '../characters/Cast';
@@ -369,7 +369,14 @@ function Node({ n, pal, onTap, progress = 0 }: { n: MapNode; pal: UnitPalette; o
   } else if (n.kind === 'chest') {
     face = n.status === 'locked' ? '#e1ebec' : n.status === 'claimed' ? '#f4ede2' : 'var(--gold-light)';
     edge = n.status === 'locked' ? '#c3d3d6' : n.status === 'claimed' ? '#e2d6c2' : 'var(--gold-shadow)';
-    icon = <ChestIcon size={40} muted={n.status === 'locked'} />;
+    icon = (
+      <img
+        src={chestSrc(n.tier, n.status === 'claimed')}
+        alt=""
+        draggable={false}
+        style={{ width: 50, height: 50, objectFit: 'contain', ...(n.status === 'locked' ? { filter: 'grayscale(1) brightness(1.15) contrast(0.85)', opacity: 0.75 } : null) }}
+      />
+    );
   } else {
     face = '#e1ebec';
     edge = '#c3d3d6';
