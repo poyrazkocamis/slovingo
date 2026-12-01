@@ -25,6 +25,19 @@ describe('answer checking', () => {
     expect(checkAnswer('nasvidenja', ['nasvidenje'])).toMatchObject({ ok: true, note: 'typo' });
     expect(checkAnswer('pes', ['pet']).ok).toBe(false);
   });
+  it('a slip that lands on another real word form is a mistake, not a typo', () => {
+    const isWord = (t: string) => ['kava', 'kavo', 'evro', 'evra', 'dva', 'dve', 'moj', 'moja', 'jabolki'].includes(t);
+    expect(checkAnswer('Eno kava, prosim', ['Eno kavo, prosim.'], { isWord }).ok).toBe(false);
+    expect(checkAnswer('Stane dva evro', ['Stane dva evra.'], { isWord }).ok).toBe(false);
+    expect(checkAnswer('Dva jabolki, prosim', ['Dve jabolki, prosim.'], { isWord }).ok).toBe(false);
+    expect(checkAnswer('To je moj soba', ['To je moja soba.'], { isWord }).ok).toBe(false);
+    // a real typo still passes
+    expect(checkAnswer('Eno kavo, prossim', ['Eno kavo, prosim.'], { isWord })).toMatchObject({ ok: true, note: 'typo' });
+    expect(checkAnswer('nasvidenja', ['nasvidenje'], { isWord })).toMatchObject({ ok: true, note: 'typo' });
+  });
+  it('tiles get no typo tolerance (every tile is a real word)', () => {
+    expect(checkTiles(['En', 'rogljiča', 'prosim'], ['En rogljič, prosim.']).ok).toBe(false);
+  });
   it('rejects wrong and empty answers', () => {
     expect(checkAnswer('hvala', ['prosim']).ok).toBe(false);
     expect(checkAnswer('', ['prosim']).ok).toBe(false);

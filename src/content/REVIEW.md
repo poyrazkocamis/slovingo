@@ -3,7 +3,7 @@
 Every Slovenian string used in the app. Tick the box when it is correct and natural, or write a correction.
 All items are currently `verified: false` in the source files (`src/content/*.ts`).
 
-Generated 2026-11-30 · 254 words · 229 sentences · 48 tips · 17 stories · 8 podcast episodes · 2 phone calls · 1 adventures
+Generated 2026-12-01 · 254 words · 229 sentences · 48 tips · 17 stories · 8 podcast episodes · 2 phone calls · 1 adventures
 
 ## Vocabulary
 
@@ -274,11 +274,11 @@ Generated 2026-11-30 · 254 words · 229 sentences · 48 tips · 17 stories · 8
 | [ ] | **Dobro jutro, Luka!** | Good morning, Luka! |  |
 | [ ] | **Lahko noč, Zlatko!** | Good night, Zlatko! |  |
 | [ ] | **Dober večer, Marta!** | Good evening, Marta! |  |
-| [ ] | **Kako si?** | How are you? |  |
-| [ ] | **Kako ste?** | How are you? | Formal |
+| [ ] | **Kako si?**<br>also accepted: Kako ste? | How are you? |  |
+| [ ] | **Kako ste?**<br>also accepted: Kako si? | How are you? | Formal |
 | [ ] | **Dobro, hvala. In ti?** | Good, thanks. And you? |  |
 | [ ] | **Zelo dobro, hvala.** | Very good, thanks. |  |
-| [ ] | **Jaz sem Nika.** | I am Nika. |  |
+| [ ] | **Jaz sem Nika.**<br>also accepted: Sem Nika. | I am Nika. |  |
 | [ ] | **Ime mi je Luka.** | My name is Luka. |  |
 | [ ] | **Kako ti je ime?** | What is your name? |  |
 | [ ] | **Me veseli!** | Nice to meet you! |  |
@@ -286,7 +286,7 @@ Generated 2026-11-30 · 254 words · 229 sentences · 48 tips · 17 stories · 8
 | [ ] | **Nika je študentka.** | Nika is a student. |  |
 | [ ] | **Ne razumem.** | I don't understand. |  |
 | [ ] | **Počasi, prosim.** | Slowly, please. |  |
-| [ ] | **Govoriš angleško?** | Do you speak English? |  |
+| [ ] | **Govoriš angleško?**<br>also accepted: Govorite angleško? | Do you speak English? |  |
 | [ ] | **Ja, malo.** | Yes, a little. |  |
 | [ ] | **Oprostite, ne razumem.** | Excuse me, I don't understand. |  |
 | [ ] | **Kruh, prosim.** | Bread, please. |  |
@@ -332,17 +332,17 @@ Generated 2026-11-30 · 254 words · 229 sentences · 48 tips · 17 stories · 8
 | [ ] | **Eno jabolko, prosim.** | One apple, please. |  |
 | [ ] | **Dve jabolki, prosim.** | Two apples, please. | Dual form |
 | [ ] | **Koliko stane sir?** | How much is the cheese? |  |
-| [ ] | **Imate banane?** | Do you have bananas? |  |
+| [ ] | **Imate banane?**<br>also accepted: Imaš banane? | Do you have bananas? |  |
 | [ ] | **To je drago.** | That is expensive. |  |
 | [ ] | **To je poceni.** | That is cheap. |  |
 | [ ] | **Kje je knjižnica?** | Where is the library? |  |
 | [ ] | **Ne vem.** | I don't know. |  |
 | [ ] | **Imam vprašanje.** | I have a question. |  |
-| [ ] | **Govorite angleško?** | Do you speak English? | Formal |
+| [ ] | **Govorite angleško?**<br>also accepted: Govoriš angleško? | Do you speak English? | Formal |
 | [ ] | **Profesor je tukaj.** | The professor is here. |  |
 | [ ] | **Mleko je dobro.** | The milk is good. |  |
-| [ ] | **Od kod ste?** | Where are you from? | Formal |
-| [ ] | **Od kod si?** | Where are you from? |  |
+| [ ] | **Od kod ste?**<br>also accepted: Od kod si? | Where are you from? | Formal |
+| [ ] | **Od kod si?**<br>also accepted: Od kod ste? | Where are you from? |  |
 | [ ] | **Sem iz Ljubljane.** | I am from Ljubljana. |  |
 | [ ] | **Živim v Mariboru.** | I live in Maribor. |  |
 | [ ] | **Kje živiš?** | Where do you live? |  |
@@ -458,7 +458,7 @@ Generated 2026-11-30 · 254 words · 229 sentences · 48 tips · 17 stories · 8
 | [ ] | **Koncert je v petek.** | The concert is on Friday. |  |
 | [ ] | **V soboto gremo na izlet.** | On Saturday we are going on a trip. |  |
 | [ ] | **Greva na sprehod?** | Shall we go for a walk? |  |
-| [ ] | **Midva greva v kino.** | The two of us are going to the cinema. |  |
+| [ ] | **Midva greva v kino.**<br>also accepted: Greva v kino. | The two of us are going to the cinema. |  |
 | [ ] | **Imaš čas jutri?** | Do you have time tomorrow? |  |
 | [ ] | **Lahko jutri.** | I can tomorrow. |  |
 | [ ] | **Ne morem, imam izpit.** | I can't, I have an exam. |  |

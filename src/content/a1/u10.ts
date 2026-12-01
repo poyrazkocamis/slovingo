@@ -30,7 +30,7 @@ export const sentences = [
   S({ id: 'koncert_v_petek', sl: 'Koncert je v petek.', en: 'The concert is on Friday.', words: ['koncert', 'petek'] }),
   S({ id: 'v_soboto_izlet', sl: 'V soboto gremo na izlet.', en: 'On Saturday we are going on a trip.', enAlts: ["On Saturday we're going on a trip.", 'We are going on a trip on Saturday.', 'On Saturday we go on a trip.'], words: ['sobota', 'izlet'] }),
   S({ id: 'greva_na_sprehod', sl: 'Greva na sprehod?', en: 'Shall we go for a walk?', enAlts: ['Shall the two of us go for a walk?', 'Are we going for a walk?'], words: ['greva', 'sprehod'] }),
-  S({ id: 'midva_greva_v_kino', sl: 'Midva greva v kino.', en: 'The two of us are going to the cinema.', enAlts: ['We are going to the cinema.', "We're going to the cinema.", 'We two are going to the cinema.'], words: ['midva', 'greva', 'kino'] }),
+  S({ id: 'midva_greva_v_kino', sl: 'Midva greva v kino.', slAlts: ['Greva v kino.'], en: 'The two of us are going to the cinema.', enAlts: ['We are going to the cinema.', "We're going to the cinema.", 'We two are going to the cinema.'], words: ['midva', 'greva', 'kino'] }),
   S({ id: 'imas_cas_jutri', sl: 'Imaš čas jutri?', en: 'Do you have time tomorrow?', enAlts: ['Are you free tomorrow?'], words: ['imas_cas', 'jutri'] }),
   S({ id: 'lahko_jutri', sl: 'Lahko jutri.', en: 'I can tomorrow.', enAlts: ['Tomorrow works.', 'Tomorrow is fine.'], words: ['lahko', 'jutri'] }),
   S({ id: 'ne_morem_izpit', sl: 'Ne morem, imam izpit.', en: "I can't, I have an exam.", enAlts: ['I cannot, I have an exam.'], words: ['ne_morem', 'imam', 'izpit'] }),

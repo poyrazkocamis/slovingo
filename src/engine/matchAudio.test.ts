@@ -1,9 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { AUDIO_PAIRS, MIN_AUDIO_PAIRS, audioMatchable, buildLesson, buildPractice, resolveSpec, toTextMatch } from './build';
+import { AUDIO_PAIRS, MIN_AUDIO_PAIRS, audioMatchable, buildLesson, meaningClash, buildPractice, resolveSpec, toTextMatch } from './build';
 import { ALL_LESSONS } from '../content/units';
 import { VOCAB, VOCAB_BY_ID } from '../content/vocab';
 import { hasClip } from '../lib/clips';
 import type { Exercise } from './types';
+
+/** Words with a voice clip, none of which could be mistaken for another in a match (živjo=hi vs zdravo=hello). */
+const clipWords = () => VOCAB.filter((w) => audioMatchable(w.id)).reduce<typeof VOCAB>((out, w) => (out.some((o) => meaningClash(o, w)) ? out : [...out, w]), []);
 
 function seeded(seed: number) {
   return () => {
@@ -19,7 +22,7 @@ const noClip = VOCAB.find((w) => !hasClip(w.sl) && w.sl.toLowerCase() !== w.en.t
 
 describe('audio match: resolving', () => {
   it('keeps only words with a voice clip', () => {
-    const withClip = VOCAB.filter((w) => audioMatchable(w.id)).slice(0, 4).map((w) => w.id);
+    const withClip = clipWords().slice(0, 4).map((w) => w.id);
     expect(withClip).toHaveLength(4);
     const ids = noClip ? [...withClip, noClip.id] : withClip;
     const ex = resolveSpec({ type: 'matchAudio', words: ids }, null, seeded(1))!;
@@ -29,7 +32,7 @@ describe('audio match: resolving', () => {
   });
 
   it('falls back to a normal match when too few words have clips', () => {
-    const two = VOCAB.filter((w) => audioMatchable(w.id)).slice(0, MIN_AUDIO_PAIRS - 1).map((w) => w.id);
+    const two = clipWords().slice(0, MIN_AUDIO_PAIRS - 1).map((w) => w.id);
     const ids = noClip ? [...two, noClip.id] : two;
     const ex = resolveSpec({ type: 'matchAudio', words: ids }, null, seeded(1))!;
     expect(ex.kind).toBe('match');
@@ -37,7 +40,7 @@ describe('audio match: resolving', () => {
   });
 
   it('turns into a text match on the same words (Can\'t listen now mid-lesson)', () => {
-    const ids = VOCAB.filter((w) => audioMatchable(w.id)).slice(0, 4).map((w) => w.id);
+    const ids = clipWords().slice(0, 4).map((w) => w.id);
     const ex = resolveSpec({ type: 'matchAudio', words: ids }, null, seeded(1)) as AM;
     const t = toTextMatch(ex);
     expect(t.kind).toBe('match');
@@ -85,7 +88,7 @@ describe('audio match: lessons', () => {
   });
 
   it('authored audio matches become text matches when audio is off', () => {
-    const ids = VOCAB.filter((w) => audioMatchable(w.id)).slice(0, 4).map((w) => w.id);
+    const ids = clipWords().slice(0, 4).map((w) => w.id);
     const base = normal[3];
     const lesson = { ...base, exercises: [...base.exercises, { type: 'matchAudio' as const, words: ids }] };
     const off = buildLesson(lesson, { rng: seeded(2), audio: false });

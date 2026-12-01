@@ -24,6 +24,7 @@ export function shuffle<T>(arr: T[], rng: Rng): T[] {
 }
 
 import { tokenize } from '../lib/tokenize';
+import { normalize, stripDiacritics } from '../lib/answer';
 export { tokenize };
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -35,9 +36,33 @@ function wordsForLesson(lessonId: string | null): Word[] {
   return VOCAB.filter((w) => ids.has(w.id));
 }
 
+const MEANINGS = new Map<Word, { all: string[]; main: string; sl: string }>();
+const meaningsOf = (w: Word) => {
+  let m = MEANINGS.get(w);
+  if (!m) MEANINGS.set(w, (m = { all: [w.en, ...(w.enAlts ?? [])].map(normalize), main: normalize(w.en), sl: w.sl.toLowerCase() }));
+  return m;
+};
+const meanings = (w: Word) => meaningsOf(w).all;
+/**
+ * Would these two words make a question with two right answers? True when one's main English is an accepted
+ * meaning of the other: živjo (hi; also hello) vs zdravo (hello), kako si vs kako ste (both "how are you").
+ */
+export function meaningClash(a: Word, b: Word): boolean {
+  const ma = meaningsOf(a);
+  const mb = meaningsOf(b);
+  return ma.sl === mb.sl || ma.all.includes(mb.main) || mb.all.includes(ma.main);
+}
+
+/** Every Slovenian form a learner may write for an English prompt: the word itself plus any word that also means it. */
+function acceptedSlFor(w: Word): string[] {
+  const prompt = normalize(w.en);
+  const others = VOCAB.filter((o) => o.id !== w.id && meanings(o).includes(prompt)).flatMap(acceptedSl);
+  return [...new Set([...acceptedSl(w), ...others])];
+}
+
 /** Pick n distractor words for `target`, preferring the given pool, same picture-ness and part of speech. */
 function distractors(target: Word, pool: Word[], n: number, rng: Rng, needPic: boolean): Word[] {
-  const ok = (w: Word) => w.id !== target.id && w.sl !== target.sl && w.en !== target.en && (!needPic || !!w.pic);
+  const ok = (w: Word) => w.id !== target.id && !meaningClash(w, target) && (!needPic || !!w.pic);
   const ranked = [
     ...shuffle(pool.filter((w) => ok(w) && w.pos === target.pos), rng),
     ...shuffle(pool.filter((w) => ok(w) && w.pos !== target.pos), rng),
@@ -45,13 +70,22 @@ function distractors(target: Word, pool: Word[], n: number, rng: Rng, needPic: b
     ...shuffle(VOCAB.filter(ok), rng),
   ];
   const out: Word[] = [];
-  for (const w of ranked) if (!out.some((o) => o.id === w.id || o.sl === w.sl || o.en === w.en)) out.push(w);
-  return out.slice(0, n);
+  for (const w of ranked) {
+    if (out.length >= n) break; // the shuffles above already ran, so stopping early doesn't change the picks
+    if (!out.some((o) => o.id === w.id || meaningClash(o, w))) out.push(w);
+  }
+  return out;
 }
 
 const acceptedSl = (w: Word) => [w.sl, ...(w.slAlts ?? [])];
 const acceptedEn = (w: Word) => [w.en, ...(w.enAlts ?? [])];
 const acceptedS = (s: Sentence, lang: 'sl' | 'en') => (lang === 'sl' ? [s.sl, ...(s.slAlts ?? [])] : [s.en, ...(s.enAlts ?? [])]);
+/**
+ * What you may write after hearing (or reading aloud) the sentence: only spellings of the same words
+ * ("na svidenje" for "nasvidenje"), never another valid sentence (hearing "Kako si?" doesn't make "Kako ste?" right).
+ */
+const squash = (t: string) => normalize(t).replace(/ /g, '');
+const heardS = (s: Sentence) => [s.sl, ...(s.slAlts ?? []).filter((a) => squash(a) === squash(s.sl))];
 
 /** Same stem, different ending (kava/kavo, dober/dobro): the decoys that make you listen to endings. */
 export function isNearForm(a: string, b: string): boolean {
@@ -97,6 +131,19 @@ function slCorpus(): string[] {
   for (const w of VOCAB) for (const f of [w.sl, ...(w.slAlts ?? [])]) if (!f.includes(' ')) add(f);
   gapCorpus = [...set];
   return gapCorpus;
+}
+
+let plainForms: Set<string> | null = null;
+/**
+ * Is this token a real Slovenian word form (course corpus or a regular noun form), compared without accents?
+ * The answer checker uses it so that "Eno kava" for "Eno kavo" is a mistake, not a typo.
+ */
+export function isSloveneForm(token: string): boolean {
+  if (!plainForms) {
+    const nounForms = VOCAB.filter((w) => w.pos === 'noun' && !w.sl.includes(' ')).flatMap((w) => paradigmForms(w.sl));
+    plainForms = new Set([...slCorpus(), ...nounForms].map((w) => stripDiacritics(w.toLowerCase())));
+  }
+  return plainForms.has(stripDiacritics(token.toLowerCase()));
 }
 
 /**
@@ -382,7 +429,7 @@ export function resolveSpec(spec: ExerciseSpec, lessonId: string | null, rng: Rn
           prompt: toSl ? cap(w.en) : cap(w.sl),
           promptLang: toSl ? 'en' : 'sl',
           speak: toSl ? undefined : w.sl,
-          accepted: toSl ? acceptedSl(w) : acceptedEn(w),
+          accepted: toSl ? acceptedSlFor(w) : acceptedEn(w),
           answerLang: toSl ? 'sl' : 'en',
           words: [w.id],
         };
@@ -403,7 +450,7 @@ export function resolveSpec(spec: ExerciseSpec, lessonId: string | null, rng: Rn
       };
     }
     case 'match': {
-      const ws = spec.words.map((id) => VOCAB_BY_ID[id]).filter(Boolean);
+      const ws = distinctWords(spec.words);
       return {
         key: nextKey('match'),
         kind: 'match',
@@ -414,7 +461,7 @@ export function resolveSpec(spec: ExerciseSpec, lessonId: string | null, rng: Rn
     }
     case 'matchAudio': {
       // only words with a voice clip; too few left → a normal match of all the words
-      const ws = spec.words.map((id) => VOCAB_BY_ID[id]).filter(Boolean);
+      const ws = distinctWords(spec.words);
       const heard = ws.filter((w) => hasClip(w.sl));
       if (heard.length < MIN_AUDIO_PAIRS) return resolveSpec({ type: 'match', words: spec.words }, lessonId, rng);
       return {
@@ -461,7 +508,7 @@ export function resolveSpec(spec: ExerciseSpec, lessonId: string | null, rng: Rn
     case 'speak': {
       const s = SENTENCE_BY_ID[spec.sentence];
       if (!s) return null;
-      return { key: nextKey('speak'), kind: 'speak', title: 'Speak this sentence', text: s.sl, en: s.en, accepted: acceptedS(s, 'sl'), words: s.words, meaning: s.en };
+      return { key: nextKey('speak'), kind: 'speak', title: 'Speak this sentence', text: s.sl, en: s.en, accepted: heardS(s), words: s.words, meaning: s.en };
     }
     case 'hearTiles': {
       const s = SENTENCE_BY_ID[spec.sentence];
@@ -477,7 +524,7 @@ export function resolveSpec(spec: ExerciseSpec, lessonId: string | null, rng: Rn
         promptLang: 'sl',
         speak: s.sl,
         tiles: shuffle([...answerTokens, ...extra], rng).map((text, i) => ({ id: `t${i}`, text })),
-        accepted: acceptedS(s, 'sl'),
+        accepted: heardS(s),
         audioOnly: true,
         words: s.words,
       };
@@ -495,7 +542,7 @@ export function resolveSpec(spec: ExerciseSpec, lessonId: string | null, rng: Rn
         prompt: '',
         promptLang: 'sl',
         speak: item.sl,
-        accepted: [item.sl, ...(item.slAlts ?? [])],
+        accepted: s ? heardS(s) : [item.sl, ...(item.slAlts ?? [])],
         answerLang: 'sl',
         audioOnly: true,
         words: w ? [w.id] : (s?.words ?? []),
@@ -566,13 +613,23 @@ export const audioMatchable = (id: string) => {
   return !!w && w.sl.toLowerCase() !== w.en.toLowerCase() && hasClip(w.sl);
 };
 
+/** The words of a match, in order, dropping any that would pair ambiguously with an earlier one (živjo=hi vs zdravo=hello). */
+function distinctWords(ids: string[]): Word[] {
+  const out: Word[] = [];
+  for (const id of ids) {
+    const w = VOCAB_BY_ID[id];
+    if (w && !out.some((o) => meaningClash(o, w))) out.push(w);
+  }
+  return out;
+}
+
 /** Up to `n` word ids from `ids` (in order) with no two sharing a Slovenian or English text (moj/moja both mean "my"). */
 function distinctPairs(ids: string[], n: number, taken: string[] = []): string[] {
   const out = [...taken];
   for (const id of ids) {
     const w = VOCAB_BY_ID[id];
     if (out.length >= n) break;
-    if (!w || out.includes(id) || out.some((x) => VOCAB_BY_ID[x].en.toLowerCase() === w.en.toLowerCase() || VOCAB_BY_ID[x].sl.toLowerCase() === w.sl.toLowerCase())) continue;
+    if (!w || out.includes(id) || out.some((x) => meaningClash(VOCAB_BY_ID[x], w))) continue;
     out.push(id);
   }
   return out.slice(taken.length);
@@ -675,7 +732,7 @@ export function paceNewWords(lesson: Lesson, specs: ExerciseSpec[], opts: { repl
     const words: string[] = [];
     for (const id of [...need, ...fill]) {
       const w = VOCAB_BY_ID[id];
-      if (words.length < 4 && !words.some((x) => VOCAB_BY_ID[x].en === w.en || VOCAB_BY_ID[x].sl === w.sl)) words.push(id);
+      if (words.length < 4 && !words.some((x) => meaningClash(VOCAB_BY_ID[x], w))) words.push(id);
     }
     if (words.length < 2) break;
     // after every word in the round has been introduced

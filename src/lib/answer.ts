@@ -3,8 +3,17 @@
  * - case and punctuation are ignored
  * - missing diacritics (č š ž ć đ) are accepted with a gentle "watch the accents" note
  * - any listed alternative is accepted
- * - a single small typo (edit distance 1 on answers ≥ 6 chars) is accepted with a "typo" note
+ * - a single small typo (edit distance 1 on answers ≥ 6 chars) is accepted with a "typo" note, but not when the
+ *   slip turns a word into another real word form (`isWord`): "Eno kava" for "Eno kavo" is a grammar mistake
+ * - tiles are always real words, so tile answers get no typo tolerance at all
  */
+
+export interface CheckOpts {
+  /** Is this (lower-case, accent-free) token a real word form? A one-letter slip that lands on one is not a typo. */
+  isWord?: (token: string) => boolean;
+  /** false: no typo tolerance (tile answers). Default true. */
+  typos?: boolean;
+}
 
 export type CheckResult =
   | { ok: true; exact: true }
@@ -36,7 +45,15 @@ export function editDistance(a: string, b: string): number {
   return dp[a.length][b.length];
 }
 
-export function checkAnswer(input: string, accepted: string[]): CheckResult {
+/** The one-letter slip lands on a real word (kava for kavo, dva for dve, moj for moja)? */
+function slipIsRealWord(given: string, target: string, isWord: (t: string) => boolean): boolean {
+  const g = given.split(' ');
+  const t = target.split(' ');
+  if (g.length !== t.length) return false; // a lost or extra space is a typo
+  return g.some((w, i) => w !== t[i] && isWord(w));
+}
+
+export function checkAnswer(input: string, accepted: string[], opts: CheckOpts = {}): CheckResult {
   const given = normalize(input);
   const expected = accepted[0];
   if (!given) return { ok: false, expected };
@@ -49,12 +66,13 @@ export function checkAnswer(input: string, accepted: string[]): CheckResult {
   }
   for (let i = 0; i < norm.length; i++) {
     const target = stripDiacritics(norm[i]);
-    if (target.length >= 6 && editDistance(target, givenPlain) === 1) return { ok: true, exact: false, note: 'typo', expected: accepted[i] };
+    if (opts.typos === false) break;
+    if (target.length >= 6 && editDistance(target, givenPlain) === 1 && !(opts.isWord && slipIsRealWord(givenPlain, target, opts.isWord))) return { ok: true, exact: false, note: 'typo', expected: accepted[i] };
   }
   return { ok: false, expected };
 }
 
 /** Tile answers: compare the ordered word list against accepted sentences. */
 export function checkTiles(words: string[], accepted: string[]): CheckResult {
-  return checkAnswer(words.join(' '), accepted);
+  return checkAnswer(words.join(' '), accepted, { typos: false });
 }

@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { Exercise } from '../engine/types';
-import { SKIP_HEARTS, toTextMatch } from '../engine/build';
+import { SKIP_HEARTS, isSloveneForm, toTextMatch } from '../engine/build';
 import { checkAnswer, checkTiles, type CheckResult } from '../lib/answer';
 import { sfx } from '../lib/sound';
 import { canSay, pauseListening, say, stopSpeech } from '../lib/speech';
@@ -208,7 +208,9 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
         return;
       }
     } else if ((ex.kind === 'type' || ex.kind === 'tiles' || ex.kind === 'number') && answer.kind === 'text') {
-      res = checkAnswer(answer.value, ex.accepted);
+      const answerSl = ex.kind === 'number' || (ex.kind === 'type' ? ex.answerLang === 'sl' : ex.promptLang === 'en' || !!ex.audioOnly);
+      // Slovenian: a slip that lands on another real form (kava for kavo) is a mistake, not a typo
+      res = checkAnswer(answer.value, ex.accepted, answerSl ? { isWord: isSloveneForm } : {});
       ok = res.ok;
       correctText = ex.accepted[0];
     }
