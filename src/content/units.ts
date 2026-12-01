@@ -291,8 +291,9 @@ const AUTHORED: Unit[] = [
         subtitle: 'eno kavo, prosim',
         tip: 'ordering',
         cast: 'gregor',
-        newWords: ['z_mlekom', 'se_kaj', 'to_je_vse', 'izvolite'],
+        newWords: ['pekarna', 'z_mlekom', 'se_kaj', 'to_je_vse', 'izvolite'],
         exercises: [
+          teach('pekarna'),
           tiles('eno_kavo', 'sl-en'),
           tiles('en_rogljic', 'en-sl'),
           teach('z_mlekom'),
@@ -326,7 +327,7 @@ const AUTHORED: Unit[] = [
         subtitle: 'koliko stane?',
         tip: 'dual',
         cast: 'gregor',
-        newWords: ['koliko', 'stane', 'evro', 's_kartico', 'seveda', 'dober_tek'],
+        newWords: ['koliko', 'stane', 'evro', 's_kartico', 'lahko_placam', 'seveda', 'dober_tek'],
         exercises: [
           teach('koliko'),
           teach('stane'),
@@ -337,6 +338,7 @@ const AUTHORED: Unit[] = [
           num(2, true),
           choose('stane_pet_evrov', 'sl-en', ['It costs two euros.', 'It costs four euros.']),
           teach('s_kartico'),
+          teach('lahko_placam'),
           tiles('kartica', 'en-sl'),
           tiles('ja_seveda', 'sl-en'),
           {
@@ -427,7 +429,7 @@ const AUTHORED: Unit[] = [
         title: 'Ride with Luka',
         subtitle: 'avtobus · vozovnica',
         cast: 'luka',
-        newWords: ['avtobus', 'vozovnica', 'center', 'gre', 'stevilka'],
+        newWords: ['avtobus', 'vozovnica', 'center', 'gre', 'v', 'stevilka'],
         exercises: [
           teach('avtobus'),
           teach('vozovnica'),
@@ -438,6 +440,7 @@ const AUTHORED: Unit[] = [
           tiles('avtobus_sest', 'sl-en'),
           teach('center'),
           teach('gre'),
+          teach('v'),
           tiles('gre_v_center', 'sl-en'),
           {
             type: 'dialogue',

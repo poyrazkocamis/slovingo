@@ -3,7 +3,7 @@
 Every Slovenian string used in the app. Tick the box when it is correct and natural, or write a correction.
 All items are currently `verified: false` in the source files (`src/content/*.ts`).
 
-Generated 2026-12-01 · 254 words · 229 sentences · 48 tips · 17 stories · 8 podcast episodes · 2 phone calls · 1 adventures
+Generated 2026-12-01 · 257 words · 229 sentences · 48 tips · 17 stories · 8 podcast episodes · 2 phone calls · 1 adventures
 
 ## Vocabulary
 
@@ -67,6 +67,7 @@ Generated 2026-12-01 · 254 words · 229 sentences · 48 tips · 17 stories · 8
 | [ ] | **to je vse** | that's all / that is all |  |  |
 | [ ] | **z mlekom** | with milk |  | "With" is z, but s before p, t, k, s, š, c, č, f, h: z mlekom, s kartico. |
 | [ ] | **s kartico** | by card / with a card / with card |  | Literally "with card". It is s (not z) because kartica starts with k. |
+| [ ] | **lahko plačam** | can I pay / I can pay |  | Lahko = can, plačam = I pay. "Lahko plačam s kartico?" means "Can I pay by card?" (Not the lahko of "lahko noč".) |
 | [ ] | **seveda** | of course / sure |  |  |
 | [ ] | **dober tek** | enjoy your meal / bon appetit |  |  |
 | [ ] | **pekarna** | bakery | f |  |
@@ -111,6 +112,7 @@ Generated 2026-12-01 · 254 words · 229 sentences · 48 tips · 17 stories · 8
 | [ ] | **od kod si** | where are you from |  | Informal (ti). Formal: "Od kod ste?" |
 | [ ] | **od kod ste** | where are you from |  | Formal or plural (vi). |
 | [ ] | **sem iz** | I am from / I'm from |  | The place name changes its ending: Ljubljana → iz Ljubljane, Maribor → iz Maribora. |
+| [ ] | **v** | in / to / into |  | In or to a place: v Mariboru (in Maribor), v center (to the centre). The place name changes its ending after v. With days it means "on": v petek. |
 | [ ] | **živim** | I live |  | "Živim v Mariboru" means I live in Maribor. |
 | [ ] | **kje živiš** | where do you live |  | Informal (ti). |
 | [ ] | **soseda** | neighbour / neighbor | f | A female neighbour. Male: sosed. |
@@ -211,6 +213,7 @@ Generated 2026-12-01 · 254 words · 229 sentences · 48 tips · 17 stories · 8
 | [ ] | **trikrat na dan** | three times a day |  |  |
 | [ ] | **pijte** | drink / drink! |  | Polite (vi) instruction. To a friend: pij. |
 | [ ] | **počivajte** | rest / rest! |  | Polite (vi) instruction. To a friend: počivaj. |
+| [ ] | **doma** | at home / home |  | "Sem doma." means I am at home. |
 | [ ] | **pridite** | come / come! |  | Polite (vi) instruction. To a friend: pridi. |
 | [ ] | **veliko** | a lot of / a lot / lots of / plenty of |  |  |
 | [ ] | **grem** | I am going / I go / I'm going |  |  |

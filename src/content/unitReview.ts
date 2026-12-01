@@ -20,16 +20,26 @@ export function unitReview(unit: Unit): Lesson {
   const [m1, m2] = [spread(matchable, 4), spread(matchable, 4, 0.5)];
   const pics = words.filter((id) => VOCAB_BY_ID[id].pic);
   const ws = spread(words, 6, 0.3);
-  const ss = spread(sentences, 5);
+  // "Build it in Slovenian" only for sentences the unit already had you produce: a sentence you only ever
+  // translated into English can hold forms you were never taught to make (živi, ob sedmih).
+  const produced = sentences.filter((id) =>
+    lessons.some((l) => l.exercises.some((e) => (e.type === 'tiles' || e.type === 'type') && e.dir === 'en-sl' && e.sentence === id)),
+  );
+  const ps = spread(produced, 2, 0.25);
+  const ss = spread(sentences.filter((id) => !ps.includes(id)), 5);
+  const build = (i: 0 | 1, fallback: string | undefined): ExerciseSpec | null =>
+    ps[i] ? { type: 'tiles', sentence: ps[i], dir: 'en-sl' } : fallback ? { type: 'tiles', sentence: fallback, dir: 'sl-en' } : null;
 
   const specs: ExerciseSpec[] = [];
   if (m1.length === 4) specs.push({ type: 'match', words: m1 });
   if (pics.length) specs.push({ type: 'pick', word: spread(pics, 1, 0.7)[0] });
   if (ws[0]) specs.push({ type: 'meaning', word: ws[0] });
-  if (ss[0]) specs.push({ type: 'tiles', sentence: ss[0], dir: 'en-sl' });
+  const b0 = build(0, ss[0]);
+  if (b0) specs.push(b0);
   if (ss[1]) specs.push({ type: 'hearTiles', sentence: ss[1] });
   if (ws[1]) specs.push({ type: 'type', word: ws[1], dir: 'en-sl' });
-  if (ss[2]) specs.push({ type: 'tiles', sentence: ss[2], dir: 'en-sl' });
+  const b1 = build(1, ss[2]);
+  if (b1) specs.push(b1);
   if (ws[2]) specs.push({ type: 'dictation', word: ws[2] });
   if (ws[3]) specs.push({ type: 'listen', word: ws[3] });
   if (ss[3]) specs.push({ type: 'type', sentence: ss[3], dir: 'sl-en' });

@@ -8,7 +8,7 @@ import type { CastId } from '../characters/names.ts';
 import type { PicId } from './picIds.ts';
 
 export type Gender = 'm' | 'f' | 'n';
-export type Pos = 'noun' | 'verb' | 'adj' | 'adv' | 'num' | 'pron' | 'phrase' | 'interj';
+export type Pos = 'noun' | 'verb' | 'adj' | 'adv' | 'num' | 'pron' | 'prep' | 'phrase' | 'interj';
 
 export interface Word {
   id: string;

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildLesson, buildPractice, isSloveneForm, meaningClash, resolveSpec, seededRng } from './build';
-import { ALL_LESSONS } from '../content/units';
+import { ALL_LESSONS, UNITS } from '../content/units';
 import { VOCAB, VOCAB_BY_ID } from '../content/vocab';
 import { SENTENCE_BY_ID } from '../content/sentences';
 import { checkAnswer, checkTiles, normalize } from '../lib/answer';
@@ -78,6 +78,41 @@ describe('listening and speaking accept only what was said', () => {
     expect(checkTiles(['Sem', 'Nika'], tiles.accepted).ok).toBe(false);
     const bye = resolveSpec({ type: 'dictation', sentence: 'hvala_nasvidenje' }, null, seededRng('b')) as Extract<Exercise, { kind: 'type' }>;
     expect(checkAnswer('Hvala, na svidenje!', bye.accepted).ok).toBe(true);
+  });
+});
+
+describe('no untaught words to produce', () => {
+  it('every "write/build it in Slovenian" sentence uses only words (or forms of words) taught by then', () => {
+    const known: string[] = [];
+    // a form of a taught word counts: kavo from kava, Mariboru from a name, evrov from evro
+    const formOfKnown = (t: string) =>
+      known.some((k) => {
+        const stem = k.replace(/[aeiou]$/, '');
+        return stem.length >= 2 && t.startsWith(stem) && t.length - stem.length <= 3;
+      });
+    const problems: string[] = [];
+    for (const u of UNITS)
+      for (const l of u.lessons) {
+        for (const id of l.newWords) {
+          const w = VOCAB_BY_ID[id];
+          if (w) for (const f of [w.sl, ...(w.slAlts ?? [])]) known.push(...normalize(f).split(' '));
+        }
+        for (const e of l.exercises) {
+          if (!((e.type === 'tiles' || e.type === 'type') && e.dir === 'en-sl' && e.sentence)) continue;
+          const s = SENTENCE_BY_ID[e.sentence];
+          const raw = s.sl.split(/\s+/);
+          const missing = normalize(s.sl)
+            .split(' ')
+            .filter((t, i) => !known.includes(t) && !formOfKnown(t) && !/^\d+$/.test(t) && !/^[A-ZČŠŽ]/.test(raw[i] ?? ''));
+          if (missing.length) problems.push(`${l.id} "${s.sl}": ${missing.join(', ')}`);
+        }
+      }
+    expect(problems).toEqual([]);
+  });
+  it('"lahko" in "Lahko plačam" is taught as its own phrase, not left to "lahko noč"', () => {
+    const u2l5 = ALL_LESSONS.find((l) => l.id === 'u2l5')!;
+    const at = (pred: (e: (typeof u2l5.exercises)[number]) => boolean) => u2l5.exercises.findIndex(pred);
+    expect(at((e) => e.type === 'teach' && e.word === 'lahko_placam')).toBeLessThan(at((e) => e.type === 'tiles' && e.sentence === 'kartica'));
   });
 });
 

@@ -17,6 +17,7 @@ export const words = [
   W({ id: 'trikrat_na_dan', sl: 'trikrat na dan', en: 'three times a day', pos: 'phrase' }),
   W({ id: 'pijte', sl: 'pijte', en: 'drink', enAlts: ['drink!'], pos: 'verb', notes: 'Polite (vi) instruction. To a friend: pij.' }),
   W({ id: 'pocivajte', sl: 'počivajte', en: 'rest', enAlts: ['rest!'], pos: 'verb', notes: 'Polite (vi) instruction. To a friend: počivaj.' }),
+  W({ id: 'doma', sl: 'doma', en: 'at home', enAlts: ['home'], pos: 'adv', notes: '"Sem doma." means I am at home.' }),
   W({ id: 'pridite', sl: 'pridite', en: 'come', enAlts: ['come!'], pos: 'verb', notes: 'Polite (vi) instruction. To a friend: pridi.' }),
   W({ id: 'veliko', sl: 'veliko', en: 'a lot of', enAlts: ['a lot', 'lots of', 'plenty of'], pos: 'adv' }),
 ];
@@ -34,7 +35,7 @@ export const sentences = [
   S({ id: 'imate_kaj_za_grlo', sl: 'Imate kaj za grlo?', en: 'Do you have something for the throat?', enAlts: ['Do you have something for a sore throat?', 'Do you have anything for a sore throat?', 'Do you have anything for the throat?'], words: ['imate_kaj_za', 'grlo'] }),
   S({ id: 'eno_tableto', sl: 'Eno tableto trikrat na dan.', en: 'One tablet three times a day.', enAlts: ['One pill three times a day.'], words: ['tableta', 'trikrat_na_dan'] }),
   S({ id: 'pijte_veliko_vode', sl: 'Pijte veliko vode.', en: 'Drink a lot of water.', enAlts: ['Drink lots of water.', 'Drink plenty of water.'], words: ['pijte', 'veliko'] }),
-  S({ id: 'pocivajte_doma', sl: 'Počivajte doma.', en: 'Rest at home.', words: ['pocivajte'] }),
+  S({ id: 'pocivajte_doma', sl: 'Počivajte doma.', en: 'Rest at home.', words: ['pocivajte', 'doma'] }),
   S({ id: 'pridite_jutri', sl: 'Pridite jutri.', en: 'Come tomorrow.', words: ['pridite', 'jutri'] }),
   S({ id: 'pijte_caj', sl: 'Pijte čaj.', en: 'Drink tea.', words: ['pijte', 'caj'] }),
 ];
@@ -172,12 +173,13 @@ export const unit: Unit = {
       subtitle: 'pijte · počivajte · pridite',
       tip: 'imperative',
       cast: 'marta',
-      newWords: ['pijte', 'veliko', 'pocivajte', 'pridite'],
+      newWords: ['pijte', 'veliko', 'pocivajte', 'doma', 'pridite'],
       exercises: [
         teach('pijte'),
         teach('veliko'),
         tiles('pijte_veliko_vode', 'sl-en'),
         teach('pocivajte'),
+        teach('doma'),
         tiles('pocivajte_doma', 'en-sl'),
         teach('pridite'),
         choose('pridite_jutri', 'sl-en', ['Come today.', 'Rest tomorrow.']),
