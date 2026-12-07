@@ -7,7 +7,7 @@
  */
 import manifest from '../content/audio.json';
 import lipsync from '../content/lipsync.json';
-import { type VoiceId } from './voices';
+import { VOICES, type VoiceId } from './voices';
 import { clipFile } from './clips';
 
 export type { VoiceId };
@@ -79,8 +79,20 @@ export function mouthFor(voice: VoiceId): 0 | 1 | 2 | null {
   return v > 0.7 ? 2 : v > -0.2 ? 1 : 0;
 }
 
+/** iOS / macOS novelty voices that should never read the course. */
+const NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
+const langOf = (v: SpeechSynthesisVoice) => (v.lang ?? '').toLowerCase().replace('_', '-');
+
+/** The device's best English voice for Zlatko's English lines (US first, then UK, then any English). */
+export function pickEnglishVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
+  const en = voices.filter((v) => langOf(v).startsWith('en') && !NOVELTY.test(v.name));
+  const rank = (v: SpeechSynthesisVoice) => (langOf(v) === 'en-us' ? 0 : langOf(v) === 'en-gb' ? 1 : 2) - (v.localService ? 0.5 : 0);
+  return [...en].sort((a, b) => rank(a) - rank(b))[0] ?? null;
+}
+
 class WebSpeechSpeaker implements Speaker {
   private voice: SpeechSynthesisVoice | null = null;
+  private enVoice: SpeechSynthesisVoice | null = null;
   private ready: Promise<boolean> | null = null;
 
   available(): Promise<boolean> {
@@ -89,7 +101,8 @@ class WebSpeechSpeaker implements Speaker {
       if (typeof window === 'undefined' || !('speechSynthesis' in window)) return resolve(false);
       const find = () => {
         const voices = window.speechSynthesis.getVoices();
-        this.voice = voices.find((v) => v.lang?.toLowerCase().replace('_', '-').startsWith('sl')) ?? null;
+        this.voice = voices.find((v) => langOf(v).startsWith('sl') && !NOVELTY.test(v.name)) ?? voices.find((v) => langOf(v).startsWith('sl')) ?? null;
+        this.enVoice = pickEnglishVoice(voices);
         return !!this.voice;
       };
       if (find()) return resolve(true);
@@ -112,8 +125,14 @@ class WebSpeechSpeaker implements Speaker {
     if (!this.voice || typeof window === 'undefined') return opts?.onEnd?.();
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.voice = this.voice;
-    u.lang = this.voice.lang;
+    // English lines (Zlatko hosting the radio) must never go to the Slovenian voice
+    if (VOICES[opts?.voice ?? 'narrator'].lang.startsWith('en')) {
+      if (this.enVoice) u.voice = this.enVoice;
+      u.lang = this.enVoice?.lang ?? 'en-US';
+    } else {
+      u.voice = this.voice;
+      u.lang = this.voice.lang;
+    }
     u.rate = opts?.slow ? 0.6 : 0.95;
     const voice = opts?.voice ?? 'narrator';
     u.onstart = () => setSpeaking({ voice, file: null, t0: performance.now(), text, rate: u.rate / 0.95 });
