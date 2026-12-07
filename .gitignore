@@ -28,5 +28,3 @@ DUOLINGO-NOTES.md
 DESIGN-RESEARCH.md
 docs/duolingo-archive/
 WhatsApp*.txt
-# voice clips made with the unofficial Edge voices: regenerate with Azure before publishing (npm run audio)
-public/audio/

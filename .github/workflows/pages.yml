@@ -22,8 +22,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      # voice clips are not in the repo yet (Azure re-record pending): ship without them, the app falls back to the device voice
-      - run: echo "{}" > src/content/audio.json
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
