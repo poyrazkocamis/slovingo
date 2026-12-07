@@ -205,6 +205,8 @@ describe('English answers: every natural translation counts', () => {
   it('still rejects a different meaning', () => {
     expect(en('It costs two euros', ['It costs one euro.'])).toBe(false);
     expect(en('one', ['two'])).toBe(false);
+    expect(en('is my mum', ['This is my mum.'])).toBe(false);
+    expect(en('is raining today', ['It is raining today.'])).toBe(false);
     expect(en('I have a brother', ["I don't have a brother."])).toBe(false);
   });
   it('tiles in English use the same rules', () => {

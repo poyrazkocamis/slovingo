@@ -20,7 +20,7 @@ export type MapNode =
 /** Stories, podcasts, calls and adventures open once their lesson is done and never block the trail. */
 export type ExtraStatus = 'locked' | 'open' | 'done';
 
-type LessonRec = { perfect: boolean; legendary?: boolean; skipped?: boolean; rounds?: number };
+export type LessonRec = { perfect: boolean; legendary?: boolean; skipped?: boolean; rounds?: number };
 
 interface Records {
   /** A record means "played at least once" (or `skipped` by a unit skip test). */

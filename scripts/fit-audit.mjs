@@ -21,7 +21,7 @@ const SCREENS = [
   ['map-a1', '/', seedFile('a1')],
   ['practice', '/practice', seedFile('progress')],
   ['quests', '/quests', seedFile('quests-tab')],
-  ['league', '/league', seedFile('league-table')],
+  ['league', '/league', seedFile('progress')],
   ['profile', '/profile', seedFile('progress')],
   ['sections', '/sections', seedFile('sections')],
   ['guidebook', '/guide/u1', seedFile('progress')],
@@ -31,7 +31,7 @@ const SCREENS = [
   ['adventure', '/adventure/' + (flags.adv ?? 'adv-pekarna'), seedFile('adventure')],
   ['rush', '/rush', seedFile('rush')],
   ['legendary-intro', '/legendary/u1l1', seedFile('legendary')],
-  ['skip-intro', '/skip/u3', seedFile('skip')],
+  ['skip-intro', '/skip/u2', seedFile('skip')],
   ['chest-gold', '/dev', seedFile('progress'), [/Gold chest/]],
   ['chest-gold-open', '/dev', seedFile('progress'), [/Gold chest/, /^Open$/]],
 ];

@@ -86,8 +86,9 @@ export function canonEnglish(s: string): string {
   // "one euro" = "a euro" (but a bare "one" stays a number)
   words = words.map((w, i) => (w === 'one' && i < words.length - 1 && !NUMBERS.includes(words[i + 1]) ? 'a' : w));
   // "This is / That is / It is ..." all translate "To je ..."; a leading dummy "it" is optional
-  if ((words[0] === 'this' || words[0] === 'that') && words[1] === 'is') words = words.slice(1);
-  else if (words[0] === 'it' && words.length > 1) words = words.slice(1);
+  // ("Costs a euro" is fine; "Is my mum" for "This is my mum" is not)
+  if ((words[0] === 'this' || words[0] === 'that') && words[1] === 'is') words = ['it', ...words.slice(1)];
+  if (words[0] === 'it' && words.length > 1 && !['is', 'was', 'will'].includes(words[1])) words = words.slice(1);
   return words.join(' ');
 }
 

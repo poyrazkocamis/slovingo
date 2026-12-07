@@ -1,6 +1,7 @@
 import { UNITS } from '../content/units';
 import { SECTIONS, type Section } from '../content/sections';
-import type { Unit } from '../content/types';
+import type { Lesson, Unit } from '../content/types';
+import { lessonFull, type LessonRec } from './progress';
 
 /**
  * Sections page (#/sections): how far along each CEFR section is.
@@ -26,14 +27,17 @@ export interface SectionProgress {
 
 type Records = Record<string, unknown>;
 
-const unitDone = (u: Unit, lessons: Records) => u.lessons.length > 0 && u.lessons.every((l) => !!lessons[l.id]);
+/** Finished: played through all its rounds (or skipped, or from a save before rounds existed). */
+const finished = (l: Lesson, lessons: Records) => lessonFull(lessons[l.id] as LessonRec | undefined, l);
+const unitDone = (u: Unit, lessons: Records) => u.lessons.length > 0 && u.lessons.every((l) => finished(l, lessons));
 
 export function sectionProgress(lessons: Records, sections: Section[] = SECTIONS, units: Unit[] = UNITS): SectionProgress[] {
   let currentTaken = false;
   return sections.map((section) => {
     const mine = units.filter((u) => (u.section ?? 1) === section.index);
-    const ids = mine.flatMap((u) => u.lessons.map((l) => l.id));
-    const done = ids.filter((id) => !!lessons[id]).length;
+    const all = mine.flatMap((u) => u.lessons);
+    const ids = all.map((l) => l.id);
+    const done = all.filter((l) => finished(l, lessons)).length;
     const total = ids.length;
     let state: SectionState;
     if (total === 0) state = 'ahead';
