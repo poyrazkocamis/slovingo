@@ -186,7 +186,7 @@ export default function Home({ banner, onStreak, onHearts, onXp, onTips }: Props
                           <CastMember who={peekCast(nodes, i, isCurrent)!} size={64} />
                         </div>
                       )}
-                      <Node n={n} pal={pal} onTap={onNode} progress={unitProgress(nodes)} />
+                      <Node n={n} pal={pal} onTap={onNode} progress={n.kind === 'lesson' ? n.round / n.rounds : 0} />
                       <AnimatePresence>{selected === n.id && <Popover n={n} pal={pal} x={p.x} />}</AnimatePresence>
                     </div>
                   );
@@ -281,12 +281,6 @@ function WhiteStar({ color = '#fff' }: { color?: string }) {
     </svg>
   );
 }
-
-/** Share of a unit's lessons finished (drives the ring around the current node). */
-const unitProgress = (nodes: MapNode[]) => {
-  const ls = nodes.filter((n) => n.kind === 'lesson');
-  return ls.filter((n) => n.kind === 'lesson' && (n.status === 'done' || n.status === 'perfect')).length / Math.max(1, ls.length);
-};
 
 function StickyHeader({ unit, onTips }: { unit: Unit; onTips?: (u: Unit) => void }) {
   const { base, shadow, ink } = unitPalette(unit.color);
@@ -397,8 +391,10 @@ function Node({ n, pal, onTap, progress = 0 }: { n: MapNode; pal: UnitPalette; o
     >
       {ring && (
         // Oval ring around the whole button (70×57 face + 8px edge = 70×65) with an even 7px gap; starts at the top.
+        // It fills with the lesson's practice rounds (round / rounds), empty on a lesson not started yet.
         <svg className={s.ring} viewBox="0 0 98 93" aria-hidden>
           <path d="M49 3.5 A45.5 43 0 1 1 48.99 3.5" fill="none" stroke="var(--line)" strokeWidth="7" />
+          {progress > 0 && (
           <motion.path
             d="M49 3.5 A45.5 43 0 1 1 48.99 3.5"
             fill="none"
@@ -406,9 +402,10 @@ function Node({ n, pal, onTap, progress = 0 }: { n: MapNode; pal: UnitPalette; o
             strokeWidth="7"
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
-            animate={{ pathLength: Math.max(0.04, progress) }}
+            animate={{ pathLength: progress }}
             transition={{ duration: 0.9, delay: 0.3, ease: 'easeOut' }}
           />
+          )}
         </svg>
       )}
       <span className={s.nodeFace} style={{ background: face }} data-face>
@@ -446,9 +443,9 @@ function Popover({ n, pal, x }: { n: MapNode; pal: UnitPalette; x: number }) {
       action = (
         <>
           <Button block variant="white" style={{ ['--text' as string]: label }} onClick={() => launchLesson(`/lesson/${n.id}`, { from: document.querySelector(`[data-node="${n.id}"]`), color: base, ink })}>
-            {n.status === 'current' || rec?.skipped ? 'Start  +10 XP' : 'Practise  +10 XP'}
+            {n.status === 'current' && n.round > 0 ? `Round ${n.round + 1} of ${n.rounds}  +10 XP` : n.status === 'current' || rec?.skipped ? 'Start  +10 XP' : 'Practise  +10 XP'}
           </Button>
-          {rec && canLegendary(n.lesson) && (
+          {rec && n.status !== 'current' && canLegendary(n.lesson) && (
             <Button block variant="gold" className={s.legendBtn} icon={<HornMark size={22} />} onClick={() => navigate(`/legendary/${n.id}`)}>
               {rec.legendary ? 'Legendary again' : 'Legendary'}  +{LEGENDARY.total} XP
             </Button>

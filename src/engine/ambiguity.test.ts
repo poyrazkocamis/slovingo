@@ -13,7 +13,7 @@ const REVIEW = ['zivjo', 'zdravo', 'dober_dan', 'adijo', 'nasvidenje', 'kako_si'
 
 function allBuilt(): Exercise[] {
   const out: Exercise[] = [];
-  for (const l of ALL_LESSONS) for (let s = 0; s < 6; s++) out.push(...buildLesson(l, { rng: seededRng(l.id + s), review: REVIEW }));
+  for (const l of ALL_LESSONS) for (let s = 0; s < 6; s++) out.push(...buildLesson(l, { rng: seededRng(l.id + s), review: REVIEW, round: s % 4 }));
   for (let s = 0; s < 10; s++) out.push(...buildPractice(REVIEW, { rng: seededRng('p' + s) }));
   return out;
 }

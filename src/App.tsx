@@ -17,7 +17,7 @@ import { buildDrill, sessionPatterns, unlockedPatterns } from './engine/drills';
 import { TIP_BY_ID } from './content/tips';
 import { LegendaryIntro } from './lesson/Legendary';
 import { SkipIntro } from './lesson/SkipTest';
-import { skipPlan } from './engine/progress';
+import { nextRound, skipPlan } from './engine/progress';
 import type { Lesson } from './content/types';
 import Practice, { practiceWordIds } from './screens/Practice';
 import League from './screens/League';
@@ -138,7 +138,7 @@ export default function App() {
         navigate('/');
         return null;
       }
-      content = <LessonPlayer key={lesson.id} lessonId={lesson.id} tipId={lesson.tip} build={() => buildLesson(lesson, { audio: listenOk(), speak: speakOk(), review: reviewCandidates(), replay: (useGame.getState().lessons[lesson.id]?.completions ?? 0) > 0 })} onExit={() => navigate('/')} />;
+      content = <LessonPlayer key={lesson.id} lessonId={lesson.id} tipId={lesson.tip} build={() => buildLesson(lesson, { audio: listenOk(), speak: speakOk(), review: reviewCandidates(), replay: (useGame.getState().lessons[lesson.id]?.completions ?? 0) > 0, round: nextRound(useGame.getState().lessons[lesson.id], lesson) })} onExit={() => navigate('/')} />;
       break;
     }
     case 'legendary': {

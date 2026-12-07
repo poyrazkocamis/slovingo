@@ -597,6 +597,48 @@ export interface BuildOpts {
   review?: string[];
   /** Replaying a finished lesson: skip the "new word" cards, the learner has met these words already. */
   replay?: boolean;
+  /**
+   * Practice round on a lesson node (Duolingo-style repetition, see LESSON_ROUNDS): 0 is the lesson itself,
+   * 1 "practice", 2 "build", 3+ "master". Rounds 1+ never teach, are shorter, and lean more on producing.
+   */
+  round?: number;
+}
+
+/** Longest practice round (round 1+), before interleaved review words. */
+export const ROUND_LEN = 12;
+
+/**
+ * Turns a lesson's exercises into practice round `round` (1+): same words and sentences, harder each round.
+ * Only ever asks you to produce Slovenian the lesson already had you produce (a sentence built en→sl) or a word the
+ * lesson taught, so nothing untaught is asked.
+ */
+export function roundSpecs(lesson: Lesson, specs: ExerciseSpec[], round: number, rng: Rng): ExerciseSpec[] {
+  const own = new Set(lesson.newWords);
+  const flip = (p: number) => rng() < p;
+  const harder = round >= 3 ? 0.85 : round === 2 ? 0.5 : 0.15;
+  const out = specs.map((sp): ExerciseSpec => {
+    if ((sp.type === 'pick' || sp.type === 'meaning') && own.has(sp.word) && flip(harder)) return { type: 'type', word: sp.word, dir: 'en-sl' };
+    if (sp.type === 'pick' && round >= 2) return { type: 'meaning', word: sp.word };
+    if (sp.type === 'choose' && round >= 2) return { type: 'tiles', sentence: sp.sentence, dir: sp.dir };
+    if (sp.type === 'tiles' && round >= 3 && flip(0.6)) return { type: 'type', sentence: sp.sentence, dir: sp.dir };
+    if (sp.type === 'tiles' && sp.dir === 'sl-en' && round === 2 && flip(0.5)) return { type: 'type', sentence: sp.sentence, dir: 'sl-en' };
+    return sp;
+  });
+  // shorter: keep one match round, then drop easy recognition (spread out) until it fits
+  let matches = 0;
+  let kept = out.filter((sp) => !((sp.type === 'match' || sp.type === 'matchAudio') && matches++ > 0));
+  const easy = (sp: ExerciseSpec) => sp.type === 'pick' || sp.type === 'meaning' || sp.type === 'listen';
+  while (kept.length > ROUND_LEN) {
+    const idx = kept.map((sp, i) => (easy(sp) ? i : -1)).filter((i) => i >= 0);
+    const at = idx.length ? idx[Math.floor(rng() * idx.length)] : Math.floor(rng() * kept.length);
+    kept = kept.filter((_, i) => i !== at);
+  }
+  // don't open on the same exercise as the lesson did: start with something to recall
+  if (kept.length > 3) {
+    const k = 1 + Math.floor(rng() * Math.min(3, kept.length - 1));
+    kept = [...kept.slice(k), ...kept.slice(0, k)];
+  }
+  return kept;
 }
 
 const AUDIO_ONLY = new Set<ExerciseSpec['type']>(['listen', 'hearTiles', 'dictation']);
@@ -813,10 +855,11 @@ export function buildLesson(lesson: Lesson, opts: BuildOpts = {}): Exercise[] {
   const rng = opts.rng ?? Math.random;
   const audio = opts.audio !== false;
   const filtered = lesson.exercises
-    .filter((s) => (audio || !AUDIO_ONLY.has(s.type)) && (opts.speak || s.type !== 'speak') && !(opts.replay && s.type === 'teach'))
+    .filter((s) => (audio || !AUDIO_ONLY.has(s.type)) && (opts.speak || s.type !== 'speak') && !((opts.replay || (opts.round ?? 0) > 0) && s.type === 'teach'))
     .map((s): ExerciseSpec => (!audio && s.type === 'matchAudio' ? { type: 'match', words: s.words } : s));
   const isStory = lesson.exercises.every((e) => e.type === 'dialogue');
-  const specs = lesson.review || isStory ? filtered : paceNewWords(lesson, filtered, { replay: opts.replay, audio });
+  const round = lesson.review || isStory ? 0 : (opts.round ?? 0);
+  const specs = lesson.review || isStory || round > 0 ? filtered : paceNewWords(lesson, filtered, { replay: opts.replay, audio });
 
   // More listening: one "tap what you hear" on a sentence the lesson has already practised.
   if (audio && !isStory && !lesson.review && !specs.some((s) => s.type === 'hearTiles')) {
@@ -846,7 +889,8 @@ export function buildLesson(lesson: Lesson, opts: BuildOpts = {}): Exercise[] {
   if (!isStory && !lesson.review) addNumbers(specs, lesson, rng);
   if (audio && !isStory && !lesson.review) addAudioMatch(specs, lesson, rng);
 
-  const out = specs.map((s) => resolveSpec(s, lesson.id, rng)).filter((e): e is Exercise => e !== null);
+  const final = round > 0 ? roundSpecs(lesson, specs, round, rng) : specs;
+  const out = final.map((s) => resolveSpec(s, lesson.id, rng)).filter((e): e is Exercise => e !== null);
 
   // Interleaved review of older words (not in stories or unit reviews).
   if (!isStory && !lesson.review && opts.review?.length) {

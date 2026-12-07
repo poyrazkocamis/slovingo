@@ -29,6 +29,8 @@ export interface LessonRecord {
   legendary?: boolean;
   /** Marked done by passing a unit skip test, never played. Counts as finished for unlocking; playing it later drops the flag. Optional: older saves don't have it. */
   skipped?: boolean;
+  /** Rounds played on this node (LESSON_ROUNDS to finish it). Missing on older saves: those count as finished. */
+  rounds?: number;
 }
 
 /** How a passed unit skip test went (the player's tallies). */
@@ -333,6 +335,8 @@ export const useGame = create<GameState>()(
             bestAccuracy: Math.max(prev?.bestAccuracy ?? 0, acc),
             perfect: (prev?.perfect ?? false) || r.mistakes === 0,
             lastAt: now.toISOString(),
+            // a first play starts the count; an older or skipped record stays finished (no count)
+            ...(!prev ? { rounds: 1 } : prev.rounds !== undefined && !prev.skipped ? { rounds: prev.rounds + 1 } : {}),
           };
         }
 

@@ -12,6 +12,8 @@ import { Button } from '../components/ui/Button';
 import { CheckIcon, CloseIcon, HeartIcon, BookIcon, FlagIcon } from '../components/icons';
 import { openFeedback } from '../lib/feedback';
 import { describeExercise } from '../engine/report';
+import { roundMessage } from '../engine/progress';
+import { LESSON_BY_ID } from '../content/units';
 import { Zlatko, type ZlatkoState } from '../characters/Zlatko';
 import { TIP_BY_ID } from '../content/tips';
 import { TipView } from '../components/TipView';
@@ -341,7 +343,8 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
 
   if (phase === 'results' && summary) {
     const acc = correct / Math.max(1, correct + mistakes);
-    return <Results summary={summary} accuracy={acc} maxCombo={maxCombo} practice={practice} newWords={initial.filter((e) => e.kind === 'teach' && !e.badge).length} legendary={legendary ? { lessonTitle } : undefined} skipTest={test ? testUnit : undefined} heading={resultsText?.heading} message={resultsText?.message} onDone={onExit} />;
+    const roundText = !legendary && !test && mode === 'lesson' && lessonId ? roundMessage(useGame.getState().lessons[lessonId], LESSON_BY_ID[lessonId]) : null;
+    return <Results summary={summary} accuracy={acc} maxCombo={maxCombo} practice={practice} newWords={initial.filter((e) => e.kind === 'teach' && !e.badge).length} legendary={legendary ? { lessonTitle } : undefined} skipTest={test ? testUnit : undefined} heading={resultsText?.heading ?? roundText?.heading} message={resultsText?.message ?? roundText?.message} onDone={onExit} />;
   }
 
   if (phase === 'checkpoint')

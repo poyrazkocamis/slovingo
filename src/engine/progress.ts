@@ -8,7 +8,8 @@ import { ADVENTURES, type Adventure } from '../content/adventures';
 export type NodeStatus = 'locked' | 'current' | 'done' | 'perfect';
 
 export type MapNode =
-  | { kind: 'lesson'; id: string; lesson: Lesson; unit: Unit; status: NodeStatus; index: number; frontier?: boolean; legendary?: boolean; skipped?: boolean }
+  /** `round` of `rounds`: practice rounds finished on this node (the ring around it). */
+  | { kind: 'lesson'; id: string; lesson: Lesson; unit: Unit; status: NodeStatus; index: number; frontier?: boolean; legendary?: boolean; skipped?: boolean; round: number; rounds: number }
   | { kind: 'chest'; id: string; unit: Unit; status: 'locked' | 'ready' | 'claimed'; tier: 'wood' | 'gold' }
   | { kind: 'planned'; id: string; title: string; unit: Unit }
   | { kind: 'story'; id: string; story: Story; unit: Unit; status: ExtraStatus }
@@ -19,40 +20,84 @@ export type MapNode =
 /** Stories, podcasts, calls and adventures open once their lesson is done and never block the trail. */
 export type ExtraStatus = 'locked' | 'open' | 'done';
 
+type LessonRec = { perfect: boolean; legendary?: boolean; skipped?: boolean; rounds?: number };
+
 interface Records {
-  /** A record means "finished": played, or `skipped` by passing a unit skip test (both open what comes next). */
-  lessons: Record<string, { perfect: boolean; legendary?: boolean; skipped?: boolean } | undefined>;
+  /** A record means "played at least once" (or `skipped` by a unit skip test). */
+  lessons: Record<string, LessonRec | undefined>;
   claimedChests: string[];
 }
+
+/**
+ * Duolingo-style repetition: a lesson node is played LESSON_ROUNDS times (the lesson, then shorter practice rounds
+ * on the same words, each harder) before it counts as done and the next node opens. Unit reviews and story-only
+ * lessons are one round.
+ */
+export const LESSON_ROUNDS = 4;
+export const roundsFor = (lesson: Lesson) => (lesson.review || lesson.exercises.every((e) => e.type === 'dialogue') ? 1 : LESSON_ROUNDS);
+
+/** Rounds finished on a lesson. Records from before rounds existed (no `rounds`), skips and Legendary passes count as full. */
+export function roundsDone(rec: LessonRec | undefined, lesson: Lesson): number {
+  const total = roundsFor(lesson);
+  if (!rec) return 0;
+  if (rec.rounds === undefined || rec.skipped || rec.legendary) return total;
+  return Math.min(total, rec.rounds);
+}
+/**
+ * Which round to build next for a lesson: the rounds count up while the node is in progress; replaying a finished
+ * node cycles through the practice rounds (1, 2, 3) so it never plays the same way twice in a row.
+ */
+export function nextRound(rec: (LessonRec & { completions?: number }) | undefined, lesson: Lesson): number {
+  if (!rec || rec.skipped) return 0;
+  if (!lessonFull(rec, lesson)) return roundsDone(rec, lesson);
+  return 1 + ((rec.completions ?? 0) % 3);
+}
+/** Results-screen text right after a round of a lesson node (null for anything else). */
+export function roundMessage(rec: LessonRec | undefined, lesson: Lesson | undefined): { heading: string; message: string } | null {
+  if (!rec || !lesson || rec.rounds === undefined) return null;
+  const total = roundsFor(lesson);
+  if (total < 2 || rec.rounds > total) return null;
+  const left = total - rec.rounds;
+  if (left === 0) return { heading: 'Lesson mastered!', message: `All ${total} rounds done. The next lesson is open!` };
+  return { heading: `Round ${rec.rounds} of ${total} done!`, message: left === 1 ? 'One more round on these words and the next lesson opens.' : `Same words, a bit harder each time. ${left} more rounds to master this lesson.` };
+}
+export const lessonFull = (rec: LessonRec | undefined, lesson: Lesson) => !!rec && roundsDone(rec, lesson) >= roundsFor(lesson);
 
 /** Lays out every unit as a list of map nodes with their lock state. */
 export function buildMap(r: Records): { unit: Unit; nodes: MapNode[]; unlocked: boolean }[] {
   // Linear path: a lesson opens when the one before it is done. Progress is measured from the furthest
   // finished lesson, so a lesson added to the course later (behind you) opens without re-locking anything.
   const order = UNITS.flatMap((u) => u.lessons.filter((l) => !l.review));
-  let last = -1;
+  // The furthest played lesson counts as finished only once all its rounds are done; anything behind a played
+  // lesson counts as finished whatever its rounds (older saves, lessons added later).
+  let lastRec = -1;
   order.forEach((l, i) => {
-    if (r.lessons[l.id]) last = i;
+    if (r.lessons[l.id]) lastRec = i;
   });
-  const frontierId = order.slice(last + 1).find((l) => !r.lessons[l.id])?.id ?? null;
+  const last = lastRec >= 0 && !lessonFull(r.lessons[order[lastRec].id], order[lastRec]) ? lastRec - 1 : lastRec;
+  const frontierId = order.slice(last + 1).find((l) => !lessonFull(r.lessons[l.id], l))?.id ?? null;
   const reachable = (id: string) => order.findIndex((l) => l.id === id) <= last + 1;
   return UNITS.map((unit) => {
     const nodes: MapNode[] = [];
     unit.lessons.forEach((lesson, i) => {
       const rec = r.lessons[lesson.id];
+      const rounds = roundsFor(lesson);
+      const inProgress = !!rec && lesson.id === frontierId && !lessonFull(rec, lesson);
+      const round = rec && !inProgress ? rounds : roundsDone(rec, lesson);
       let status: NodeStatus;
-      if (rec) status = rec.perfect ? 'perfect' : 'done';
+      if (inProgress) status = 'current';
+      else if (rec) status = rec.perfect ? 'perfect' : 'done';
       else if (lesson.review) {
         // A unit review opens once the unit's lessons are done, but never blocks the next unit.
-        const unitDone = unit.lessons.every((l) => l.review || r.lessons[l.id]);
+        const unitDone = unit.lessons.every((l) => l.review || order.indexOf(l) <= last);
         status = unitDone ? 'current' : 'locked';
       } else status = reachable(lesson.id) ? 'current' : 'locked';
-      nodes.push({ kind: 'lesson', id: lesson.id, lesson, unit, status, index: i, frontier: lesson.id === frontierId, legendary: !!rec?.legendary, skipped: !!rec?.skipped });
+      nodes.push({ kind: 'lesson', id: lesson.id, lesson, unit, status, index: i, frontier: lesson.id === frontierId, legendary: !!rec?.legendary, skipped: !!rec?.skipped, round, rounds });
       // checkpoint chests: after the 3rd lesson and at the end of the unit
       if (i === 2 || i === unit.lessons.length - 1) {
         const id = `chest-${unit.id}-${i + 1}`;
         const claimed = r.claimedChests.includes(id);
-        const ready = !!rec;
+        const ready = !!rec && !inProgress; // the chest opens once the lesson's rounds are all done
         nodes.push({ kind: 'chest', id, unit, status: claimed ? 'claimed' : ready ? 'ready' : 'locked', tier: i === unit.lessons.length - 1 ? 'gold' : 'wood' });
       }
       const extra = (id: string): ExtraStatus => (r.lessons[id] ? 'done' : rec ? 'open' : 'locked');
