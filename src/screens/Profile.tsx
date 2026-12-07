@@ -21,6 +21,9 @@ import { deleteAccount, signOut, useAccount } from '../cloud/account';
 import { SaveCard } from '../components/SaveInvite';
 import { BubbleIcon, CloudIcon, FlagIcon, IdeaIcon, TeamIcon } from '../components/icons';
 import { CONTRIBUTING_URL, openFeedback } from '../lib/feedback';
+import { LESSON_BY_ID } from '../content/units';
+import { lessonFull } from '../engine/progress';
+import { canRecognize, setSpeakingOn, speakOk } from '../lib/listen';
 import s from './Profile.module.css';
 
 interface Props {
@@ -35,9 +38,11 @@ export default function Profile({ onStreak, onHearts, onXp, onGoal }: Props) {
   const lvl = levelFor(g.xpTotal);
   const [preview, setPreview] = useState(g.cosmeticEquipped);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [speakOn, setSpeakOn] = useState(() => speakOk());
   const [notifyMsg, setNotifyMsg] = useState<string | null>(null);
   const [chest, setChest] = useState<string | null>(null);
-  const lessonsDone = Object.entries(g.lessons).filter(([id, r]) => !r.skipped && !id.startsWith('story') && !id.startsWith('pod-')).length;
+  // lessons only (not stories, radio, calls or adventures), played through all their rounds
+  const lessonsDone = Object.entries(g.lessons).filter(([id, r]) => !r.skipped && !!LESSON_BY_ID[id] && lessonFull(r, LESSON_BY_ID[id])).length;
   const words = Object.keys(g.srs).length;
 
   const toggleNotify = async () => {
@@ -168,6 +173,7 @@ export default function Profile({ onStreak, onHearts, onXp, onGoal }: Props) {
         <div className={s.settings}>
           <Row icon={<SpeakerIcon size={24} color="var(--sea)" off={g.muted} />} label="Sound effects" on={!g.muted} onToggle={() => g.toggleMute()} />
           <Row icon={<BellIcon size={24} />} label="Daily reminder" on={g.notifications} onToggle={toggleNotify} />
+          {canRecognize() && <Row icon={<MicGlyph />} label="Speaking exercises" on={speakOn} onToggle={() => (setSpeakingOn(!speakOn), setSpeakOn(!speakOn))} />}
           {notifyMsg && <p className={s.note}>{notifyMsg}</p>}
           <button className={s.rowBtn} onClick={onGoal}>
             <TargetIcon size={24} />
@@ -360,5 +366,15 @@ function Swatch({ id, locked }: { id: string; locked: boolean }) {
         </span>
       )}
     </span>
+  );
+}
+
+/** Microphone glyph for the speaking switch (same line weight as the other settings glyphs). */
+function MicGlyph() {
+  return (
+    <svg width={24} height={24} viewBox="0 0 24 24" aria-hidden>
+      <rect x="8.2" y="2.5" width="7.6" height="12.5" rx="3.8" fill="var(--soca)" />
+      <path d="M5 11.5a7 7 0 0 0 14 0M12 18.5v3" stroke="var(--soca-shadow)" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+    </svg>
   );
 }

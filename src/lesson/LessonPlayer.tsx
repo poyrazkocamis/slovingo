@@ -12,7 +12,7 @@ import { Button } from '../components/ui/Button';
 import { CheckIcon, CloseIcon, HeartIcon, BookIcon, FlagIcon } from '../components/icons';
 import { openFeedback } from '../lib/feedback';
 import { describeExercise } from '../engine/report';
-import { roundMessage } from '../engine/progress';
+import { nextRound, roundMessage } from '../engine/progress';
 import { LESSON_BY_ID } from '../content/units';
 import { Zlatko, type ZlatkoState } from '../characters/Zlatko';
 import { TIP_BY_ID } from '../content/tips';
@@ -82,6 +82,8 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
   const test = mode === 'test';
   // both runs have hearts of their own: account hearts are never used or lost
   const ownHearts = legendary || test;
+  // practice rounds 2–4 of a lesson node (and replays of a finished one) never cost hearts: repetition should feel safe
+  const [roundFree] = useState(() => mode === 'lesson' && !!lessonId && !!LESSON_BY_ID[lessonId] && nextRound(useGame.getState().lessons[lessonId], LESSON_BY_ID[lessonId]) > 0);
   const seenTips = useGame((g) => g.seenTips);
   const markTipSeen = useGame((g) => g.markTipSeen);
   const hearts = useGame((g) => g.hearts);
@@ -106,7 +108,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
   const [mascot, setMascot] = useState<ZlatkoState>('talking');
   const [phase, setPhase] = useState<'tip' | 'play' | 'checkpoint' | 'failed' | 'results'>(!ownHearts && tipId && !seenTips.includes(tipId) ? 'tip' : 'play');
   const [summary, setSummary] = useState<LessonSummary | null>(null);
-  const [overlay, setOverlay] = useState<'quit' | 'hearts' | null>(() => (lessonId !== null && !ownHearts && currentHearts({ hearts: useGame.getState().hearts, updatedAt: useGame.getState().heartsUpdatedAt }, Date.now()).hearts <= 0 ? 'hearts' : null));
+  const [overlay, setOverlay] = useState<'quit' | 'hearts' | null>(() => (lessonId !== null && !ownHearts && !roundFree && currentHearts({ hearts: useGame.getState().hearts, updatedAt: useGame.getState().heartsUpdatedAt }, Date.now()).hearts <= 0 ? 'hearts' : null));
   const [praise, setPraise] = useState(PRAISE[0]);
   const [pulse, setPulse] = useState(0); // fires the progress-bar ring burst
   const [fixAnnounced, setFixAnnounced] = useState(false);
@@ -175,7 +177,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
       setLostHeart((n) => n + 1);
       return;
     }
-    if (!practice && !HEART_FREE.has(lessonId ?? '')) {
+    if (!practice && !roundFree && !HEART_FREE.has(lessonId ?? '')) {
       spendHeart();
       setLostHeart((n) => n + 1);
     }
@@ -219,7 +221,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
       // several right answers (a "your turn" task, ti/vi): show the one closest to what was written
       correctText = ok ? ex.accepted[0] : closestAnswer(answer.value, ex.accepted, answerSl ? 'sl' : 'en');
     }
-    setVerdict({ ok, check: res, correct: correctText, picked, freeMiss: !ok && !practice && !ownHearts && (HEART_FREE.has(lessonId ?? '') || ex.kind === 'speak') });
+    setVerdict({ ok, check: res, correct: correctText, picked, freeMiss: !ok && !practice && !ownHearts && (HEART_FREE.has(lessonId ?? '') || roundFree || ex.kind === 'speak') });
     // Hear the right Slovenian after every answer (it's the sentence you just built, picked or missed).
     const slAnswer =
       ex.kind === 'tiles' ? (ex.promptLang === 'en' || ex.audioOnly ? ex.accepted[0] : null)
@@ -596,7 +598,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
                 {verdict.picked && <p className={s.sheetHint}>{verdict.picked}</p>}
                 {legendary && <p className={s.sheetHint}>That was the run's only heart.</p>}
                 {test && <p className={s.sheetHint}>{runHearts > 0 ? `${runHearts} test ${runHearts === 1 ? 'heart' : 'hearts'} left. Your own hearts are safe.` : 'That was the last test heart. Your own hearts are safe.'}</p>}
-                {verdict.freeMiss && <p className={s.sheetHint}>{ex.kind === 'speak' ? 'No heart lost. Speaking mistakes are always free.' : 'No heart lost. Mistakes are free in your first lessons.'}</p>}
+                {verdict.freeMiss && <p className={s.sheetHint}>{ex.kind === 'speak' ? 'No heart lost. Speaking mistakes are always free.' : roundFree ? 'No heart lost. Practice rounds are free.' : 'No heart lost. Mistakes are free in your first lessons.'}</p>}
               </>
             )}
             {!verdict.ok && !verdict.correct && <p className={s.sheetText}>You'll see this one again.</p>}

@@ -17,7 +17,7 @@ import { buildDrill, sessionPatterns, unlockedPatterns } from './engine/drills';
 import { TIP_BY_ID } from './content/tips';
 import { LegendaryIntro } from './lesson/Legendary';
 import { SkipIntro } from './lesson/SkipTest';
-import { nextRound, skipPlan } from './engine/progress';
+import { buildMap, nextRound, skipPlan } from './engine/progress';
 import type { Lesson } from './content/types';
 import Practice, { practiceWordIds } from './screens/Practice';
 import League from './screens/League';
@@ -143,8 +143,9 @@ export default function App() {
     }
     case 'legendary': {
       const lesson = LESSON_BY_ID[route.params[0]];
-      // only a finished, normal lesson can be replayed as Legendary
-      if (!lesson || !canLegendary(lesson) || !useGame.getState().lessons[lesson.id]) {
+      // only a finished (all rounds played), normal lesson can be replayed as Legendary
+      const node = lesson && buildMap(useGame.getState()).flatMap((u) => u.nodes).find((n) => n.id === lesson.id);
+      if (!lesson || !canLegendary(lesson) || !node || node.kind !== 'lesson' || (node.status !== 'done' && node.status !== 'perfect')) {
         navigate('/');
         return null;
       }

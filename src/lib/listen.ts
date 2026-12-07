@@ -81,6 +81,18 @@ export function speakingPaused(): boolean {
     return false;
   }
 }
+/** Profile switch: speaking exercises on (clears a pause and a remembered "can't run here") or off until turned on again. */
+export function setSpeakingOn(on: boolean) {
+  if (on) {
+    resetRecognitionUnavailable();
+    try {
+      localStorage.removeItem(SPEAK_KEY);
+    } catch {
+      /* nothing to reset */
+    }
+  } else pauseSpeaking(60 * 24 * 3650);
+}
+
 /** What lesson builders use. */
 export const speakOk = () => canRecognize() && !speakingPaused() && !recognitionUnavailable();
 
