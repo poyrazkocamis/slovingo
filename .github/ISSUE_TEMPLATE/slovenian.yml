@@ -1,0 +1,38 @@
+name: Fix my Slovenian
+description: A Slovenian sentence is wrong or unnatural, a translation is off, or a right answer was marked wrong.
+title: "Slovenian: "
+labels: [slovenian]
+body:
+  - type: markdown
+    attributes:
+      value: Hvala! Every sentence in the course is unverified until a native speaker checks it (see src/content/REVIEW.md).
+  - type: textarea
+    id: exercise
+    attributes:
+      label: The sentence or exercise
+      description: Filled in by the app when you report from a lesson.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: What should it be?
+      description: The correct or more natural version, or the answer that should also count.
+    validations:
+      required: true
+  - type: dropdown
+    id: native
+    attributes:
+      label: Are you a native or fluent speaker?
+      options:
+        - Native speaker
+        - Fluent
+        - Learner
+  - type: input
+    id: where
+    attributes:
+      label: Screen
+  - type: input
+    id: device
+    attributes:
+      label: Device

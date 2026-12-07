@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Want to help build Slovingo?
+    url: https://github.com/poyrazkocamis/slovingo/blob/master/CONTRIBUTING.md
+    about: Native speakers, artists, animators, sound people, developers and testers are all welcome.

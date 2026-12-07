@@ -378,3 +378,9 @@
 .syncOff {
   background: var(--ink-faint);
 }
+.helpNote {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-soft);
+  margin: calc(-1 * var(--s2)) 0 var(--s3);
+}

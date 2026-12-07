@@ -9,7 +9,9 @@ import { currentHearts } from '../lib/hearts';
 import { useGame, type LessonSummary } from '../store/game';
 import { ProgressBar } from '../components/ui/ProgressBar';
 import { Button } from '../components/ui/Button';
-import { CheckIcon, CloseIcon, HeartIcon, BookIcon } from '../components/icons';
+import { CheckIcon, CloseIcon, HeartIcon, BookIcon, FlagIcon } from '../components/icons';
+import { openFeedback } from '../lib/feedback';
+import { describeExercise } from '../engine/report';
 import { Zlatko, type ZlatkoState } from '../characters/Zlatko';
 import { TIP_BY_ID } from '../content/tips';
 import { TipView } from '../components/TipView';
@@ -561,6 +563,18 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
                   </div>
                 )}
               </div>
+              <button
+                className={s.sheetReport}
+                aria-label="Report a problem with this exercise"
+                onClick={() => {
+                  sfx.tap();
+                  const kind = verdict.ok ? 'bug' : 'slovenian';
+                  const text = describeExercise(ex, answer, verdict.correct, lessonId);
+                  openFeedback(kind, { title: `${kind === 'slovenian' ? 'Slovenian' : 'Bug'}: ${lessonId ?? 'practice'} ${ex.kind}`, fields: { exercise: text } });
+                }}
+              >
+                <FlagIcon size={20} />
+              </button>
               <div className={s.sheetMascot}>
                 <Zlatko state={verdict.ok ? 'happy' : 'sad'} size={84} cosmetic={cosmetic} />
               </div>

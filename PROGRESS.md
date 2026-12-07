@@ -35,6 +35,12 @@ Each was built in its own session between 2026-11-23 and 11-30; details are in t
 | 14 | Monthly challenge + badges | Quests tab, Profile, Results | no past-year badge grid; achievement level-ups from chest XP get no slide; the month slide can repeat up to 3× a day |
 | 15 | Sections "I can…" + unit colours | `#/sections` (from the map's section divider), map, guidebook | sections 2–4 have no units yet (their cards show "the trail ahead"); white glyphs on the bright units' nodes are decorative (under 3:1 on lime, gold, turquoise) |
 
+## Update 2026-12-07: live voices, fairer English checking, community project
+- **Voice clips now ship on the live site** (1187 clips, 19 MB, the existing Edge voices: the owner's call). Before, the Pages build emptied `audio.json`, so the iPhone used its own Slovenian voice for everything: English radio lines read in Slovenian, a broken-sounding "kruh". Without clips, English host lines now go to the device's English voice.
+- **English answers by meaning** (`canonEnglish` in `src/lib/answer.ts`): optional leading "it", contractions, a/an/one, this/that/it is, UK/US spelling and digits all count, for typed and tile answers.
+- **Community**: `README.md`, `CONTRIBUTING.md` (native reviewers, artists/animators, voices, writers, devs, testers) and issue forms in `.github/ISSUE_TEMPLATE` (bug, idea, Fix my Slovenian). In the app: Profile → **Help make Slovingo** (Report a bug, Suggest something, Fix my Slovenian, Join the team), and a **flag** on every answer sheet that opens a pre-filled issue with the exercise, accepted answers and your answer (no nickname/email).
+- Known: reporting needs a GitHub account. The labels `idea` and `slovenian` must be created on GitHub once (Issues → Labels) or the forms skip them. Not yet done from the owner's list: Duolingo-style repeat levels per lesson, the progress ring on untouched lessons.
+
 ## Update 2026-12-02: answer checking fixes, untaught words, Sentence builder
 - **Answer checking:** a one-letter slip that makes another real word form ("Eno kava" for "Eno kavo") is now a mistake, not a typo; tiles get no typo tolerance; no question offers two right answers (živjo/zdravo, kako si/ste); typed prompts accept every word with that meaning; after a miss the closest right answer is shown.
 - **Untaught words:** every "write it in Slovenian" sentence now uses only words taught by then (new cards: *lahko plačam*, *v*, *doma*, *pekarna*); unit reviews only ask you to build sentences the unit had you produce. Guarded by a test.

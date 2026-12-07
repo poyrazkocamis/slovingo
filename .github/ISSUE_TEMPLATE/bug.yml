@@ -1,0 +1,30 @@
+name: Report a bug
+description: Something broke, looks wrong, or sounds wrong.
+title: "Bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for helping! The app fills in the screen and device for you when you report from inside Slovingo.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead? Screenshots or a screen recording help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: exercise
+    attributes:
+      label: Exercise (filled in by the app)
+      description: The question, the answers the app accepts, and what you answered.
+  - type: input
+    id: where
+    attributes:
+      label: Screen
+      description: e.g. /lesson/u2l3 or /podcast/pod-kava
+  - type: input
+    id: device
+    attributes:
+      label: Device
+      description: e.g. Safari on iOS 18 (home-screen app)

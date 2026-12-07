@@ -19,7 +19,8 @@ import { AchievementRow } from '../components/Achievements';
 import { Medallion, monthIndex, monthName } from '../components/Medallion';
 import { deleteAccount, signOut, useAccount } from '../cloud/account';
 import { SaveCard } from '../components/SaveInvite';
-import { CloudIcon } from '../components/icons';
+import { BubbleIcon, CloudIcon, FlagIcon, IdeaIcon, TeamIcon } from '../components/icons';
+import { CONTRIBUTING_URL, openFeedback } from '../lib/feedback';
 import s from './Profile.module.css';
 
 interface Props {
@@ -177,6 +178,28 @@ export default function Profile({ onStreak, onHearts, onXp, onGoal }: Props) {
             <Zlatko state="idle" size={28} cosmetic={g.cosmeticEquipped} />
             <span>{g.name ? 'Your name' : 'Tell Zlatko your name'}</span>
             <em>{g.name || 'Not set'}</em>
+          </button>
+        </div>
+
+        <h2 className={s.section}>Help make Slovingo</h2>
+        <p className={s.helpNote}>Slovingo is a community project. Spotted a mistake or have an idea? Tell us (opens GitHub).</p>
+        <div className={s.settings}>
+          <button className={s.rowBtn} onClick={() => (sfx.tap(), openFeedback('bug'))}>
+            <FlagIcon size={24} color="var(--poppy)" />
+            <span>Report a bug</span>
+          </button>
+          <button className={s.rowBtn} onClick={() => (sfx.tap(), openFeedback('idea'))}>
+            <IdeaIcon size={24} color="var(--gold-shadow)" />
+            <span>Suggest something</span>
+          </button>
+          <button className={s.rowBtn} onClick={() => (sfx.tap(), openFeedback('slovenian'))}>
+            <BubbleIcon size={24} color="var(--soca)" />
+            <span>Fix my Slovenian</span>
+          </button>
+          <button className={s.rowBtn} onClick={() => (sfx.tap(), window.open(CONTRIBUTING_URL, '_blank', 'noopener'))}>
+            <TeamIcon size={24} color="var(--sea)" />
+            <span>Join the team</span>
+            <em>Art, voices, code</em>
           </button>
         </div>
 

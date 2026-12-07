@@ -142,3 +142,45 @@ export function CloudIcon({ size = 24, style, className, muted }: IconProps) {
     </svg>
   );
 }
+/** Report flag: a chunky pennant on a pole (line glyph, takes any colour). */
+export function FlagIcon(p: IconProps & { color?: string }) {
+  const col = p.color ?? 'currentColor';
+  return (
+    <svg {...svgProps(p.size ?? 24, p)}>
+      <path d="M6 21V4" stroke={col} strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M7 4.6c2.6-1.4 4.6-.6 6.4.4 1.8 1 3.4 1.6 5.6.4v8.4c-2.2 1.2-3.8.6-5.6-.4-1.8-1-3.8-1.8-6.4-.4Z" fill={col} />
+    </svg>
+  );
+}
+/** Lightbulb: an idea (line glyph). */
+export function IdeaIcon(p: IconProps & { color?: string }) {
+  const col = p.color ?? 'currentColor';
+  return (
+    <svg {...svgProps(p.size ?? 24, p)}>
+      <path d="M12 2.8a6.6 6.6 0 0 0-3.9 11.9c.6.5.9 1.1.9 1.8v.7h6v-.7c0-.7.3-1.3.9-1.8A6.6 6.6 0 0 0 12 2.8Z" fill={col} />
+      <rect x="9" y="18.4" width="6" height="2.8" rx="1.4" fill={col} />
+    </svg>
+  );
+}
+/** Speech bubble with a tick: "fix my Slovenian" (line glyph). */
+export function BubbleIcon(p: IconProps & { color?: string }) {
+  const col = p.color ?? 'currentColor';
+  return (
+    <svg {...svgProps(p.size ?? 24, p)}>
+      <path d="M4 5.5C4 4.1 5.1 3 6.5 3h11C18.9 3 20 4.1 20 5.5v8c0 1.4-1.1 2.5-2.5 2.5H11l-4.6 3.8c-.5.4-1.4.1-1.4-.6V16h0A2.5 2.5 0 0 1 4 13.5Z" fill={col} />
+      <path d="m8.5 9.6 2.3 2.3 4.7-4.6" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </svg>
+  );
+}
+/** Two hands / people: join the project (line glyph). */
+export function TeamIcon(p: IconProps & { color?: string }) {
+  const col = p.color ?? 'currentColor';
+  return (
+    <svg {...svgProps(p.size ?? 24, p)}>
+      <circle cx="8.5" cy="8" r="3.4" fill={col} />
+      <circle cx="16.5" cy="9" r="2.8" fill={col} opacity="0.7" />
+      <path d="M2.5 19.5c0-3.4 2.7-6 6-6s6 2.6 6 6Z" fill={col} />
+      <path d="M13.6 14.2a5 5 0 0 1 7.9 4.3v1h-5.4c0-2-.9-3.9-2.5-5.3Z" fill={col} opacity="0.7" />
+    </svg>
+  );
+}

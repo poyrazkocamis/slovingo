@@ -1,0 +1,28 @@
+name: Suggest something
+description: An idea, a wish, a new lesson topic, something that would make Slovingo more fun.
+title: "Idea: "
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like, and why? Rough is fine.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options:
+        - Lessons and exercises
+        - Slovenian content (words, sentences, topics)
+        - Stories, radio, calls
+        - Zlatko and the characters (art, animation)
+        - Sounds and voices
+        - Streaks, XP, league, rewards
+        - Something else
+  - type: input
+    id: device
+    attributes:
+      label: Device
