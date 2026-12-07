@@ -191,7 +191,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
       const opt = answer.kind === 'option' && 'options' in ex ? ex.options.find((o) => o.id === answer.id) : undefined;
       if (!ok && opt?.gloss) picked = `“${opt.label}” means “${opt.gloss}”.`;
     } else if (ex.kind === 'tiles' && answer.kind === 'tiles') {
-      res = checkTiles(answer.words, ex.accepted);
+      res = checkTiles(answer.words, ex.accepted, ex.promptLang === 'sl' && !ex.audioOnly ? 'en' : 'sl');
       ok = res.ok;
       correctText = ex.accepted[0];
     } else if (ex.kind === 'speak' && answer.kind === 'spoken') {
@@ -210,10 +210,10 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
     } else if ((ex.kind === 'type' || ex.kind === 'tiles' || ex.kind === 'number') && answer.kind === 'text') {
       const answerSl = ex.kind === 'number' || (ex.kind === 'type' ? ex.answerLang === 'sl' : ex.promptLang === 'en' || !!ex.audioOnly);
       // Slovenian: a slip that lands on another real form (kava for kavo) is a mistake, not a typo
-      res = checkAnswer(answer.value, ex.accepted, answerSl ? { isWord: isSloveneForm } : {});
+      res = checkAnswer(answer.value, ex.accepted, answerSl ? { isWord: isSloveneForm } : { lang: 'en' });
       ok = res.ok;
       // several right answers (a "your turn" task, ti/vi): show the one closest to what was written
-      correctText = ok ? ex.accepted[0] : closestAnswer(answer.value, ex.accepted);
+      correctText = ok ? ex.accepted[0] : closestAnswer(answer.value, ex.accepted, answerSl ? 'sl' : 'en');
     }
     setVerdict({ ok, check: res, correct: correctText, picked, freeMiss: !ok && !practice && !ownHearts && (HEART_FREE.has(lessonId ?? '') || ex.kind === 'speak') });
     // Hear the right Slovenian after every answer (it's the sentence you just built, picked or missed).

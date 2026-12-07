@@ -13,6 +13,8 @@ export interface CheckOpts {
   isWord?: (token: string) => boolean;
   /** false: no typo tolerance (tile answers). Default true. */
   typos?: boolean;
+  /** 'en': compare English by meaning-preserving canonical form (see canonEnglish). */
+  lang?: 'sl' | 'en';
 }
 
 export type CheckResult =
@@ -53,11 +55,48 @@ function slipIsRealWord(given: string, target: string, isWord: (t: string) => bo
   return g.some((w, i) => w !== t[i] && isWord(w));
 }
 
+const CONTRACT_IS = /\b(it|that|what|where|how|he|she|there|who|here|this)'s\b/g;
+const NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+const EN_WORDS: Record<string, string> = {
+  okay: 'ok', colour: 'color', colours: 'colors', centre: 'center', theatre: 'theater', favourite: 'favorite', favourites: 'favorites',
+  grey: 'gray', metre: 'meter', metres: 'meters', programme: 'program', mum: 'mom', mummy: 'mommy', neighbour: 'neighbor', neighbours: 'neighbors',
+  travelling: 'traveling', cheque: 'check', organise: 'organize', realise: 'realize', apologise: 'apologize', an: 'a',
+  ...Object.fromEntries(NUMBERS.map((w, i) => [String(i), w])),
+};
+
+/**
+ * English answers with the same meaning compare equal: contractions (it's = it is, don't = do not), UK/US spelling,
+ * digits, a/an/one before a noun, "this is / that is / it is", and a leading dummy "it" that Slovenian doesn't have
+ * ("Stane en evro." = "It costs one euro." = "Costs a euro.").
+ */
+export function canonEnglish(s: string): string {
+  let t = s.toLowerCase().normalize('NFC').replace(/[’`]/g, "'");
+  t = t
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/\bcan't\b|\bcannot\b/g, 'can not')
+    .replace(/n't\b/g, ' not')
+    .replace(/'m\b/g, ' am')
+    .replace(/'re\b/g, ' are')
+    .replace(/'ve\b/g, ' have')
+    .replace(/'ll\b/g, ' will')
+    .replace(/\b(i|you|he|she|we|they)'d\b/g, '$1 would')
+    .replace(/\blet's\b/g, 'let us')
+    .replace(CONTRACT_IS, '$1 is');
+  let words = normalize(t).split(' ').filter(Boolean).map((w) => EN_WORDS[w] ?? w);
+  // "one euro" = "a euro" (but a bare "one" stays a number)
+  words = words.map((w, i) => (w === 'one' && i < words.length - 1 && !NUMBERS.includes(words[i + 1]) ? 'a' : w));
+  // "This is / That is / It is ..." all translate "To je ..."; a leading dummy "it" is optional
+  if ((words[0] === 'this' || words[0] === 'that') && words[1] === 'is') words = words.slice(1);
+  else if (words[0] === 'it' && words.length > 1) words = words.slice(1);
+  return words.join(' ');
+}
+
 export function checkAnswer(input: string, accepted: string[], opts: CheckOpts = {}): CheckResult {
-  const given = normalize(input);
+  const canon = opts.lang === 'en' ? canonEnglish : normalize;
+  const given = canon(input);
   const expected = accepted[0];
   if (!given) return { ok: false, expected };
-  const norm = accepted.map(normalize);
+  const norm = accepted.map(canon);
   if (norm.includes(given)) return { ok: true, exact: true };
   // Accent-insensitive match: only counts if the user omitted accents (not used wrong ones)
   const givenPlain = stripDiacritics(given);
@@ -73,19 +112,20 @@ export function checkAnswer(input: string, accepted: string[], opts: CheckOpts =
 }
 
 /** The accepted answer nearest to what was written (ties: the first listed), to show after a miss. */
-export function closestAnswer(input: string, accepted: string[]): string {
-  const given = stripDiacritics(normalize(input));
+export function closestAnswer(input: string, accepted: string[], lang?: 'sl' | 'en'): string {
+  const normalize_ = lang === 'en' ? canonEnglish : normalize;
+  const given = stripDiacritics(normalize_(input));
   if (!given || accepted.length < 2) return accepted[0];
   let best = accepted[0];
   let bestD = Infinity;
   for (const a of accepted) {
-    const d = editDistance(given, stripDiacritics(normalize(a)));
+    const d = editDistance(given, stripDiacritics(normalize_(a)));
     if (d < bestD) [best, bestD] = [a, d];
   }
   return best;
 }
 
 /** Tile answers: compare the ordered word list against accepted sentences. */
-export function checkTiles(words: string[], accepted: string[]): CheckResult {
-  return checkAnswer(words.join(' '), accepted, { typos: false });
+export function checkTiles(words: string[], accepted: string[], lang?: 'sl' | 'en'): CheckResult {
+  return checkAnswer(words.join(' '), accepted, { typos: false, lang });
 }

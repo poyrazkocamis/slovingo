@@ -187,3 +187,27 @@ describe('daily quests', () => {
     expect(next).toMatchObject({ day: '2026-11-22', xp: 5, lessons: 1, perfects: 0 });
   });
 });
+
+describe('English answers: every natural translation counts', () => {
+  const en = (given: string, acc: string[]) => checkAnswer(given, acc, { lang: 'en' }).ok;
+  it('the dummy "it" is optional', () => {
+    expect(en('costs one euro', ['It costs one euro.', 'It costs a euro.'])).toBe(true);
+    expect(en('Costs a euro', ['It costs one euro.'])).toBe(true);
+  });
+  it('contractions, a/an/one, UK/US spelling, digits', () => {
+    expect(en("It's raining today", ['It is raining today.'])).toBe(true);
+    expect(en('I do not have a brother', ["I don't have a brother."])).toBe(true);
+    expect(en('I am going to the center', ["I'm going to the centre."])).toBe(true);
+    expect(en('a coffee, please', ['One coffee, please.'])).toBe(true);
+    expect(en('It costs 2 euros', ['It costs two euros.'])).toBe(true);
+    expect(en('That is my mom', ['This is my mum.'])).toBe(true);
+  });
+  it('still rejects a different meaning', () => {
+    expect(en('It costs two euros', ['It costs one euro.'])).toBe(false);
+    expect(en('one', ['two'])).toBe(false);
+    expect(en('I have a brother', ["I don't have a brother."])).toBe(false);
+  });
+  it('tiles in English use the same rules', () => {
+    expect(checkTiles(['costs', 'one', 'euro'], ['It costs one euro.'], 'en').ok).toBe(true);
+  });
+});
