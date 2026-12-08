@@ -18,7 +18,7 @@ import { STORIES, storyLines } from '../src/content/stories.ts';
 import { PODCASTS, podcastParts, radioExtraParts } from '../src/content/podcasts.ts';
 import { CALLS, CONFUSED, callLines } from '../src/content/calls.ts';
 import { ADVENTURES, adventureLines } from '../src/content/adventures.ts';
-import { audioKey, VOICES, type VoiceId } from '../src/lib/voices.ts';
+import { audioKey, PRONUNCIATION_FIXES, VOICES, type VoiceId } from '../src/lib/voices.ts';
 import { tokenize } from '../src/lib/tokenize.ts';
 import { allPricePhrases } from '../src/content/numbers.ts';
 import { SECTIONS } from '../src/content/sections.ts';
@@ -90,8 +90,8 @@ console.log(`${jobs.size} clips, ${todo.length} to render`);
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // Official Azure Speech (free F0 tier is plenty): same neural voices, licensed for use in an app.
-async function azure(voice: VoiceId, text: string, out: string) {
-  const v = VOICES[voice];
+async function azure(key: string, voice: VoiceId, text: string, out: string) {
+  const v = PRONUNCIATION_FIXES[key] ?? VOICES[voice];
   const ssml = `<speak version="1.0" xml:lang="${v.lang}"><voice name="${v.name}"><prosody pitch="${v.pitch}" rate="${v.rate}">${esc(text)}</prosody></voice></speak>`;
   const res = await fetch(`https://${AZURE_REGION}.tts.speech.microsoft.com/cognitiveservices/v1`, {
     method: 'POST',
@@ -108,13 +108,13 @@ async function azure(voice: VoiceId, text: string, out: string) {
 }
 
 async function render(key: string, voice: VoiceId, text: string) {
-  const v = VOICES[voice];
+  const v = PRONUNCIATION_FIXES[key] ?? VOICES[voice];
   const file = fileFor(key);
   const tts = AZURE_KEY ? null : new EdgeTTS({ voice: v.name, lang: v.lang, pitch: v.pitch, rate: v.rate, outputFormat: 'audio-24khz-48kbitrate-mono-mp3', timeout: 20000 });
   for (let attempt = 1; ; attempt++) {
     try {
       if (tts) await tts.ttsPromise(text, path.join(OUT_DIR, file));
-      else await azure(voice, text, path.join(OUT_DIR, file));
+      else await azure(key, voice, text, path.join(OUT_DIR, file));
       manifest[key] = file;
       return;
     } catch (err) {
