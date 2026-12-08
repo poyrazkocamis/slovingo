@@ -62,7 +62,7 @@ const BASE: Sentence[] = [
   S({ id: 'desno_potem_naravnost', sl: 'Desno, potem naravnost.', en: 'Right, then straight ahead.', enAlts: ['Right, then straight on.', 'Right, then straight.'], words: ['desno', 'potem', 'naravnost'] }),
   S({ id: 'eno_vozovnico', sl: 'Eno vozovnico, prosim.', en: 'One ticket, please.', enAlts: ['A ticket, please.'], words: ['vozovnica', 'prosim'], notes: 'vozovnica → vozovnico when ordering' }),
   S({ id: 'koliko_stane_vozovnica', sl: 'Koliko stane vozovnica?', en: 'How much is a ticket?', enAlts: ['How much does a ticket cost?', 'How much is the ticket?', 'How much does the ticket cost?'], words: ['koliko', 'stane', 'vozovnica'] }),
-  S({ id: 'gre_v_center', sl: 'Ali gre ta avtobus v center?', en: 'Does this bus go to the centre?', enAlts: ['Does this bus go to the center?', 'Does this bus go to the city centre?', 'Does this bus go downtown?'], slAlts: ['Gre ta avtobus v center?'], words: ['gre', 'avtobus', 'v', 'center'] }),
+  S({ id: 'gre_v_center', sl: 'Ali gre ta avtobus v center?', en: 'Does this bus go to the centre?', enAlts: ['Does this bus go to the center?', 'Does this bus go to the city centre?', 'Does this bus go downtown?'], slAlts: ['Gre ta avtobus v center?'], words: ['ali', 'gre', 'ta', 'avtobus', 'v', 'center'] }),
   S({ id: 'ja_gre', sl: 'Ja, gre.', en: 'Yes, it does.', enAlts: ['Yes, it goes.'], words: ['ja', 'gre'] }),
   S({ id: 'avtobus_sest', sl: 'Avtobus številka šest.', en: 'Bus number six.', words: ['avtobus', 'stevilka', 'sest'] }),
   // Unit 4

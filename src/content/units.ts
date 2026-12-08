@@ -408,7 +408,7 @@ const AUTHORED: Unit[] = [
         id: 'u3l2',
         title: 'Left and right',
         subtitle: 'levo · desno · naravnost',
-        newWords: ['levo', 'desno', 'naravnost', 'potem'],
+        newWords: ['levo', 'desno', 'naravnost', 'potem', 'center'],
         exercises: [
           teach('levo'),
           teach('desno'),
@@ -420,6 +420,8 @@ const AUTHORED: Unit[] = [
           tiles('naravnost_potem_levo', 'sl-en'),
           match('levo', 'desno', 'naravnost', 'potem'),
           tiles('desno_potem_naravnost', 'en-sl'),
+          teach('center'),
+          pick('center'),
           listenW('naravnost'),
           typeW('levo'),
           typeW('desno'),
@@ -430,7 +432,7 @@ const AUTHORED: Unit[] = [
         title: 'Ride with Luka',
         subtitle: 'avtobus · vozovnica',
         cast: 'luka',
-        newWords: ['avtobus', 'vozovnica', 'center', 'gre', 'v', 'stevilka'],
+        newWords: ['avtobus', 'vozovnica', 'gre', 'v', 'stevilka', 'ta', 'ali'],
         exercises: [
           teach('avtobus'),
           teach('vozovnica'),
@@ -439,9 +441,10 @@ const AUTHORED: Unit[] = [
           tiles('koliko_stane_vozovnica', 'sl-en'),
           teach('stevilka'),
           tiles('avtobus_sest', 'sl-en'),
-          teach('center'),
           teach('gre'),
           teach('v'),
+          teach('ta'),
+          teach('ali'),
           tiles('gre_v_center', 'sl-en'),
           {
             type: 'dialogue',

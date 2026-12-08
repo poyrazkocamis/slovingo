@@ -18,8 +18,12 @@ import { createRoot } from 'react-dom/client';
 import './styles/global.css';
 import App from './App';
 import { registerSW } from 'virtual:pwa-register';
+import { warmClipCache } from './lib/clipCache';
 
 registerSW({ immediate: true });
+
+// voice clips for offline use, filled in the background (see lib/clipCache.ts)
+if (import.meta.env.PROD) window.addEventListener('load', () => setTimeout(() => void warmClipCache(), 8000));
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

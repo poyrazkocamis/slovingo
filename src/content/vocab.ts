@@ -90,6 +90,8 @@ const BASE: Word[] = [
   W({ id: 'avtobus', sl: 'avtobus', en: 'bus', gender: 'm', pos: 'noun', pic: 'bus' }),
   W({ id: 'vozovnica', sl: 'vozovnica', en: 'ticket', gender: 'f', pos: 'noun', notes: 'Ordering one: "Eno vozovnico, prosim." (-a → -o, like kava → kavo).', pic: 'ticket' }),
   W({ id: 'gre', sl: 'gre', en: 'goes', enAlts: ['does it go', 'it goes'], pos: 'verb' }),
+  W({ id: 'ta', sl: 'ta', en: 'this', pos: 'pron', notes: 'Before a masculine or feminine noun: ta avtobus (this bus), ta postaja (this stop). Before a neuter noun it is "to".' }),
+  W({ id: 'ali', sl: 'ali', en: 'question word', enAlts: ['or'], pos: 'phrase', notes: 'Turns a sentence into a yes/no question: "Ali gre ta avtobus v center?" (Does this bus go to the centre?). You can also leave it out and just raise your voice. Between two things it means "or": pivo ali vino.' }),
   // ── Unit 4: home in Maribor ───────────────────────────────────────
   W({ id: 'soba', sl: 'soba', en: 'room', gender: 'f', pos: 'noun', pic: 'bed' }),
   W({ id: 'kljuc', sl: 'ključ', en: 'key', gender: 'm', pos: 'noun', pic: 'key' }),

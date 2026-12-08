@@ -1,10 +1,21 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+import { execSync } from 'node:child_process';
+
+/** Short commit id of this build: bug reports say which version the phone was running. */
+const build = (() => {
+  try {
+    return execSync('git rev-parse --short HEAD').toString().trim();
+  } catch {
+    return 'dev';
+  }
+})();
 
 export default defineConfig({
   // GitHub Pages serves the app from /<repo>/; the deploy workflow sets BASE_PATH
   base: process.env.BASE_PATH ?? '/',
+  define: { 'import.meta.env.VITE_BUILD': JSON.stringify(build) },
   plugins: [
     react(),
     VitePWA({
@@ -26,7 +37,22 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,mp3}'],
+        // Voice clips (~1200 files, 19 MB) are NOT precached: an update had to download all of them before it
+        // could take over, so iPhones stayed on the old app. They are cached the first time each one plays.
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/audio/') && url.pathname.endsWith('.mp3'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'voice-clips',
+              expiration: { maxEntries: 2000 },
+              // <audio> asks for byte ranges: cache the full file and answer ranges from it
+              rangeRequests: true,
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
         // Only Latin glyph sets are needed (č, š, ž live in latin-ext).
         globIgnores: ['**/*cyrillic*', '**/*greek*', '**/*vietnamese*'],
       },

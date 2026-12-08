@@ -191,7 +191,7 @@ export function Results({ summary, accuracy, maxCombo, practice, newWords = 0, h
 
 /* ───────────── slide 1: results ───────────── */
 
-function ResultsSlide({ summary, accuracy, practice, newWords, heading, message }: { summary: LessonSummary; accuracy: number; maxCombo: number; practice: boolean; newWords: number; heading?: string; message?: string }) {
+function ResultsSlide({ summary, accuracy, maxCombo, practice, newWords, heading, message }: { summary: LessonSummary; accuracy: number; maxCombo: number; practice: boolean; newWords: number; heading?: string; message?: string }) {
   const cosmetic = useGame((g) => g.cosmeticEquipped);
   const perfect = summary.xp.perfect > 0;
   useEffect(() => {
@@ -201,6 +201,8 @@ function ResultsSlide({ summary, accuracy, practice, newWords, heading, message 
 
   const title = heading ?? (practice ? 'Practice done!' : perfect ? 'Perfect lesson!' : 'Lesson complete!');
   const chips = [
+    // the in-lesson cheer is skipped when the streak lands on the last exercise, so the best run is told here
+    maxCombo >= 5 ? `${maxCombo} in a row` : null,
     summary.xp.combo ? `+${summary.xp.combo} combo bonus` : null,
     summary.xp.perfect ? `+${summary.xp.perfect} perfect` : null,
     summary.xp.boostMultiplier > 1 ? '2× XP boost' : null,

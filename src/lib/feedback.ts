@@ -21,7 +21,8 @@ export function deviceLabel(ua = typeof navigator !== 'undefined' ? navigator.us
   const browser = /CriOS|Chrome\//.test(ua) && !/Edg\//.test(ua) ? 'Chrome' : /Edg\//.test(ua) ? 'Edge' : /Firefox|FxiOS/.test(ua) ? 'Firefox' : /Safari\//.test(ua) ? 'Safari' : 'browser';
   const standalone = typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone);
   const size = typeof window !== 'undefined' ? ` · ${window.innerWidth}×${window.innerHeight}` : '';
-  return `${browser} on ${os}${standalone ? ' (home-screen app)' : ''}${size}`;
+  const build = import.meta.env.VITE_BUILD ? ` · build ${import.meta.env.VITE_BUILD}` : '';
+  return `${browser} on ${os}${standalone ? ' (home-screen app)' : ''}${size}${build}`;
 }
 
 export interface FeedbackContext {

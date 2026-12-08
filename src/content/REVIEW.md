@@ -3,7 +3,7 @@
 Every Slovenian string used in the app. Tick the box when it is correct and natural, or write a correction.
 All items are currently `verified: false` in the source files (`src/content/*.ts`).
 
-Generated 2026-12-01 · 276 words · 255 sentences · 51 tips · 18 stories · 8 podcast episodes · 2 phone calls · 1 adventures
+Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8 podcast episodes · 2 phone calls · 1 adventures
 
 ## Vocabulary
 
@@ -85,6 +85,8 @@ Generated 2026-12-01 · 276 words · 255 sentences · 51 tips · 18 stories · 8
 | [ ] | **avtobus** | bus | m |  |
 | [ ] | **vozovnica** | ticket | f | Ordering one: "Eno vozovnico, prosim." (-a → -o, like kava → kavo). |
 | [ ] | **gre** | goes / does it go / it goes |  |  |
+| [ ] | **ta** | this |  | Before a masculine or feminine noun: ta avtobus (this bus), ta postaja (this stop). Before a neuter noun it is "to". |
+| [ ] | **ali** | question word / or |  | Turns a sentence into a yes/no question: "Ali gre ta avtobus v center?" (Does this bus go to the centre?). You can also leave it out and just raise your voice. Between two things it means "or": pivo ali vino. |
 | [ ] | **soba** | room | f |  |
 | [ ] | **ključ** | key | m |  |
 | [ ] | **kuhinja** | kitchen | f |  |

@@ -152,7 +152,8 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
     if (c >= 2) setTimeout(() => sfx.combo(c), 180);
     setPulse((p) => p + 1);
     // Zlatko peeks in to cheer on combo milestones
-    if (CHEERS[c] && !ownHearts) setQueue((q) => [...q.slice(0, pos + 1), sayItem(CHEERS[c], 'cheer'), ...q.slice(pos + 1)]);
+    // not after the last exercise: a finished lesson goes straight to the results (they show the best combo)
+    if (CHEERS[c] && !ownHearts) setQueue((q) => (pos + 1 < q.length ? [...q.slice(0, pos + 1), sayItem(CHEERS[c], 'cheer'), ...q.slice(pos + 1)] : q));
     setMascot('happy');
     setPraise(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
   };

@@ -35,6 +35,12 @@ Each was built in its own session between 2026-11-23 and 11-30; details are in t
 | 14 | Monthly challenge + badges | Quests tab, Profile, Results | no past-year badge grid; achievement level-ups from chest XP get no slide; the month slide can repeat up to 3× a day |
 | 15 | Sections "I can…" + unit colours | `#/sections` (from the map's section divider), map, guidebook | sections 2–4 have no units yet (their cards show "the trail ahead"); white glyphs on the bright units' nodes are decorative (under 3:1 on lime, gold, turquoise) |
 
+## Update 2026-12-08: fixes from the in-app reports (GitHub issues 1-4)
+- **Issue 2, combo cheer at the end:** when a 5/10/15-in-a-row streak lands on the last exercise, Zlatko's cheer card is no longer added, so the lesson goes straight to the results. The results slide shows the best run as a chip ("10 in a row").
+- **Issue 3, "Ali" never taught:** new words *ali* (yes/no question word, also "or") and *ta* (this, before a noun) are taught in "Ride with Luka" right before "Ali gre ta avtobus v center?", and now get tap-for-meaning hints everywhere (u5-u12 use *ali* too). *center* moved to "Left and right" to keep u3l3 at 7 new words.
+- **Issue 1, English read in the Slovenian voice:** the live site already has the clips, so the phone was most likely still on the old app: the service worker precached all 1187 clips (19 MB) and an update had to download them before it could take over. Clips are now cached at runtime instead (precache 3.2 MB), and the app fills the clip cache in the background 8 s after opening (whole files, then the worker answers <audio> range requests from it; checked in Chrome: 1187 cached, range request 206). Reports now end with the build id ("· build abc1234") so the version is known. Not checked on the iPhone yet.
+- **Issue 4, Luka says "gre" like "grı":** see the next commit.
+
 ## Update 2026-12-07 (2): practice rounds per lesson
 - Every lesson node is now played **4 times** before the next one opens: the lesson, then 3 practice rounds on the same words (no new-word cards, at most 12 exercises, each round with more typing and building). The ring around the node fills a quarter per round; results say "Round 2 of 4 done!" / "Lesson mastered!". Unit reviews and story-only lessons stay one round.
 - Fixes the ring bug: it used to show the unit's share of finished lessons, so an untouched lesson could look more than half done. It is empty now until you play it.
