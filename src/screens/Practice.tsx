@@ -29,6 +29,7 @@ import { dayKey } from '../lib/date';
 import { RefreshArt, WeakArt } from '../lesson/WeakSpot';
 import { unlockedPatterns } from '../engine/drills';
 import { PATTERNS } from '../content/patterns';
+import { buildDeck, FLASH_MIN_WORDS } from '../lib/flashcards';
 import s from './Practice.module.css';
 
 export function practiceWordIds(srs: Record<string, import('../lib/srs').SrsCard>, now = new Date()): string[] {
@@ -109,6 +110,16 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
           <>
             <h2 className={s.section}>Every day</h2>
             <div className={s.stories}>
+              <ExtraRow
+                href="/cards"
+                unlocked={learned >= FLASH_MIN_WORDS}
+                done={false}
+                art={<CardsArt />}
+                title="Flash cards"
+                blurb={`${buildDeck(srs, now).length} cards · ${due.length ? 'due words first' : 'flip, then say if you knew it'}`}
+                lockedText={`Learn ${FLASH_MIN_WORDS} words to unlock (${Math.min(learned, FLASH_MIN_WORDS)}/${FLASH_MIN_WORDS})`}
+                action="Flip"
+              />
               <ExtraRow
                 href="/refresh"
                 unlocked={learned >= REFRESH_MIN_WORDS}
@@ -301,6 +312,24 @@ function BuilderArt() {
         <rect x="45" y="20" width="16" height="4" rx="2" fill="#fff" />
       </g>
       <path d="M53 37 L53 41" stroke="var(--gold)" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Flash cards art: a gold card tilted behind a white one with a big "Č", two tones per colour. */
+function CardsArt() {
+  return (
+    <svg width="74" height="74" viewBox="0 0 74 74" aria-hidden>
+      <g transform="rotate(12 46 36)">
+        <rect x="30" y="12" width="32" height="44" rx="8" fill="var(--gold-shadow)" />
+        <rect x="30" y="10" width="32" height="42" rx="8" fill="var(--gold)" />
+        <rect x="37" y="28" width="18" height="5" rx="2.5" fill="var(--gold-light)" />
+      </g>
+      <g transform="rotate(-8 30 40)">
+        <rect x="12" y="20" width="34" height="46" rx="8" fill="var(--soca-shadow)" />
+        <rect x="12" y="17" width="34" height="45" rx="8" fill="#fff" stroke="var(--soca)" strokeWidth="3" />
+        <text x="29" y="48" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="700" fontSize="24" fill="var(--soca-deep)">Č</text>
+      </g>
     </svg>
   );
 }

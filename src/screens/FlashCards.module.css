@@ -1,0 +1,234 @@
+/* Flash cards: a chunky white card on a Soča mist stage, two cards peeking out behind it. */
+
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--soca-mist);
+  padding: calc(var(--safe-top) + 8px) var(--s4) calc(var(--safe-bottom) + var(--s4));
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  height: 48px;
+}
+.close {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-soft);
+  border-radius: var(--r-sm);
+  flex-shrink: 0;
+}
+.close:active {
+  background: var(--line);
+}
+.bar {
+  flex: 1;
+  height: 16px;
+  border-radius: var(--r-pill);
+  background: var(--line);
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--soca);
+  box-shadow: inset 0 -4px 0 var(--soca-shadow), inset 0 4px 0 rgba(255, 255, 255, 0.35);
+}
+.dir {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  border: 2px solid var(--line-strong);
+  border-bottom-width: 4px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  color: var(--soca-deep);
+  flex-shrink: 0;
+}
+.dir:active {
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--s4) 0;
+}
+.stackBack,
+.stackMid {
+  position: absolute;
+  width: min(300px, 84%);
+  height: min(380px, 78%);
+  border-radius: 28px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+}
+.stackBack {
+  transform: translateY(18px) rotate(4deg) scale(0.92);
+  background: var(--soca-light);
+  border-color: var(--soca-light);
+}
+.stackMid {
+  transform: translateY(9px) rotate(-2.5deg) scale(0.96);
+}
+
+.cardWrap {
+  position: relative;
+  width: min(300px, 84%);
+  height: min(380px, 78%);
+  perspective: 1200px;
+  touch-action: pan-y;
+  z-index: 1;
+}
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  padding: var(--s5);
+  border-radius: 28px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-bottom: 8px solid var(--line-strong);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  text-align: center;
+}
+.faceBack {
+  transform: rotateY(180deg);
+  background: var(--gold-light);
+  border-color: var(--gold);
+  border-bottom-color: var(--gold-shadow);
+}
+.pic {
+  margin-bottom: var(--s2);
+}
+.lang {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.faceBack .lang {
+  color: var(--gold-deep);
+}
+.word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-3xl);
+  line-height: 1.1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.gender {
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--soca-light);
+  color: var(--soca-deep);
+  font-weight: 800;
+  font-size: var(--fs-xs);
+}
+.other {
+  font-weight: 800;
+  font-size: var(--fs-md);
+  color: var(--gold-deep);
+}
+.notes {
+  margin-top: var(--s2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.tapHint {
+  position: absolute;
+  bottom: var(--s4);
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  color: var(--ink-faint);
+}
+.speak {
+  position: absolute;
+  top: var(--s3);
+  right: var(--s3);
+  z-index: 2;
+}
+
+.stamp {
+  position: absolute;
+  top: 22px;
+  padding: 4px 14px;
+  border-radius: var(--r-sm);
+  border: 4px solid currentColor;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  text-transform: uppercase;
+  background: var(--paper);
+  pointer-events: none;
+  z-index: 3;
+}
+.stampYes {
+  left: 18px;
+  color: var(--alpine-shadow);
+  transform: rotate(-12deg);
+}
+.stampNo {
+  right: 18px;
+  color: var(--poppy-shadow);
+  transform: rotate(12deg);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.grades {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--s2);
+}
+.grades > button {
+  min-width: 0;
+}
+.hint {
+  margin: 0;
+  min-height: 20px;
+  text-align: center;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--ink-soft);
+}

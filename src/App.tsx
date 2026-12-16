@@ -25,6 +25,7 @@ import Quests from './screens/Quests';
 import Sections from './screens/Sections';
 import { LeagueWeekEnd } from './screens/LeagueWeekEnd';
 import WordRush from './screens/WordRush';
+import FlashCards from './screens/FlashCards';
 import Profile from './screens/Profile';
 import Onboarding from './screens/Onboarding';
 import Welcome from './screens/Welcome';
@@ -163,6 +164,9 @@ export default function App() {
       break;
     case 'rush':
       content = <WordRush />;
+      break;
+    case 'cards':
+      content = <FlashCards />;
       break;
     case 'refresh':
       content = <RefreshRun />;
