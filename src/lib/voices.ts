@@ -22,10 +22,12 @@ export const VOICES: Record<VoiceId, { name: string; pitch: string; rate: string
  * Single clips the cast's own neural voice gets wrong, rendered with another voice instead (same key, so the
  * app plays them as usual). Rok, the only Slovenian male voice, says word-final "gre" as "grə" (reported on the
  * iPhone; measured: vowel F2 ~1150 Hz vs ~2100 Hz from Petra). "Ja, gre." reads the same in Croatian spelling,
- * so a Croatian male voice says it with a proper e. Keys are `audioKey(voice, text)`.
+ * so a Croatian male voice says it with a proper e. Keys are `audioKey(voice, text)`. `say` is the spelling actually
+ * sent to the voice: the Croatian voice reads a bare "gre" as the English acronym "G-R-E" (issue #5), "grè" it says
+ * as one plain syllable.
  */
-export const PRONUNCIATION_FIXES: Record<string, { name: string; pitch: string; rate: string; lang: string }> = {
-  'luka|ja, gre.': { name: 'hr-HR-SreckoNeural', pitch: '-9%', rate: '-4%', lang: 'hr-HR' },
+export const PRONUNCIATION_FIXES: Record<string, { name: string; pitch: string; rate: string; lang: string; say?: string }> = {
+  'luka|ja, gre.': { name: 'hr-HR-SreckoNeural', pitch: '-9%', rate: '-4%', lang: 'hr-HR', say: 'Ja, grè.' },
 };
 
 /** Case/space-insensitive key; punctuation is kept because it changes intonation. */

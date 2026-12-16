@@ -74,10 +74,16 @@ const old: Record<string, string> = fs.existsSync(MANIFEST) ? JSON.parse(fs.read
 const manifest: Record<string, string> = {};
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
-const fileFor = (key: string) => crypto.createHash('sha1').update(key).digest('hex').slice(0, 12) + '.mp3';
+// a pronunciation fix gets its own file name: the app caches clips by name forever (src/lib/clipCache.ts),
+// so a clip re-rendered under its old name would never reach phones that already have it
+const fileFor = (key: string) => {
+  const fix = PRONUNCIATION_FIXES[key];
+  const id = fix ? `${key}|${fix.name}|${fix.say ?? ''}` : key;
+  return crypto.createHash('sha1').update(id).digest('hex').slice(0, 12) + '.mp3';
+};
 const todo = [...jobs].filter(([key]) => {
   // clip names are a hash of the key, so a clip rendered by an interrupted run is reused too
-  const file = old[key] ?? fileFor(key);
+  const file = PRONUNCIATION_FIXES[key] ? fileFor(key) : old[key] ?? fileFor(key);
   // an empty file is a clip that was cut off mid-download: render it again
   if (!force && fs.existsSync(path.join(OUT_DIR, file)) && fs.statSync(path.join(OUT_DIR, file)).size > 0) {
     manifest[key] = file;
@@ -113,8 +119,9 @@ async function render(key: string, voice: VoiceId, text: string) {
   const tts = AZURE_KEY ? null : new EdgeTTS({ voice: v.name, lang: v.lang, pitch: v.pitch, rate: v.rate, outputFormat: 'audio-24khz-48kbitrate-mono-mp3', timeout: 20000 });
   for (let attempt = 1; ; attempt++) {
     try {
-      if (tts) await tts.ttsPromise(text, path.join(OUT_DIR, file));
-      else await azure(key, voice, text, path.join(OUT_DIR, file));
+      const spoken = PRONUNCIATION_FIXES[key]?.say ?? text;
+      if (tts) await tts.ttsPromise(spoken, path.join(OUT_DIR, file));
+      else await azure(key, voice, spoken, path.join(OUT_DIR, file));
       manifest[key] = file;
       return;
     } catch (err) {
