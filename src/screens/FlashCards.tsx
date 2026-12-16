@@ -190,11 +190,6 @@ function Card({ word, dir, flipped, onFlip, onSwipe }: { word: Word; dir: FlashD
 
   const slFace = (
     <>
-      {word.pic && dir === 'sl-en' && (
-        <span className={s.pic}>
-          <Pic id={word.pic} size={96} />
-        </span>
-      )}
       <span className={s.lang}>Slovenian</span>
       <b className={s.word} lang="sl">
         {word.sl}
@@ -204,7 +199,8 @@ function Card({ word, dir, flipped, onFlip, onSwipe }: { word: Word; dir: FlashD
   );
   const enFace = (
     <>
-      {word.pic && dir === 'en-sl' && (
+      {/* the picture gives the meaning away, so it lives on the English side only */}
+      {word.pic && (
         <span className={s.pic}>
           <Pic id={word.pic} size={96} />
         </span>
