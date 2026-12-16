@@ -30,6 +30,7 @@ import { RefreshArt, WeakArt } from '../lesson/WeakSpot';
 import { unlockedPatterns } from '../engine/drills';
 import { PATTERNS } from '../content/patterns';
 import { buildDeck, FLASH_MIN_WORDS } from '../lib/flashcards';
+import { openExtras } from '../engine/progress';
 import s from './Practice.module.css';
 
 export function practiceWordIds(srs: Record<string, import('../lib/srs').SrsCard>, now = new Date()): string[] {
@@ -65,6 +66,8 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
   const learned = words.length;
   const refreshedToday = useGame((g) => !!g.refreshDone?.[dayKey(now)]);
   const weak = useMemo(() => findWeakSpot(srs, lessons, now), [srs, lessons, now]);
+  const claimedChests = useGame((g) => g.claimedChests);
+  const extrasOpen = useMemo(() => openExtras({ lessons, claimedChests }), [lessons, claimedChests]);
   const patterns = useMemo(() => unlockedPatterns(new Set(Object.keys(srs)), new Set(Object.keys(lessons))), [srs, lessons]);
 
   return (
@@ -172,12 +175,12 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
             <ExtraRow
               key={st.id}
               href={`/story/${st.id}/practice`}
-              unlocked={!!lessons[st.after]}
+              unlocked={extrasOpen.has(st.id)}
               done={!!lessons[st.id]}
               art={<StoryCover storyId={st.id} />}
               title={st.title}
               blurb={st.blurb}
-              lockedText={`Unlocks after “${LESSON_BY_ID[st.after]?.title}”`}
+              lockedText={`Unlocks after all rounds of “${LESSON_BY_ID[st.after]?.title}”`}
               action="Read"
             />
           ))}
@@ -189,7 +192,7 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
             <ExtraRow
               key={a.id}
               href={`/adventure/${a.id}/practice`}
-              unlocked={!!lessons[a.after]}
+              unlocked={extrasOpen.has(a.id)}
               done={!!lessons[a.id]}
               art={
                 <span className={s.callArt}>
@@ -201,7 +204,7 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
               }
               title={a.title}
               blurb={a.blurb}
-              lockedText={`Unlocks after “${LESSON_BY_ID[a.after]?.title}”`}
+              lockedText={`Unlocks after all rounds of “${LESSON_BY_ID[a.after]?.title}”`}
               action="Play"
             />
           ))}
@@ -213,7 +216,7 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
             <ExtraRow
               key={c.id}
               href={`/call/${c.id}/practice`}
-              unlocked={!!lessons[c.after]}
+              unlocked={extrasOpen.has(c.id)}
               done={!!lessons[c.id]}
               art={
                 <span className={s.callArt}>
@@ -237,7 +240,7 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
             <ExtraRow
               key={p.id}
               href={`/podcast/${p.id}/practice`}
-              unlocked={!!lessons[p.after]}
+              unlocked={extrasOpen.has(p.id)}
               done={!!lessons[p.id]}
               art={
                 <span className={s.podArt}>
@@ -247,7 +250,7 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
               }
               title={p.title}
               blurb={p.blurb}
-              lockedText={`Unlocks after “${LESSON_BY_ID[p.after]?.title}”`}
+              lockedText={`Unlocks after all rounds of “${LESSON_BY_ID[p.after]?.title}”`}
               action="Listen"
             />
           ))}

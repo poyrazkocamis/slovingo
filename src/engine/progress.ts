@@ -63,6 +63,11 @@ export function roundMessage(rec: LessonRec | undefined, lesson: Lesson | undefi
 }
 export const lessonFull = (rec: LessonRec | undefined, lesson: Lesson) => !!rec && roundsDone(rec, lesson) >= roundsFor(lesson);
 
+/** Ids of the stories, podcasts, calls and adventures that are open or done (the map's own rule, for Practice). */
+export function openExtras(r: Records): Set<string> {
+  return new Set(buildMap(r).flatMap((u) => u.nodes).filter((n) => (n.kind === 'story' || n.kind === 'podcast' || n.kind === 'call' || n.kind === 'adventure') && n.status !== 'locked').map((n) => n.id));
+}
+
 /** Lays out every unit as a list of map nodes with their lock state. */
 export function buildMap(r: Records): { unit: Unit; nodes: MapNode[]; unlocked: boolean }[] {
   // Linear path: a lesson opens when the one before it is done. Progress is measured from the furthest
@@ -100,7 +105,8 @@ export function buildMap(r: Records): { unit: Unit; nodes: MapNode[]; unlocked: 
         const ready = !!rec && !inProgress; // the chest opens once the lesson's rounds are all done
         nodes.push({ kind: 'chest', id, unit, status: claimed ? 'claimed' : ready ? 'ready' : 'locked', tier: i === unit.lessons.length - 1 ? 'gold' : 'wood' });
       }
-      const extra = (id: string): ExtraStatus => (r.lessons[id] ? 'done' : rec ? 'open' : 'locked');
+      // stories, calls, podcasts and adventures open once the lesson before them is mastered (all its rounds)
+      const extra = (id: string): ExtraStatus => (r.lessons[id] ? 'done' : rec && !inProgress ? 'open' : 'locked');
       for (const story of STORIES) if (story.after === lesson.id) nodes.push({ kind: 'story', id: story.id, story, unit, status: extra(story.id) });
       for (const podcast of PODCASTS) if (podcast.after === lesson.id) nodes.push({ kind: 'podcast', id: podcast.id, podcast, unit, status: extra(podcast.id) });
       for (const call of CALLS) if (call.after === lesson.id) nodes.push({ kind: 'call', id: call.id, call, unit, status: extra(call.id) });

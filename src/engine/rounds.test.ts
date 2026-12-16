@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildMap, LESSON_ROUNDS, nextRound } from './progress';
+import { buildMap, LESSON_ROUNDS, nextRound, openExtras } from './progress';
+import { STORIES } from '../content/stories';
 import { buildLesson, ROUND_LEN } from './build';
 import { LESSON_BY_ID } from '../content/units';
 import { seededRng } from './build';
@@ -27,6 +28,16 @@ describe('practice rounds per lesson node', () => {
     const chest = (r: number) => buildMap({ lessons: { u1l1: { perfect: false }, u1l2: { perfect: false }, u1l3: { perfect: false, rounds: r } }, claimedChests: [] })[0].nodes.find((x) => x.kind === 'chest');
     expect(chest(1)).toMatchObject({ status: 'locked' });
     expect(chest(LESSON_ROUNDS)).toMatchObject({ status: 'ready' });
+  });
+  it('stories, calls, podcasts and adventures wait for all rounds of their lesson', () => {
+    const lessons = { u1l1: { perfect: false }, u1l2: { perfect: false }, u1l3: { perfect: false } };
+    const storyAfterL4 = (r: number) => openExtras({ lessons: { ...lessons, u1l4: { perfect: false, rounds: r } }, claimedChests: [] });
+    const id = STORIES.find((st) => st.after === 'u1l4')!.id;
+    expect(storyAfterL4(1).has(id)).toBe(false);
+    expect(storyAfterL4(LESSON_ROUNDS - 1).has(id)).toBe(false);
+    expect(storyAfterL4(LESSON_ROUNDS).has(id)).toBe(true);
+    // older saves (no rounds) keep what they had
+    expect(openExtras({ lessons: { ...lessons, u1l4: { perfect: false } }, claimedChests: [] }).has(id)).toBe(true);
   });
   it('next round counts up, then cycles 1–3 on a finished node', () => {
     const l = LESSON_BY_ID.u2l3;

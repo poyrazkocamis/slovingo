@@ -457,7 +457,7 @@ function Popover({ n, pal, x }: { n: MapNode; pal: UnitPalette; x: number }) {
     const item = isStory ? n.story : n.podcast;
     title = isStory ? `Story: ${item.title}` : `Podcast, episode ${n.podcast.episode}: ${item.title}`;
     locked = n.status === 'locked';
-    sub = locked ? `Finish “${LESSON_BY_ID[item.after]?.title}” to unlock this ${isStory ? 'story' : 'episode'}.` : isStory ? `${item.blurb} With ${CAST[n.story.cast].name}.` : `${item.blurb} With ${MASCOT_NAME} and ${CAST[n.podcast.guest].name}.`;
+    sub = locked ? `Finish all rounds of “${LESSON_BY_ID[item.after]?.title}” to unlock this ${isStory ? 'story' : 'episode'}.` : isStory ? `${item.blurb} With ${CAST[n.story.cast].name}.` : `${item.blurb} With ${MASCOT_NAME} and ${CAST[n.podcast.guest].name}.`;
     if (!locked)
       action = (
         <Button block variant="white" style={{ ['--text' as string]: label }} onClick={() => navigate(`/${isStory ? 'story' : 'podcast'}/${n.id}`)}>
@@ -468,7 +468,7 @@ function Popover({ n, pal, x }: { n: MapNode; pal: UnitPalette; x: number }) {
     const c = n.call;
     title = `Call with ${CAST[c.cast].name}: ${c.title}`;
     locked = n.status === 'locked';
-    sub = locked ? `Finish “${LESSON_BY_ID[c.after]?.title}” and ${CAST[c.cast].name} will ring you.` : `${c.blurb} Tap a reply to answer.`;
+    sub = locked ? `Finish all rounds of “${LESSON_BY_ID[c.after]?.title}” and ${CAST[c.cast].name} will ring you.` : `${c.blurb} Tap a reply to answer.`;
     if (!locked)
       action = (
         <Button block variant="white" style={{ ['--text' as string]: label }} onClick={() => navigate(`/call/${n.id}`)}>
@@ -479,7 +479,7 @@ function Popover({ n, pal, x }: { n: MapNode; pal: UnitPalette; x: number }) {
     const a = n.adventure;
     title = `Adventure: ${a.title}`;
     locked = n.status === 'locked';
-    sub = locked ? `Finish “${LESSON_BY_ID[a.after]?.title}” to unlock this adventure.` : a.blurb;
+    sub = locked ? `Finish all rounds of “${LESSON_BY_ID[a.after]?.title}” to unlock this adventure.` : a.blurb;
     if (!locked)
       action = (
         <Button block variant="white" style={{ ['--text' as string]: label }} onClick={() => navigate(`/adventure/${n.id}`)}>
