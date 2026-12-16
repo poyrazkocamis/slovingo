@@ -25,12 +25,12 @@ describe('Word rush in the store', () => {
     expect(useGame.getState().rushBest).toBeUndefined();
   });
 
-  it('pays 15 XP for two cleared rounds through the daily total, never boosted', () => {
+  it('pays 8 XP for two cleared rounds through the daily total, never boosted', () => {
     useGame.setState({ boostLessons: 2 });
     const { summary, newBest } = useGame.getState().finishRush({ roundsCleared: 2, matches: 31, bestCombo: 9, misses: 2 });
-    expect(summary?.xp.total).toBe(15);
-    expect(useGame.getState().xpTotal).toBe(15);
-    expect(useGame.getState().xpByDay[dayKey()]).toBe(15);
+    expect(summary?.xp.total).toBe(8);
+    expect(useGame.getState().xpTotal).toBe(8);
+    expect(useGame.getState().xpByDay[dayKey()]).toBe(8);
     expect(useGame.getState().boostLessons).toBe(2);
     expect(useGame.getState().streak.count).toBe(1);
     expect(newBest).toBe(true);

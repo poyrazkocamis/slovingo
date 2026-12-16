@@ -93,8 +93,8 @@ describe('quest tiers and the monthly challenge', () => {
 describe('tiered chests', () => {
   it('pay more XP up the tiers', () => {
     const xp = (t: 'wood' | 'silver' | 'gold', k: number) => rollChest(t, COSMETICS.map((c) => c.id), (() => { let n = 0; return () => (n++ ? k : 0.1); })());
-    expect(xp('wood', 0)).toEqual({ kind: 'xp', amount: 20 });
-    expect(xp('silver', 0.99)).toEqual({ kind: 'xp', amount: 40 });
+    expect(xp('wood', 0)).toEqual({ kind: 'xp', amount: 6 });
+    expect(xp('silver', 0.99)).toEqual({ kind: 'xp', amount: 15 });
     expect(Math.max(...CHEST_XP.wood)).toBeLessThan(Math.min(...CHEST_XP.silver));
     expect(Math.max(...CHEST_XP.silver)).toBeLessThan(Math.min(...CHEST_XP.gold));
   });

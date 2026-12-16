@@ -25,7 +25,7 @@ import { useGame, type LessonSummary } from '../store/game';
 import { useSpeakingVoice } from '../stories/useSpeakingVoice';
 import { hashSeed } from '../stories/call';
 import { SCENES } from './scenes';
-import { adventureXp, bonusDone, chatFor, endNode, firstTries, hotspotById, isComplete, leaveChat, nodeById, openHotspot, optionOrder, reply, starsFor, startAdventure, type AdvState } from './engine';
+import { ADVENTURE_BONUS_XP, adventureXp, bonusDone, chatFor, endNode, firstTries, hotspotById, isComplete, leaveChat, nodeById, openHotspot, optionOrder, reply, starsFor, startAdventure, type AdvState } from './engine';
 import s from './Adventure.module.css';
 
 type Phase = 'intro' | 'play' | 'done';
@@ -457,7 +457,7 @@ export function AdventurePlayer({ adventureId, onExit }: { adventureId: string; 
                   .filter((g) => g.bonus)
                   .map((g) => (
                     <li key={g.id} className={st.goals.includes(g.id) ? '' : s.statOff}>
-                      <b>{st.goals.includes(g.id) ? '+5 XP' : 'missed'}</b>
+                      <b>{st.goals.includes(g.id) ? `+${ADVENTURE_BONUS_XP} XP` : 'missed'}</b>
                       {g.en.replace(/^Bonus: /, 'Bonus: ')}
                     </li>
                   ))}

@@ -4,7 +4,7 @@ import { dayKey, daysBetween } from '../lib/date';
 import { settleLeague, type BoardFor, type LeagueWeekResult } from '../lib/league';
 import { emptyStreak, reconcileStreak, recordActivity, type Streak } from '../lib/streak';
 import { currentHearts, gainHearts, loseHeart, MAX_HEARTS } from '../lib/hearts';
-import { legendaryXp, lessonXp, levelFor, SKIP_XP, type XpBreakdown } from '../lib/xp';
+import { legendaryXp, lessonXp, levelFor, migrateGoal, SKIP_XP, XP_RULES, type XpBreakdown } from '../lib/xp';
 import { skipPlan } from '../engine/progress';
 import { LESSON_BY_ID } from '../content/units';
 import { newCard, review, type SrsCard } from '../lib/srs';
@@ -180,7 +180,9 @@ export interface GameState {
 const initial = () => ({
   onboarded: false,
   name: '',
-  dailyGoal: 20,
+  dailyGoal: 10,
+  /** XP rules this save follows (see XP_RULES); older saves get their daily goal scaled down once. */
+  xpRules: XP_RULES,
   muted: false,
   notifications: false,
   notifyPrimed: false,
@@ -214,6 +216,12 @@ const initial = () => ({
   badges: [] as Badge[],
   leagueTop3: 0,
 });
+
+/** Brings a save made under older XP rules up to date (local saves and cloud saves alike). */
+export function upgradeSave<T extends Partial<{ xpRules: number; dailyGoal: number }>>(data: T): T {
+  if ((data.xpRules ?? 1) >= XP_RULES) return data;
+  return { ...data, xpRules: XP_RULES, ...(typeof data.dailyGoal === 'number' ? { dailyGoal: migrateGoal(data.dailyGoal) } : {}) };
+}
 
 /** The persisted part of the store: every field, no actions. This JSON is also the cloud save. */
 export type SaveData = ReturnType<typeof initial>;
@@ -490,13 +498,16 @@ export const useGame = create<GameState>()(
       },
       loadSave(data) {
         const clean = Object.fromEntries(Object.entries(data ?? {}).filter(([k]) => SAVE_KEYS.has(k)));
-        set({ ...initial(), ...clean });
+        set({ ...initial(), ...upgradeSave(clean) });
         setMuted(get().muted);
       },
     }),
     {
       name: 'slovingo-save-v1',
       storage: createJSONStorage(() => localStorage),
+      version: 1,
+      // v0 → v1: the XP rebalance (daily goals 20/40/60/100 became 10/20/30/50)
+      migrate: (persisted) => upgradeSave((persisted ?? {}) as Partial<SaveData>) as unknown as GameState,
       partialize: (s) => {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         return saveData(s);

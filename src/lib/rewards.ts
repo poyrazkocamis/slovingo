@@ -36,7 +36,7 @@ export interface PendingChest {
 }
 
 /** XP inside a chest of each tier (wood picks one of three amounts). */
-export const CHEST_XP: Record<ChestTier, number[]> = { wood: [20, 25, 30], silver: [35, 40], gold: [50] };
+export const CHEST_XP: Record<ChestTier, number[]> = { wood: [6, 8, 10], silver: [12, 15], gold: [20] };
 /** Chance a silver / gold chest holds a look Zlatko doesn't own yet (wood only as the last fallback). */
 const COSMETIC_CHANCE: Record<ChestTier, number> = { wood: 0, silver: 0.25, gold: 0.5 };
 
@@ -50,7 +50,7 @@ export function rollChest(tier: ChestTier, owned: string[], rand: () => number =
   if (r < 0.6) return { kind: 'freeze', amount: tier === 'gold' ? 2 : 1 };
   if (r < 0.8) return { kind: 'boost', lessons: tier === 'wood' ? 2 : 3 };
   if (unowned.length) return { kind: 'cosmetic', id: unowned[Math.floor(rand() * unowned.length)].id };
-  return { kind: 'xp', amount: 30 };
+  return { kind: 'xp', amount: 10 };
 }
 
 export function describeReward(r: ChestReward): { title: string; sub: string } {

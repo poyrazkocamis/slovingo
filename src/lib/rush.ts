@@ -8,9 +8,9 @@ import { normalize } from './answer';
 
 /** Three rounds, each shorter and with a higher target. Matches after the target still count for the score. */
 export const RUSH_ROUNDS = [
-  { seconds: 90, target: 12, xp: 5 },
-  { seconds: 75, target: 14, xp: 10 },
-  { seconds: 60, target: 15, xp: 15 },
+  { seconds: 90, target: 12, xp: 3 },
+  { seconds: 75, target: 14, xp: 5 },
+  { seconds: 60, target: 15, xp: 7 },
 ] as const;
 
 export const RUSH_ROWS = 5;

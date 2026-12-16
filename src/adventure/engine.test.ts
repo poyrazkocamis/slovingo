@@ -218,10 +218,10 @@ describe('adventure engine: stars and XP', () => {
     expect(starsFor(fake(0, 4))).toBe(1);
   });
 
-  it('XP: 15 + 5 per star + 5 per bonus goal', () => {
-    expect(adventureXp(1, 0)).toBe(20);
-    expect(adventureXp(3, 0)).toBe(30);
-    expect(adventureXp(3, 1)).toBe(35);
+  it('XP: 6 + 2 per star + 2 per bonus goal', () => {
+    expect(adventureXp(1, 0)).toBe(8);
+    expect(adventureXp(3, 0)).toBe(12);
+    expect(adventureXp(3, 1)).toBe(14);
   });
 
   it('options come in a stable shuffled order', () => {
@@ -239,9 +239,9 @@ describe('adventures in the app', () => {
     const before = useGame.getState().xpTotal;
     const { summary, prevStars } = useGame.getState().finishAdventure({ id: pek.id, stars: 2, xp: adventureXp(2, 1), replies: 7, firstTime: 5, offs: 2, words: pek.learn });
     expect(prevStars).toBe(0);
-    expect(summary.xp.total).toBe(30);
+    expect(summary.xp.total).toBe(12);
     const g = useGame.getState();
-    expect(g.xpTotal).toBe(before + 30);
+    expect(g.xpTotal).toBe(before + 12);
     expect(g.adventureStars?.[pek.id]).toBe(2);
     expect(g.lessons[pek.id]).toBeTruthy();
     for (const w of pek.learn) expect(g.srs[w], w).toBeTruthy();

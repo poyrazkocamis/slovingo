@@ -113,8 +113,9 @@ export function starsFor(st: AdvState): 1 | 2 | 3 {
   return firstTime / replies >= 0.6 ? 2 : 1;
 }
 
-/** XP: 15 for finishing, 5 per star, 5 per bonus goal. */
-export const adventureXp = (stars: number, bonus: number) => 15 + 5 * stars + 5 * bonus;
+/** XP: 6 for finishing, 2 per star, 2 per bonus goal. */
+export const ADVENTURE_BONUS_XP = 2;
+export const adventureXp = (stars: number, bonus: number) => 6 + 2 * stars + ADVENTURE_BONUS_XP * bonus;
 
 /** Reply options in a stable shuffled order (the fitting one isn't always first). */
 export function optionOrder(options: AdvOption[], seed: number): AdvOption[] {

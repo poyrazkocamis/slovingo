@@ -199,11 +199,11 @@ describe('round timer and scoring', () => {
     expect(roundOutcome(f)).toBe('failed');
   });
 
-  it('pays 5 / 10 / 15 XP per cleared round', () => {
+  it('pays 3 / 5 / 7 XP per cleared round', () => {
     expect(rushXp(0)).toBe(0);
-    expect(rushXp(1)).toBe(5);
-    expect(rushXp(2)).toBe(15);
-    expect(rushXp(3)).toBe(30);
+    expect(rushXp(1)).toBe(3);
+    expect(rushXp(2)).toBe(8);
+    expect(rushXp(3)).toBe(15);
   });
 
   it('sums rounds and tracks the best', () => {

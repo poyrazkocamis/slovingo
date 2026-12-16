@@ -98,18 +98,23 @@ describe('streak', () => {
 
 describe('xp', () => {
   it('rewards answers, combos and perfect lessons', () => {
-    const x = lessonXp({ correct: 10, total: 10, mistakes: 0, maxCombo: 10 });
-    expect(x.base).toBe(10);
-    expect(x.answers).toBe(20);
-    expect(x.combo).toBe(8);
-    expect(x.perfect).toBe(5);
-    expect(x.total).toBe(43);
+    const x = lessonXp({ correct: 15, total: 15, mistakes: 0, maxCombo: 15 });
+    expect(x.base).toBe(6);
+    expect(x.answers).toBe(5);
+    expect(x.combo).toBe(3);
+    expect(x.perfect).toBe(3);
+    expect(x.total).toBe(17);
+  });
+  it('keeps a normal lesson modest: 10–17 XP, and combos cap at +3', () => {
+    expect(lessonXp({ correct: 12, total: 15, mistakes: 3, maxCombo: 4 }).total).toBe(10);
+    expect(lessonXp({ correct: 30, total: 30, mistakes: 0, maxCombo: 30 }).combo).toBe(3);
+    expect(lessonXp({ correct: 9, total: 10, mistakes: 1, maxCombo: 9, practice: true }).total).toBe(3 + 3 + 1);
   });
   it('doubles with a boost and has no perfect bonus with mistakes', () => {
     const x = lessonXp({ correct: 5, total: 6, mistakes: 1, maxCombo: 2, boost: true });
     expect(x.perfect).toBe(0);
     expect(x.combo).toBe(0);
-    expect(x.total).toBe((10 + 10) * 2);
+    expect(x.total).toBe((6 + 1) * 2);
   });
   it('levels', () => {
     expect(levelFor(0)).toEqual({ level: 1, into: 0, needed: 60 });

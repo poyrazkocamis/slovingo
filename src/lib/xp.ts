@@ -1,13 +1,16 @@
-/** XP rules. Kept pure so they're easy to test and tweak. */
+/**
+ * XP rules. Kept pure so they're easy to test and tweak.
+ * Rebalanced 2026-12-16 (XP came too easily: a lesson paid ~50): a normal lesson now pays about 10–17,
+ * so the daily goals (10 / 20 / 30 / 50) mean roughly 1 / 2 / 3 / 5 lessons.
+ */
 
 export const XP = {
-  perCorrect: 2,
-  lessonBase: 10,
-  practiceBase: 5,
-  perfectBonus: 5,
-  comboThreshold: 3, // combo bonus starts at this many in a row
-  comboBonusPerStep: 1,
-  maxComboBonus: 10,
+  lessonBase: 6,
+  practiceBase: 3,
+  answersPerXp: 3, // 1 XP for every 3 correct answers
+  perfectBonus: 3,
+  comboStep: 5, // +1 XP for every 5 answers in a row
+  maxComboBonus: 3,
 } as const;
 
 export interface LessonOutcome {
@@ -30,8 +33,8 @@ export interface XpBreakdown {
 
 export function lessonXp(o: LessonOutcome): XpBreakdown {
   const base = o.practice ? XP.practiceBase : XP.lessonBase;
-  const answers = o.correct * XP.perCorrect;
-  const combo = Math.min(XP.maxComboBonus, Math.max(0, o.maxCombo - XP.comboThreshold + 1) * XP.comboBonusPerStep);
+  const answers = Math.floor(o.correct / XP.answersPerXp);
+  const combo = Math.min(XP.maxComboBonus, Math.floor(Math.max(0, o.maxCombo) / XP.comboStep));
   const perfect = o.mistakes === 0 && o.total > 0 ? XP.perfectBonus : 0;
   const boostMultiplier = o.boost ? 2 : 1;
   const total = (base + answers + combo + perfect) * boostMultiplier;
@@ -39,10 +42,10 @@ export function lessonXp(o: LessonOutcome): XpBreakdown {
 }
 
 /** Legendary replay: a fixed reward, half of it banked at the halfway checkpoint. */
-export const LEGENDARY = { total: 40, checkpoint: 20 } as const;
+export const LEGENDARY = { total: 20, checkpoint: 10 } as const;
 
 /** Passing a unit skip test ("Jump here?") pays a fixed reward. */
-export const SKIP_XP = 30;
+export const SKIP_XP = 15;
 
 /** XP for a Legendary run: the full reward on a pass, the banked half on a fail after the checkpoint. */
 export function legendaryXp(passed: boolean): XpBreakdown {
@@ -63,8 +66,14 @@ export function levelFor(xp: number): { level: number; into: number; needed: num
 }
 
 export const DAILY_GOALS = [
-  { xp: 20, label: 'Casual', note: '1 lesson a day' },
-  { xp: 40, label: 'Regular', note: '2 lessons a day' },
-  { xp: 60, label: 'Serious', note: '3 lessons a day' },
-  { xp: 100, label: 'Intense', note: 'Erasmus prep mode' },
+  { xp: 10, label: 'Casual', note: '1 lesson a day' },
+  { xp: 20, label: 'Regular', note: '2 lessons a day' },
+  { xp: 30, label: 'Serious', note: '3 lessons a day' },
+  { xp: 50, label: 'Intense', note: 'Erasmus prep mode' },
 ] as const;
+
+/** Version of these rules a save was made under (saves without it predate the 2026-12-16 rebalance). */
+export const XP_RULES = 2;
+/** Old daily goals (20/40/60/100) → the same choice under the new rules. */
+const OLD_GOALS: Record<number, number> = { 20: 10, 40: 20, 60: 30, 100: 50 };
+export const migrateGoal = (goal: number) => OLD_GOALS[goal] ?? goal;

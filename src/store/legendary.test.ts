@@ -28,23 +28,23 @@ describe('legendary XP and record', () => {
     useGame.setState({ lessons: { u1l1: { completions: 1, bestAccuracy: 0.8, perfect: false, lastAt: '2026-11-01T10:00:00.000Z' } } });
   });
 
-  it('pays a fixed 40, half of it at the checkpoint', () => {
+  it('pays a fixed 20, half of it at the checkpoint', () => {
     expect(legendaryXp(true).total).toBe(LEGENDARY.total);
     expect(legendaryXp(false).total).toBe(LEGENDARY.checkpoint);
     expect(LEGENDARY.checkpoint * 2).toBe(LEGENDARY.total);
   });
 
-  it('a pass after the checkpoint adds only the rest, and the summary shows all 40', () => {
+  it('a pass after the checkpoint adds only the rest, and the summary shows all 20', () => {
     useGame.getState().bankXp(LEGENDARY.checkpoint);
+    expect(useGame.getState().xpTotal).toBe(10);
+    expect(useGame.getState().xpByDay[dayKey()]).toBe(10);
+    const sum = run(true, LEGENDARY.checkpoint);
+    expect(sum.xp.total).toBe(20);
     expect(useGame.getState().xpTotal).toBe(20);
     expect(useGame.getState().xpByDay[dayKey()]).toBe(20);
-    const sum = run(true, LEGENDARY.checkpoint);
-    expect(sum.xp.total).toBe(40);
-    expect(useGame.getState().xpTotal).toBe(40);
-    expect(useGame.getState().xpByDay[dayKey()]).toBe(40);
-    // the quests count the whole run, and the daily goal (20) was reached in this session
+    // the quests count the whole run, and the daily goal (10) was reached in this session
     expect(sum.goalReachedNow).toBe(true);
-    expect(useGame.getState().dayStats.xp).toBe(40);
+    expect(useGame.getState().dayStats.xp).toBe(20);
     expect(sum.streakExtended).toBe(true);
   });
 
@@ -57,11 +57,11 @@ describe('legendary XP and record', () => {
     expect(useGame.getState().legendaryCount).toBe(1);
   });
 
-  it('a fail keeps the banked 20 XP and leaves the record alone', () => {
+  it('a fail keeps the banked 10 XP and leaves the record alone', () => {
     useGame.getState().bankXp(LEGENDARY.checkpoint);
     const sum = run(false, LEGENDARY.checkpoint);
-    expect(sum.xp.total).toBe(20);
-    expect(useGame.getState().xpTotal).toBe(20);
+    expect(sum.xp.total).toBe(10);
+    expect(useGame.getState().xpTotal).toBe(10);
     expect(useGame.getState().lessons.u1l1).toMatchObject({ completions: 1, perfect: false });
     expect(useGame.getState().lessons.u1l1.legendary).toBeUndefined();
     expect(useGame.getState().legendaryCount).toBe(0);
