@@ -62,6 +62,10 @@ export type ExerciseSpec =
   | { type: 'gap2'; sentence: string; gaps?: [string, string]; wrong?: [string, string][] }
   /** Type the number: a giant digit (`n`) or a price (`n €`, only 1, 2 and 5+), written out in Slovenian. */
   | { type: 'number'; n: number; price?: boolean }
+  /** Right or wrong: does this Slovenian mean that English? (`hear`: the Slovenian is only heard) */
+  | { type: 'judge'; word?: string; sentence?: string; hear?: boolean }
+  /** Spell a word from letter tiles, č š ž included (`hear`: from its sound instead of its English) */
+  | { type: 'spell'; word: string; hear?: boolean }
   | {
       type: 'dialogue';
       cast: CastId;
@@ -70,6 +74,8 @@ export type ExerciseSpec =
       options: string[]; // Slovenian replies; first is correct (shuffled at runtime)
       reply: string; // English gloss of the correct reply
       words: string[];
+      /** practice rounds: 'listen' hides what the cast says (you only hear it), 'build' has you build the reply from tiles */
+      mode?: 'listen' | 'build';
     };
 
 export interface Lesson {

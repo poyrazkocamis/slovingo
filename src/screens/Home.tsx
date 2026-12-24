@@ -10,6 +10,9 @@ import { BottomNav } from '../components/ui/BottomNav';
 import { Button } from '../components/ui/Button';
 import { ChestModal, chestSrc } from '../components/ChestModal';
 import { BookIcon, CheckIcon, LockIcon, TrophyIcon } from '../components/icons';
+import { RoundGlyph } from '../components/RoundGlyph';
+import { roundInfo } from '../engine/rounds';
+import { listenOk } from '../lib/speech';
 import { Zlatko, type ZlatkoState } from '../characters/Zlatko';
 import { NotifyPrimer, shouldPrimeNotifications } from '../components/NotifyPrimer';
 import { CastMember } from '../characters/Cast';
@@ -430,6 +433,9 @@ function Popover({ n, pal, x }: { n: MapNode; pal: UnitPalette; x: number }) {
     const t = setTimeout(() => ref.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 260);
     return () => clearTimeout(t);
   }, []);
+  // the four rounds of a node: which one is next, and what it's about
+  const audio = listenOk();
+  const playing = n.kind === 'lesson' && n.rounds > 1 && n.status === 'current' ? n.round : -1;
   // (stories and podcasts show no score line: they're about reading and listening)
   let title = '';
   let sub = '';
@@ -437,13 +443,13 @@ function Popover({ n, pal, x }: { n: MapNode; pal: UnitPalette; x: number }) {
   let locked = true;
   if (n.kind === 'lesson') {
     title = n.lesson.title;
-    sub = n.status === 'locked' ? (n.lesson.review ? 'Finish the unit to unlock its review.' : 'Finish the lessons before this one to unlock it.') : n.lesson.review ? 'Build, type and listen: prove you know this unit.' : n.lesson.subtitle;
+    sub = n.status === 'locked' ? (n.lesson.review ? 'Finish the unit to unlock its review.' : 'Finish the lessons before this one to unlock it.') : n.lesson.review ? 'Build, type and listen: prove you know this unit.' : playing > 0 ? roundInfo(playing, audio).blurb : n.lesson.subtitle;
     locked = n.status === 'locked';
     if (!locked)
       action = (
         <>
-          <Button block variant="white" style={{ ['--text' as string]: label }} onClick={() => launchLesson(`/lesson/${n.id}`, { from: document.querySelector(`[data-node="${n.id}"]`), color: base, ink })}>
-            {n.status === 'current' && n.round > 0 ? `Round ${n.round + 1} of ${n.rounds}  +10 XP` : n.status === 'current' || rec?.skipped ? 'Start  +10 XP' : 'Practise  +10 XP'}
+          <Button block variant="white" style={{ ['--text' as string]: label }} onClick={() => launchLesson(`/lesson/${n.id}`, { from: document.querySelector(`[data-node="${n.id}"]`), color: base, ink, go: playing > 0 ? roundInfo(playing, audio).go : undefined })}>
+            {n.status === 'current' && n.round > 0 ? `Start round ${n.round + 1}  +10 XP` : n.status === 'current' || rec?.skipped ? 'Start  +10 XP' : 'Practise  +10 XP'}
           </Button>
           {rec && n.status !== 'current' && canLegendary(n.lesson) && (
             <Button block variant="gold" className={s.legendBtn} icon={<HornMark size={22} />} onClick={() => navigate(`/legendary/${n.id}`)}>
@@ -509,7 +515,23 @@ function Popover({ n, pal, x }: { n: MapNode; pal: UnitPalette; x: number }) {
       <p className={s.popSub} style={{ color: locked ? 'var(--ink-soft)' : ink }}>
         {sub}
       </p>
-      {rec && (
+      {playing >= 0 && n.kind === 'lesson' && (
+        <ol className={s.rounds} style={{ color: ink }}>
+          {Array.from({ length: n.rounds }, (_, i) => {
+            const r = roundInfo(i, audio);
+            const state = i < playing ? 'done' : i === playing ? 'now' : 'next';
+            return (
+              <li key={i} className={`${s.round} ${state === 'now' ? s.roundNow : state === 'next' ? s.roundNext : ''}`} aria-label={`Round ${i + 1}: ${r.name}${state === 'done' ? ', done' : state === 'now' ? ', up next' : ''}`}>
+                <span className={s.roundDot} style={state === 'done' ? { background: shadow, color: '#fff' } : { color: label }}>
+                  {state === 'done' ? <CheckIcon size={20} color="#fff" /> : <RoundGlyph kind={r.kind} size={24} />}
+                </span>
+                {r.name}
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      {rec && playing < 0 && (
         <p className={s.popMeta}>
           {rec.skipped ? 'Skipped with a unit test' : `${rec.legendary ? 'Legendary · ' : ''}Completed ${rec.completions}× · best ${Math.round(rec.bestAccuracy * 100)}%`}
         </p>

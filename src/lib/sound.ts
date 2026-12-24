@@ -76,6 +76,10 @@ export const sfx = {
   tap() {
     tone({ freq: 520, to: 380, type: 'triangle', dur: 0.06, vol: 0.12 });
   },
+  /** letter tiles: each letter a step higher */
+  spell(step: number) {
+    tone({ freq: semis(440, [0, 2, 4, 7, 9, 12, 14, 16, 19][Math.min(step, 8)]), type: 'triangle', dur: 0.1, vol: 0.13 });
+  },
   select() {
     tone({ freq: 660, to: 760, type: 'triangle', dur: 0.08, vol: 0.12 });
   },

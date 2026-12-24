@@ -23,6 +23,7 @@ interface Launch {
   y: number;
   color: string;
   ink: string;
+  go: string;
 }
 
 const useLaunch = create<{ launch: Launch | null; set: (l: Launch | null) => void }>((set) => ({
@@ -36,7 +37,7 @@ const reducedMotion = () => typeof window !== 'undefined' && !!window.matchMedia
  * Opens a lesson route with the launch transition, starting from `from` (the map node).
  * Falls back to plain navigation when motion is reduced or there's nothing to start from.
  */
-export function launchLesson(to: string, opts: { from?: Element | null; color: string; ink?: string }) {
+export function launchLesson(to: string, opts: { from?: Element | null; color: string; ink?: string; go?: string }) {
   const frame = document.querySelector('.app-frame');
   if (reducedMotion() || !frame || !opts.from) {
     navigate(to);
@@ -48,7 +49,7 @@ export function launchLesson(to: string, opts: { from?: Element | null; color: s
   const face = opts.from.querySelector('[data-face]') ?? opts.from;
   face.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(1.22)' }, { transform: 'scale(1.12)' }], { duration: 200, easing: 'cubic-bezier(0.3, 1.6, 0.5, 1)', fill: 'forwards' });
   sfx.whoosh();
-  useLaunch.getState().set({ key: Date.now(), to, x: r.left + r.width / 2 - f.left, y: r.top + r.height / 2 - f.top, color: opts.color, ink: opts.ink ?? '#fff' });
+  useLaunch.getState().set({ key: Date.now(), to, x: r.left + r.width / 2 - f.left, y: r.top + r.height / 2 - f.top, color: opts.color, ink: opts.ink ?? '#fff', go: opts.go ?? 'Let’s go!' });
 }
 
 /** Mounted once in the app frame. */
@@ -93,7 +94,7 @@ export function LessonLaunchOverlay() {
             <Zlatko state="celebrate" size={150} cosmetic={cosmetic} />
           </motion.div>
           <motion.p className={s.go} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.08 } }} transition={{ type: 'spring', stiffness: 600, damping: 16, delay: 0.24 }}>
-            Let’s go!
+            {launch.go}
           </motion.p>
         </motion.div>
       )}

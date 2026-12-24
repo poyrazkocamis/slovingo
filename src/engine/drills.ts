@@ -82,7 +82,7 @@ function gapFor(p: Pattern, picks: Filler[], rng: Rng): Exercise | null {
   };
 }
 
-function tilesFor(p: Pattern, picks: Filler[], pool: Filler[], rng: Rng): Exercise {
+export function patternTiles(p: Pattern, picks: Filler[], pool: Filler[], rng: Rng): Exercise {
   const s = fill(p, picks);
   const answer = tokenize(s.sl);
   const lower = new Set(answer.map((t) => t.toLowerCase()));
@@ -98,7 +98,7 @@ function tilesFor(p: Pattern, picks: Filler[], pool: Filler[], rng: Rng): Exerci
   return { key: key('tiles'), kind: 'tiles', title: 'Build the sentence', prompt: s.en, promptLang: 'en', tiles, accepted: [s.sl, ...s.slAlts], words: wordsOf(p, picks) };
 }
 
-function typeFor(p: Pattern, picks: Filler[]): Exercise {
+export function patternType(p: Pattern, picks: Filler[]): Exercise {
   const s = fill(p, picks);
   return { key: key('type'), kind: 'type', title: 'Write this in Slovenian', prompt: s.en, promptLang: 'en', accepted: [s.sl, ...s.slAlts], answerLang: 'sl', words: wordsOf(p, picks) };
 }
@@ -136,7 +136,7 @@ export function patternBlock(p: Pattern, learned: Set<string>, rng: Rng): Exerci
   const b = rest[0] ?? a;
   const c = rest[1] ?? b;
   const pool = slots.flat();
-  const out: (Exercise | null)[] = [exampleCard(p, a), gapFor(p, a, rng), tilesFor(p, b, pool, rng), typeFor(p, c), yourTurn(p, slots, a)];
+  const out: (Exercise | null)[] = [exampleCard(p, a), gapFor(p, a, rng), patternTiles(p, b, pool, rng), patternType(p, c), yourTurn(p, slots, a)];
   return out.filter((e): e is Exercise => e !== null);
 }
 

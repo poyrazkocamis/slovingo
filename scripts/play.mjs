@@ -211,6 +211,39 @@ for (let guard = 0; guard < 60; guard++) {
       if (firstOfKind && i === ex.pairs.length - 2) await shot('matchAudio-almost');
     }
     await page.waitForTimeout(700);
+  } else if (ex.kind === 'judge') {
+    if (firstOfKind) await shot(variant + '-empty');
+    const yes = doWrong ? ex.answerId !== 'yes' : ex.answerId === 'yes';
+    await page.locator('[class*=judgeBtn]').nth(yes ? 0 : 1).click();
+    await page.waitForTimeout(250);
+    if (firstOfKind) await shot(variant);
+    await page.getByRole('button', { name: 'Check' }).click();
+  } else if (ex.kind === 'spell') {
+    if (firstOfKind) await shot(variant + '-empty');
+    const used = new Set();
+    const letters = doWrong ? ex.letters.slice(0, ex.accepted[0].length).map((l) => l.text) : [...ex.accepted[0]];
+    for (const c of letters) {
+      const l = ex.letters.find((x) => !used.has(x.id) && x.text === c);
+      used.add(l.id);
+      await page.locator('[class*="letterBank"] button', { hasText: new RegExp(`^${c}$`) }).first().click();
+      await page.waitForTimeout(70);
+    }
+    await page.waitForTimeout(300);
+    if (firstOfKind) await shot(variant);
+    await page.getByRole('button', { name: 'Check' }).click();
+  } else if (ex.kind === 'dialogue' && ex.mode === 'build') {
+    await page.waitForFunction(() => document.querySelectorAll('[class*=bank] button').length > 0, null, { timeout: 30000 });
+    await page.waitForTimeout(700);
+    await shot(variant + '-build-empty');
+    const used = new Set();
+    for (const w of ex.accepted[0].replace(/[.,!?]/g, '').split(/\s+/)) {
+      const t = ex.tiles.find((t) => !used.has(t.id) && t.text.toLowerCase() === w.toLowerCase());
+      used.add(t.id);
+      await page.locator('[class*="bank"] button', { hasText: new RegExp(`^${t.text}$`) }).first().click();
+      await page.waitForTimeout(100);
+    }
+    await shot(variant + '-build');
+    await page.getByRole('button', { name: 'Check' }).click();
   } else if (ex.kind === 'choice' || ex.kind === 'listen' || ex.kind === 'dialogue') {
     if (ex.kind === 'dialogue') await page.waitForFunction((n) => document.querySelectorAll('[class*=optList] button').length > 0, null, { timeout: 15000 }).then(() => page.waitForTimeout(900));
     const opts = ex.options;

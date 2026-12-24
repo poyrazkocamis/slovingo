@@ -4,7 +4,7 @@ import type { Exercise } from '../engine/types';
 import { SKIP_HEARTS, isSloveneForm, toTextMatch } from '../engine/build';
 import { checkAnswer, checkTiles, closestAnswer, type CheckResult } from '../lib/answer';
 import { sfx } from '../lib/sound';
-import { canSay, pauseListening, say, stopSpeech } from '../lib/speech';
+import { canSay, listenOk, pauseListening, say, stopSpeech } from '../lib/speech';
 import { currentHearts } from '../lib/hearts';
 import { useGame, type LessonSummary } from '../store/game';
 import { ProgressBar } from '../components/ui/ProgressBar';
@@ -17,7 +17,7 @@ import { LESSON_BY_ID } from '../content/units';
 import { Zlatko, type ZlatkoState } from '../characters/Zlatko';
 import { TIP_BY_ID } from '../content/tips';
 import { TipView } from '../components/TipView';
-import { HintsOn, ChoiceEx, DialogueEx, GapEx, ListenEx, MatchEx, NumberEx, PeekEx, SpeakEx, TeachEx, TilesEx, TypeEx, type Answer } from './exercises';
+import { HintsOn, ChoiceEx, DialogueEx, GapEx, JudgeEx, SpellEx, ListenEx, MatchEx, NumberEx, PeekEx, SpeakEx, TeachEx, TilesEx, TypeEx, type Answer } from './exercises';
 import { pauseSpeaking } from '../lib/listen';
 import { matchSpoken } from '../lib/speakMatch';
 import { Results } from './Results';
@@ -35,7 +35,16 @@ const CHEERS: Record<number, string> = {
 };
 const FIX_LINES = ["Let's fix the ones you missed!", 'Round two for those tricky ones!', 'Mistakes are just practice in disguise. Again!'];
 const isRetry = (e: Exercise) => /r$/.test(e.key);
-const isAudioOnly = (e: Exercise) => e.kind === 'listen' || ((e.kind === 'tiles' || e.kind === 'type') && !!e.audioOnly);
+/** Heard-only exercises that still work with their text shown: "Can't listen now" turns them into that. */
+const isHeard = (e: Exercise) => ((e.kind === 'judge' || e.kind === 'spell') && !!e.audioOnly) || (e.kind === 'dialogue' && e.mode === 'listen');
+const isAudioOnly = (e: Exercise) => e.kind === 'listen' || ((e.kind === 'tiles' || e.kind === 'type') && !!e.audioOnly) || isHeard(e);
+/** The same exercise without its sound (audio matches become normal matches). */
+const withText = (e: Exercise): Exercise =>
+  e.kind === 'matchAudio' ? toTextMatch(e)
+  : e.kind === 'dialogue' && e.mode === 'listen' ? { ...e, key: e.key + 't', mode: undefined }
+  : e.kind === 'judge' && e.audioOnly ? { ...e, key: e.key + 't', audioOnly: undefined, title: 'Does it mean this?' }
+  : e.kind === 'spell' && e.audioOnly ? { ...e, key: e.key + 't', audioOnly: undefined, title: 'Spell it in Slovenian' }
+  : e;
 let sayKey = 0;
 const sayItem = (text: string, mood: 'cheer' | 'fix'): Exercise => ({ key: `say-${++sayKey}`, kind: 'say', text, mood, words: [] });
 
@@ -192,7 +201,18 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
     let res: CheckResult | undefined;
     let correctText = '';
     let picked: string | undefined;
-    if (ex.kind === 'choice' || ex.kind === 'listen' || ex.kind === 'dialogue' || ex.kind === 'gap' || ex.kind === 'gap2') {
+    if (ex.kind === 'judge') {
+      ok = answer.kind === 'option' && answer.id === ex.answerId;
+      correctText = ex.sl;
+    } else if (ex.kind === 'spell' && answer.kind === 'tiles') {
+      res = checkAnswer(answer.words.join(''), ex.accepted, { typos: false });
+      ok = res.ok;
+      correctText = ex.accepted[0];
+    } else if (ex.kind === 'dialogue' && ex.mode === 'build' && answer.kind === 'tiles') {
+      res = checkTiles(answer.words, ex.accepted ?? [ex.answerText]);
+      ok = res.ok;
+      correctText = ex.answerText;
+    } else if (ex.kind === 'choice' || ex.kind === 'listen' || ex.kind === 'dialogue' || ex.kind === 'gap' || ex.kind === 'gap2') {
       ok = answer.kind === 'option' && answer.id === ex.answerId;
       correctText = ex.answerText;
       const opt = answer.kind === 'option' && 'options' in ex ? ex.options.find((o) => o.id === answer.id) : undefined;
@@ -227,7 +247,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
     const slAnswer =
       ex.kind === 'tiles' ? (ex.promptLang === 'en' || ex.audioOnly ? ex.accepted[0] : null)
       : ex.kind === 'type' ? (ex.answerLang === 'sl' ? ex.accepted[0] : null)
-      : ex.kind === 'number' ? ex.accepted[0]
+      : ex.kind === 'number' || ex.kind === 'spell' ? ex.accepted[0]
       : ex.kind === 'choice' ? (ex.options.find((o) => o.id === ex.answerId)?.speak ?? null)
       : ex.kind === 'dialogue' || ex.kind === 'gap' || ex.kind === 'gap2' ? ex.answerText
       : null;
@@ -320,11 +340,10 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
     sfx.tap();
     stopSpeech();
     pauseListening();
-    // audio matches don't disappear: they become normal matches on the same words (the current one too)
-    const plain = (e: Exercise) => (e.kind === 'matchAudio' ? toTextMatch(e) : e);
+    // audio matches, chats and spelling don't disappear: they go on with their text shown (the current one too)
     const cur = queue[pos];
-    const keep = cur?.kind === 'matchAudio' ? [plain(cur)] : [];
-    const rest = queue.filter((e, i) => i > pos && !isAudioOnly(e)).map(plain);
+    const keep = cur && (cur.kind === 'matchAudio' || isHeard(cur)) ? [withText(cur)] : [];
+    const rest = queue.filter((_, i) => i > pos).map(withText).filter((e) => !isAudioOnly(e));
     const nextQueue = [...queue.slice(0, pos), ...keep, ...rest];
     setQueue(nextQueue);
     setAnswer(null);
@@ -346,7 +365,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
 
   if (phase === 'results' && summary) {
     const acc = correct / Math.max(1, correct + mistakes);
-    const roundText = !legendary && !test && mode === 'lesson' && lessonId ? roundMessage(useGame.getState().lessons[lessonId], LESSON_BY_ID[lessonId]) : null;
+    const roundText = !legendary && !test && mode === 'lesson' && lessonId ? roundMessage(useGame.getState().lessons[lessonId], LESSON_BY_ID[lessonId], listenOk()) : null;
     return <Results summary={summary} accuracy={acc} maxCombo={maxCombo} practice={practice} newWords={initial.filter((e) => e.kind === 'teach' && !e.badge).length} legendary={legendary ? { lessonTitle } : undefined} skipTest={test ? testUnit : undefined} heading={resultsText?.heading ?? roundText?.heading} message={resultsText?.message ?? roundText?.message} onDone={onExit} />;
   }
 
@@ -474,6 +493,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
       </div>
       <div className={s.comboRow}>
         {ex.review && !verdict && <span className={s.reviewChip}>Review</span>}
+        {ex.fresh && !verdict && !isRetry(ex) && <span className={s.freshChip}>New sentence</span>}
         {isRetry(ex) && <span className={s.mistakeChip}>Previous mistake</span>}
       </div>
 
@@ -491,6 +511,8 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
             {ex.kind === 'dialogue' && <DialogueEx ex={ex} {...exProps} />}
             {(ex.kind === 'gap' || ex.kind === 'gap2') && <GapEx ex={ex} {...exProps} />}
             {ex.kind === 'number' && <NumberEx ex={ex} {...exProps} />}
+            {ex.kind === 'judge' && <JudgeEx ex={ex} {...exProps} />}
+            {ex.kind === 'spell' && <SpellEx ex={ex} {...exProps} />}
             {(ex.kind === 'match' || ex.kind === 'matchAudio') && (
               <MatchEx
                 ex={ex}

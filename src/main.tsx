@@ -1,4 +1,4 @@
-// Fonts (self-hosted for offline): Fredoka (headings, buttons) + Nunito (text). Latin + Latin-ext only (č, š, ž).
+// Fonts (self-hosted for offline): Fredoka (headings, buttons) + Nunito (text). Latin + Latin-ext, plus the č Fredoka lacks.
 import '@fontsource/fredoka/latin-600.css';
 import '@fontsource/fredoka/latin-700.css';
 import '@fontsource/nunito/latin-500.css';
@@ -13,6 +13,7 @@ import '@fontsource/nunito/latin-ext-600.css';
 import '@fontsource/nunito/latin-ext-700.css';
 import '@fontsource/nunito/latin-ext-800.css';
 import '@fontsource/nunito/latin-ext-900.css';
+import './styles/fonts.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/global.css';

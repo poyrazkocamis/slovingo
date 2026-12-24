@@ -216,6 +216,53 @@
   font-weight: 700;
   margin-bottom: var(--s2);
 }
+/* the four rounds of a lesson: done, next (white coin), still to come */
+.rounds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  list-style: none;
+  margin: 0 0 var(--s3);
+  padding: 0;
+}
+.round {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+/* the little trail between two coins */
+.round + .round::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: calc(50% + 25px);
+  width: calc(100% - 50px);
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.35;
+}
+.roundDot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.roundNow .roundDot {
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
+  transform: scale(1.14);
+}
+.roundNext .roundDot {
+  background: rgba(255, 255, 255, 0.5);
+}
 .popMeta {
   font-size: 12px;
   font-weight: 800;

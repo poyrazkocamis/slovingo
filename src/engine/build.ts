@@ -11,6 +11,7 @@ import type { ExerciseSpec, Lesson, Sentence, Unit, Word } from '../content/type
 import type { Exercise, Option } from './types';
 import { NUMBER_VALUES, digitItem, isPriceable, priceItem } from '../content/numbers';
 import { hasClip } from '../lib/clips';
+import { buildRound } from './rounds';
 
 export type Rng = () => number;
 
@@ -331,6 +332,64 @@ function sentenceDistractorTokens(s: Sentence, lang: 'sl' | 'en', n: number, rng
   return [...near, ...rest].slice(0, n);
 }
 
+/* ───────────── right or wrong, spelling, building a reply ───────────── */
+
+const plainEn = (t: string) => normalize(t.replace(/\(.*?\)/g, ''));
+
+/**
+ * An English meaning a sentence clearly does NOT have, for "right or wrong": a wrong option written for it in the
+ * course, else the English of another sentence. Each of the two must have a word the other hasn't (and no pair of
+ * those may share a meaning), so ti/vi or živjo/zdravo twins never count as wrong.
+ */
+export function falseMeaning(s: Sentence, lessonId: string | null, rng: Rng): string | undefined {
+  const right = new Set(acceptedS(s, 'en').map(plainEn));
+  for (const u of UNITS)
+    for (const l of u.lessons)
+      for (const e of l.exercises)
+        if (e.type === 'choose' && e.sentence === s.id && e.dir === 'sl-en') {
+          const ok = e.wrong.filter((w) => !right.has(plainEn(w)));
+          if (ok.length) return shuffle(ok, rng)[0];
+        }
+  const known = lessonId ? knownByLesson(lessonId) : null;
+  // "I am a student" is not false for "I am a student too": the claim has to say something the sentence doesn't
+  const said = new Set([...right].flatMap((r) => r.split(' ')));
+  const adds = (o: Sentence) => plainEn(o.en).split(' ').some((x) => !said.has(x));
+  const differs = (o: Sentence) => {
+    const mine = s.words.filter((w) => !o.words.includes(w)).map((id) => VOCAB_BY_ID[id]).filter(Boolean);
+    const theirs = o.words.filter((w) => !s.words.includes(w)).map((id) => VOCAB_BY_ID[id]).filter(Boolean);
+    return mine.length > 0 && theirs.length > 0 && !mine.some((a) => theirs.some((b) => meaningClash(a, b)));
+  };
+  const pool = SENTENCES.filter((o) => o.id !== s.id && !acceptedS(o, 'en').some((e) => right.has(plainEn(e))) && adds(o) && differs(o) && (!known || o.words.every((w) => known.has(w))));
+  const size = (t: string) => t.split(/\s+/).length;
+  // the tempting ones first: same shape (question or not, about as long) and a word in common
+  const score = (o: Sentence) => Number(o.words.some((w) => s.words.includes(w))) * 2 + Number(o.en.endsWith('?') === s.en.endsWith('?')) * 2 - Math.abs(size(o.en) - size(s.en));
+  return shuffle(pool, rng).sort((a, b) => score(b) - score(a))[0]?.en;
+}
+
+/** Words worth spelling with letter tiles: one word, 3 to 9 letters. */
+export const spellable = (id: string) => /^\p{Ll}{3,9}$/u.test(VOCAB_BY_ID[id]?.sl ?? '');
+
+const LETTER_TWINS: Record<string, string> = { č: 'c', š: 's', ž: 'z', c: 'č', s: 'š', z: 'ž', v: 'u', u: 'v', j: 'i', i: 'j', a: 'o', o: 'a', e: 'i', d: 't', t: 'd', b: 'p', p: 'b', g: 'k', k: 'g', m: 'n', n: 'm' };
+/** Letters that don't belong: the ones people mix up with a letter of the word, its accents first. */
+function letterDecoys(word: string, n: number, rng: Rng): string[] {
+  const have = new Set(word);
+  const twins = (ls: string[]) => shuffle([...new Set(ls.map((l) => LETTER_TWINS[l]).filter((l) => l && !have.has(l)))], rng);
+  const accents = twins([...word].filter((l) => 'čšž'.includes(l)));
+  return [...accents, ...twins([...word]).filter((l) => !accents.includes(l))].slice(0, n);
+}
+
+/** Longest reply the learner builds from tiles; anything longer stays a pick. */
+const MAX_REPLY_TILES = 8;
+function replyTiles(options: string[], rng: Rng): Partial<Extract<Exercise, { kind: 'dialogue' }>> {
+  const right = tokenize(options[0]);
+  if (right.length < 2 || right.length > MAX_REPLY_TILES) return {};
+  const have = new Set(right.map((t) => t.toLowerCase()));
+  const extra = [...new Set(options.slice(1).flatMap(tokenize))].filter((t) => !have.has(t.toLowerCase()));
+  const tiles = shuffle([...right, ...shuffle(extra, rng).slice(0, 3)], rng).map((text, i) => ({ id: `t${i}`, text }));
+  const twin = SENTENCES.find((s) => normalize(s.sl) === normalize(options[0]));
+  return { mode: 'build', tiles, accepted: [options[0], ...(twin?.slAlts ?? [])] };
+}
+
 let keySeq = 0;
 const nextKey = (p: string) => `${p}-${++keySeq}`;
 
@@ -566,6 +625,45 @@ export function resolveSpec(spec: ExerciseSpec, lessonId: string | null, rng: Rn
         meaning: `${item.display} = ${item.en}`,
       };
     }
+    case 'judge': {
+      const w = spec.word ? VOCAB_BY_ID[spec.word] : undefined;
+      const s = spec.sentence ? SENTENCE_BY_ID[spec.sentence] : undefined;
+      const sl = w ? cap(w.sl) : s?.sl;
+      const en = w ? cap(w.en) : s?.en;
+      if (!sl || !en) return null;
+      const lie = w ? distractors(w, pool, 1, rng, false)[0]?.en : falseMeaning(s!, lessonId, rng);
+      const truth = !lie || rng() < 0.5;
+      return {
+        key: nextKey('judge'),
+        kind: 'judge',
+        title: spec.hear ? 'Listen: does it mean this?' : 'Does it mean this?',
+        sl,
+        claim: truth ? en : cap(lie),
+        answerId: truth ? 'yes' : 'no',
+        audioOnly: spec.hear,
+        words: w ? [w.id] : (s?.words ?? []),
+        meaning: en,
+      };
+    }
+    case 'spell': {
+      const w = VOCAB_BY_ID[spec.word];
+      if (!w || !spellable(w.id)) return null;
+      const right = [...w.sl];
+      const letters = shuffle([...right, ...letterDecoys(w.sl, right.length < 5 ? 2 : 1, rng)], rng).map((text, i) => ({ id: `l${i}`, text }));
+      return {
+        key: nextKey('spell'),
+        kind: 'spell',
+        title: spec.hear ? 'Spell what you hear' : 'Spell it in Slovenian',
+        prompt: cap(w.en),
+        pic: w.pic,
+        speak: w.sl,
+        letters,
+        accepted: [w.sl],
+        audioOnly: spec.hear,
+        words: [w.id],
+        meaning: cap(w.en),
+      };
+    }
     case 'dialogue': {
       const options = shuffle(
         spec.options.map((label, i) => ({ id: i === 0 ? 'right' : `w${i}`, label, speak: label })),
@@ -584,6 +682,7 @@ export function resolveSpec(spec: ExerciseSpec, lessonId: string | null, rng: Rn
         reply: spec.reply,
         words: spec.words,
         meaning: spec.reply,
+        ...(spec.mode === 'build' ? replyTiles(spec.options, rng) : { mode: spec.mode }),
       };
     }
   }
@@ -598,47 +697,10 @@ export interface BuildOpts {
   /** Replaying a finished lesson: skip the "new word" cards, the learner has met these words already. */
   replay?: boolean;
   /**
-   * Practice round on a lesson node (Duolingo-style repetition, see LESSON_ROUNDS): 0 is the lesson itself,
-   * 1 "practice", 2 "build", 3+ "master". Rounds 1+ never teach, are shorter, and lean more on producing.
+   * Practice round on a lesson node (see LESSON_ROUNDS and engine/rounds.ts): 0 is the lesson itself, 1 "listen",
+   * 2 "build", 3+ "real life". Rounds 1+ never teach, are shorter, and lean more on producing.
    */
   round?: number;
-}
-
-/** Longest practice round (round 1+), before interleaved review words. */
-export const ROUND_LEN = 12;
-
-/**
- * Turns a lesson's exercises into practice round `round` (1+): same words and sentences, harder each round.
- * Only ever asks you to produce Slovenian the lesson already had you produce (a sentence built en→sl) or a word the
- * lesson taught, so nothing untaught is asked.
- */
-export function roundSpecs(lesson: Lesson, specs: ExerciseSpec[], round: number, rng: Rng): ExerciseSpec[] {
-  const own = new Set(lesson.newWords);
-  const flip = (p: number) => rng() < p;
-  const harder = round >= 3 ? 0.85 : round === 2 ? 0.5 : 0.15;
-  const out = specs.map((sp): ExerciseSpec => {
-    if ((sp.type === 'pick' || sp.type === 'meaning') && own.has(sp.word) && flip(harder)) return { type: 'type', word: sp.word, dir: 'en-sl' };
-    if (sp.type === 'pick' && round >= 2) return { type: 'meaning', word: sp.word };
-    if (sp.type === 'choose' && round >= 2) return { type: 'tiles', sentence: sp.sentence, dir: sp.dir };
-    if (sp.type === 'tiles' && round >= 3 && flip(0.6)) return { type: 'type', sentence: sp.sentence, dir: sp.dir };
-    if (sp.type === 'tiles' && sp.dir === 'sl-en' && round === 2 && flip(0.5)) return { type: 'type', sentence: sp.sentence, dir: 'sl-en' };
-    return sp;
-  });
-  // shorter: keep one match round, then drop easy recognition (spread out) until it fits
-  let matches = 0;
-  let kept = out.filter((sp) => !((sp.type === 'match' || sp.type === 'matchAudio') && matches++ > 0));
-  const easy = (sp: ExerciseSpec) => sp.type === 'pick' || sp.type === 'meaning' || sp.type === 'listen';
-  while (kept.length > ROUND_LEN) {
-    const idx = kept.map((sp, i) => (easy(sp) ? i : -1)).filter((i) => i >= 0);
-    const at = idx.length ? idx[Math.floor(rng() * idx.length)] : Math.floor(rng() * kept.length);
-    kept = kept.filter((_, i) => i !== at);
-  }
-  // don't open on the same exercise as the lesson did: start with something to recall
-  if (kept.length > 3) {
-    const k = 1 + Math.floor(rng() * Math.min(3, kept.length - 1));
-    kept = [...kept.slice(k), ...kept.slice(0, k)];
-  }
-  return kept;
 }
 
 const AUDIO_ONLY = new Set<ExerciseSpec['type']>(['listen', 'hearTiles', 'dictation']);
@@ -859,7 +921,8 @@ export function buildLesson(lesson: Lesson, opts: BuildOpts = {}): Exercise[] {
     .map((s): ExerciseSpec => (!audio && s.type === 'matchAudio' ? { type: 'match', words: s.words } : s));
   const isStory = lesson.exercises.every((e) => e.type === 'dialogue');
   const round = lesson.review || isStory ? 0 : (opts.round ?? 0);
-  const specs = lesson.review || isStory || round > 0 ? filtered : paceNewWords(lesson, filtered, { replay: opts.replay, audio });
+  if (round > 0) return addReview(buildRound(lesson, round, { rng, audio, speak: opts.speak }), lesson, { ...opts, audio, rng }, 1);
+  const specs = lesson.review || isStory ? filtered : paceNewWords(lesson, filtered, { replay: opts.replay, audio });
 
   // More listening: one "tap what you hear" on a sentence the lesson has already practised.
   if (audio && !isStory && !lesson.review && !specs.some((s) => s.type === 'hearTiles')) {
@@ -889,13 +952,18 @@ export function buildLesson(lesson: Lesson, opts: BuildOpts = {}): Exercise[] {
   if (!isStory && !lesson.review) addNumbers(specs, lesson, rng);
   if (audio && !isStory && !lesson.review) addAudioMatch(specs, lesson, rng);
 
-  const final = round > 0 ? roundSpecs(lesson, specs, round, rng) : specs;
-  const out = final.map((s) => resolveSpec(s, lesson.id, rng)).filter((e): e is Exercise => e !== null);
+  const out = specs.map((s) => resolveSpec(s, lesson.id, rng)).filter((e): e is Exercise => e !== null);
 
-  // Interleaved review of older words (not in stories or unit reviews).
-  if (!isStory && !lesson.review && opts.review?.length) {
+  if (isStory || lesson.review) return out;
+  return addReview(out, lesson, { ...opts, audio, rng }, lesson.newWords.length >= 6 ? 1 : 2);
+}
+
+/** Interleaved review of older words (not in stories or unit reviews). */
+function addReview(out: Exercise[], lesson: Lesson, opts: { rng: Rng; audio: boolean; review?: string[] }, max: number): Exercise[] {
+  const { rng, audio } = opts;
+  if (opts.review?.length) {
     const own = new Set(lesson.newWords);
-    const picks = opts.review.filter((id) => !own.has(id) && VOCAB_BY_ID[id]).slice(0, lesson.newWords.length >= 6 ? 1 : 2);
+    const picks = opts.review.filter((id) => !own.has(id) && VOCAB_BY_ID[id]).slice(0, max);
     picks.forEach((id, i) => {
       const w = VOCAB_BY_ID[id];
       const kinds: ExerciseSpec[] = [{ type: 'meaning', word: id }, { type: 'type', word: id, dir: 'en-sl' }];

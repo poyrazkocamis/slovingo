@@ -4,6 +4,7 @@ import { STORIES, type Story } from '../content/stories';
 import { PODCASTS, type Podcast } from '../content/podcasts';
 import { CALLS, type Call } from '../content/calls';
 import { ADVENTURES, type Adventure } from '../content/adventures';
+import { roundInfo } from './rounds';
 
 export type NodeStatus = 'locked' | 'current' | 'done' | 'perfect';
 
@@ -30,7 +31,7 @@ interface Records {
 
 /**
  * Duolingo-style repetition: a lesson node is played LESSON_ROUNDS times (the lesson, then shorter practice rounds
- * on the same words, each harder) before it counts as done and the next node opens. Unit reviews and story-only
+ * on the same words, each a different job, see engine/rounds.ts) before it counts as done and the next node opens. Unit reviews and story-only
  * lessons are one round.
  */
 export const LESSON_ROUNDS = 4;
@@ -53,13 +54,14 @@ export function nextRound(rec: (LessonRec & { completions?: number }) | undefine
   return 1 + ((rec.completions ?? 0) % 3);
 }
 /** Results-screen text right after a round of a lesson node (null for anything else). */
-export function roundMessage(rec: LessonRec | undefined, lesson: Lesson | undefined): { heading: string; message: string } | null {
+export function roundMessage(rec: LessonRec | undefined, lesson: Lesson | undefined, audio = true): { heading: string; message: string } | null {
   if (!rec || !lesson || rec.rounds === undefined) return null;
   const total = roundsFor(lesson);
   if (total < 2 || rec.rounds > total) return null;
   const left = total - rec.rounds;
+  const next = roundInfo(rec.rounds, audio);
   if (left === 0) return { heading: 'Lesson mastered!', message: `All ${total} rounds done. The next lesson is open!` };
-  return { heading: `Round ${rec.rounds} of ${total} done!`, message: left === 1 ? 'One more round on these words and the next lesson opens.' : `Same words, a bit harder each time. ${left} more rounds to master this lesson.` };
+  return { heading: `Round ${rec.rounds} of ${total} done!`, message: `Next round: ${next.name}. ${next.blurb}${left === 1 ? ' Then the next lesson opens.' : ''}` };
 }
 export const lessonFull = (rec: LessonRec | undefined, lesson: Lesson) => !!rec && roundsDone(rec, lesson) >= roundsFor(lesson);
 

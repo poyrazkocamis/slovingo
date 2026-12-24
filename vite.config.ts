@@ -39,7 +39,7 @@ export default defineConfig({
       workbox: {
         // Voice clips (~1200 files, 19 MB) are NOT precached: an update had to download all of them before it
         // could take over, so iPhones stayed on the old app. They are cached the first time each one plays.
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,ttf}'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.pathname.includes('/audio/') && url.pathname.endsWith('.mp3'),

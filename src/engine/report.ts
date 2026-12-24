@@ -25,6 +25,12 @@ export function describeExercise(ex: Exercise, answer: Answer | null, correct: s
     case 'type':
       lines.push(`Prompt (${ex.promptLang === 'sl' ? 'Slovenian' : 'English'}): ${ex.audioOnly ? `(audio) ${ex.speak ?? ex.prompt}` : ex.prompt}`, `Accepted: ${ex.accepted.join(' | ')}`);
       break;
+    case 'judge':
+      lines.push(`Shown: ${ex.sl} = "${ex.claim}"?${ex.audioOnly ? ' (audio)' : ''}`, `Real meaning: ${ex.meaning ?? ''}`);
+      break;
+    case 'spell':
+      lines.push(`Spell: ${ex.accepted[0]} (${ex.prompt})${ex.audioOnly ? ' (audio)' : ''}`, `Letters: ${ex.letters.map((l) => l.text).join(' ')}`);
+      break;
     case 'number':
       lines.push(`Number: ${ex.display} (${ex.en})`, `Accepted: ${ex.accepted.join(' | ')}`);
       break;

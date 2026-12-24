@@ -4,6 +4,7 @@ import type { Exercise, Option } from '../engine/types';
 import { Pic } from '../components/Pic';
 import { SoundCard } from '../components/SoundCard';
 import { SpeakerIcon, TurtleIcon } from '../components/icons';
+import { FalseMark, TrueMark } from '../stories/glyphs';
 import { say, hasAudio, stopSpeech, canSay } from '../lib/speech';
 import { hintSpans } from '../engine/hints';
 import { sfx } from '../lib/sound';
@@ -590,6 +591,57 @@ export function SpeakEx({ ex, locked, onAnswer, mascot, onUnavailable }: ExProps
 
 /* ───────────── tiles ───────────── */
 
+/** The answer line and the word bank: tap a tile to place it, tap it again to take it back. */
+function TileBoard({ id, tiles, placed, onChange, locked, verdict, speak }: { id: string; tiles: { id: string; text: string }[]; placed: string[]; onChange: (ids: string[]) => void; locked: boolean; verdict: 'right' | 'wrong' | null; speak: boolean }) {
+  const byId = useMemo(() => Object.fromEntries(tiles.map((t) => [t.id, t])), [tiles]);
+  return (
+    <>
+      <div className={`${s.answerLine} ${locked ? (verdict === 'right' ? s.lineRight : s.lineWrong) : ''}`}>
+        <AnimatePresence>
+          {placed.map((p) => (
+            <motion.button
+              layoutId={`tile-${id}-${p}`}
+              key={p}
+              className={s.tile}
+              disabled={locked}
+              transition={{ type: 'spring', stiffness: 600, damping: 32 }}
+              onClick={() => {
+                sfx.tap();
+                onChange(placed.filter((x) => x !== p));
+              }}
+            >
+              {byId[p].text}
+            </motion.button>
+          ))}
+        </AnimatePresence>
+      </div>
+      <div className={s.bank}>
+        {tiles.map((t) => (
+          <span key={t.id} className={s.slot}>
+            {!placed.includes(t.id) ? (
+              <motion.button
+                layoutId={`tile-${id}-${t.id}`}
+                className={s.tile}
+                disabled={locked}
+                transition={{ type: 'spring', stiffness: 600, damping: 32 }}
+                onClick={() => {
+                  sfx.select();
+                  if (speak) say(t.text);
+                  onChange([...placed, t.id]);
+                }}
+              >
+                {t.text}
+              </motion.button>
+            ) : (
+              <span className={s.tileGhost}>{t.text}</span>
+            )}
+          </span>
+        ))}
+      </div>
+    </>
+  );
+}
+
 export function TilesEx({ ex, locked, verdict, onAnswer, mascot }: ExProps<'tiles'>) {
   const [placed, setPlaced] = useState<string[]>([]); // tile ids in answer order
   // "Use keyboard" (listening only, like Duolingo): type what you hear instead of tapping tiles
@@ -665,53 +717,7 @@ export function TilesEx({ ex, locked, verdict, onAnswer, mascot }: ExProps<'tile
           </div>
         </>
       ) : (
-      <>
-      <div className={`${s.answerLine} ${locked ? (verdict === 'right' ? s.lineRight : s.lineWrong) : ''}`}>
-        <AnimatePresence>
-          {placed.map((id) => (
-            <motion.button
-              layoutId={`tile-${ex.key}-${id}`}
-              key={id}
-              className={s.tile}
-              disabled={locked}
-              transition={{ type: 'spring', stiffness: 600, damping: 32 }}
-              onClick={() => {
-                sfx.tap();
-                update(placed.filter((p) => p !== id));
-              }}
-            >
-              {byId[id].text}
-            </motion.button>
-          ))}
-        </AnimatePresence>
-      </div>
-      <div className={s.bank}>
-        {ex.tiles.map((t) => {
-          const used = placed.includes(t.id);
-          return (
-            <span key={t.id} className={s.slot}>
-              {!used ? (
-                <motion.button
-                  layoutId={`tile-${ex.key}-${t.id}`}
-                  className={s.tile}
-                  disabled={locked}
-                  transition={{ type: 'spring', stiffness: 600, damping: 32 }}
-                  onClick={() => {
-                    sfx.select();
-                    if (ex.promptLang === 'en' || ex.audioOnly) say(t.text);
-                    update([...placed, t.id]);
-                  }}
-                >
-                  {t.text}
-                </motion.button>
-              ) : (
-                <span className={s.tileGhost}>{t.text}</span>
-              )}
-            </span>
-          );
-        })}
-      </div>
-      </>
+        <TileBoard id={ex.key} tiles={ex.tiles} placed={placed} onChange={update} locked={locked} verdict={verdict} speak={ex.promptLang === 'en' || !!ex.audioOnly} />
       )}
     </div>
   );
@@ -820,6 +826,162 @@ export function NumberEx({ ex, locked, verdict, onAnswer }: ExProps<'number'>) {
         </motion.div>
       </div>
       <TypeBox locked={locked} lang="sl" onAnswer={onAnswer} short />
+    </div>
+  );
+}
+
+/* ───────────── right or wrong ───────────── */
+
+/** Bars of sound where the text would be: a line you can only hear. */
+function SoundBars({ playing }: { playing?: boolean }) {
+  return (
+    <span className={s.soundBars} aria-hidden>
+      {[0.5, 0.9, 0.6, 1, 0.45, 0.8, 0.55, 0.35].map((h, i) => (
+        <motion.i key={i} style={{ scaleY: h }} animate={playing ? { scaleY: [h, 0.3, 1, h] } : { scaleY: h }} transition={playing ? { duration: 0.7, repeat: Infinity, delay: i * 0.06 } : { duration: 0.2 }} />
+      ))}
+    </span>
+  );
+}
+
+/**
+ * Slovenian on top, an English claim under it, and two big buttons (no tap-for-meaning: it would be the answer). The claim card tilts to the side you pick;
+ * a wrong claim gets crossed out and the real meaning shows in the footer. Keys 1 (right) and 2 (wrong).
+ */
+export function JudgeEx({ ex, locked, verdict, onAnswer }: ExProps<'judge'>) {
+  const [sel, setSel] = useState<'yes' | 'no' | null>(null);
+  useAutoplay(ex.sl, 450);
+  const pick = (id: 'yes' | 'no') => {
+    sfx.select();
+    setSel(id);
+    onAnswer({ kind: 'option', id });
+  };
+  useEffect(() => {
+    if (locked) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === '1' || e.key === '2') pick(e.key === '1' ? 'yes' : 'no');
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+  const hidden = ex.audioOnly && !locked;
+  const crossed = locked && ex.answerId === 'no';
+  return (
+    <div className={s.exWrap}>
+      <h2 className={s.exTitle}>{ex.title}</h2>
+      {ex.audioOnly && <ListenRow text={ex.sl} />}
+      <motion.div className={s.judgeCard} animate={{ rotate: sel === 'yes' ? 1.6 : sel === 'no' ? -1.6 : 0 }} transition={{ type: 'spring', stiffness: 420, damping: 16 }}>
+        {!hidden && (
+          <div className={s.judgeSl}>
+            {!ex.audioOnly && <SpeakButton text={ex.sl} />}
+            <span>{ex.sl}</span>
+          </div>
+        )}
+        <p className={`${s.judgeClaim} ${crossed ? s.judgeCrossed : ''}`}>{ex.claim}</p>
+      </motion.div>
+      <div className={s.judgeRow}>
+        {(['yes', 'no'] as const).map((id) => {
+          const Mark = id === 'yes' ? TrueMark : FalseMark;
+          const st = sel === id ? (locked && verdict === 'right' ? s.right : s.sel) : '';
+          return (
+            <motion.button
+              key={id}
+              className={`${s.opt} ${s.judgeBtn} ${st}`}
+              disabled={locked}
+              animate={sel === id && locked && verdict === 'wrong' ? { x: [0, -8, 8, -6, 6, 0] } : sel === id && locked ? { scale: [1, 1.07, 1] } : {}}
+              transition={{ duration: 0.4 }}
+              onClick={() => pick(id)}
+            >
+              <Mark size={52} />
+              <span>{id === 'yes' ? 'Right' : 'Wrong'}</span>
+              {sel === id && locked && verdict === 'right' && <Sparkles />}
+            </motion.button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+/* ───────────── spell it ───────────── */
+
+/**
+ * Letter tiles into boxes, one box per letter. Tapping a filled box takes that letter back; on a keyboard you can
+ * just type (Backspace undoes). Č, š and ž are tiles of their own, next to a plain twin that looks tempting.
+ */
+export function SpellEx({ ex, locked, verdict, onAnswer }: ExProps<'spell'>) {
+  const short = useShortScreen();
+  const size = [...ex.accepted[0]].length;
+  const [placed, setPlaced] = useState<string[]>([]);
+  const byId = useMemo(() => Object.fromEntries(ex.letters.map((l) => [l.id, l.text])), [ex.letters]);
+  useAutoplay(ex.audioOnly ? ex.speak : undefined);
+  const update = (next: string[]) => {
+    setPlaced(next);
+    onAnswer(next.length === size ? { kind: 'tiles', words: next.map((id) => byId[id]) } : null);
+  };
+  const put = (id: string) => {
+    if (placed.length >= size) return;
+    sfx.spell(placed.length);
+    update([...placed, id]);
+  };
+  const take = (id: string) => {
+    sfx.tap();
+    update(placed.filter((p) => p !== id));
+  };
+  useEffect(() => {
+    if (locked) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Backspace' && placed.length) return take(placed[placed.length - 1]);
+      const hit = ex.letters.find((l) => !placed.includes(l.id) && l.text === e.key.toLowerCase());
+      if (hit) put(hit.id);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+  const right = [...ex.accepted[0]];
+  return (
+    <div className={s.exWrap}>
+      <h2 className={s.exTitle}>{ex.title}</h2>
+      {ex.audioOnly ? (
+        <ListenRow text={ex.speak} />
+      ) : (
+        <div className={s.spellPrompt}>
+          {ex.pic && <Pic id={ex.pic} size={short ? 84 : 112} />}
+          <p className={s.spellEn}>{ex.prompt}</p>
+        </div>
+      )}
+      <div className={s.spellBoxes} aria-label={placed.map((id) => byId[id]).join('') || 'Empty'}>
+        {Array.from({ length: size }, (_, i) => {
+          const id = placed[i];
+          const tone = !locked ? '' : verdict === 'right' || byId[id] === right[i] ? s.boxRight : s.boxWrong;
+          return (
+            <span key={i} className={`${s.spellBox} ${tone}`}>
+              {id && (
+                <motion.button
+                  layoutId={`letter-${ex.key}-${id}`}
+                  className={s.spellSet}
+                  disabled={locked}
+                  animate={locked && verdict === 'right' ? { y: [0, -10, 0] } : {}}
+                  transition={locked ? { duration: 0.35, delay: i * 0.05 } : { type: 'spring', stiffness: 620, damping: 32 }}
+                  onClick={() => take(id)}
+                >
+                  {byId[id]}
+                </motion.button>
+              )}
+            </span>
+          );
+        })}
+      </div>
+      <div className={s.letterBank}>
+        {ex.letters.map((l) => (
+          <span key={l.id} className={s.letterSlot}>
+            {!placed.includes(l.id) && (
+              <motion.button layoutId={`letter-${ex.key}-${l.id}`} className={s.letter} disabled={locked} transition={{ type: 'spring', stiffness: 620, damping: 32 }} onClick={() => put(l.id)}>
+                {l.text}
+              </motion.button>
+            )}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -959,6 +1121,9 @@ export function DialogueEx({ ex, locked, verdict, onAnswer }: ExProps<'dialogue'
   const talking = spoken < shown || shown < ex.lines.length;
   const castState = locked ? (verdict === 'right' ? 'happy' : 'sad') : talking ? 'talking' : 'idle';
   const ready = spoken >= ex.lines.length;
+  const heardOnly = ex.mode === 'listen' && !locked;
+  const [placed, setPlaced] = useState<string[]>([]);
+  const said = ex.mode === 'build' ? !!placed.length : !!sel;
 
   return (
     <div className={s.exWrap}>
@@ -976,17 +1141,18 @@ export function DialogueEx({ ex, locked, verdict, onAnswer }: ExProps<'dialogue'
                 className={`${s.chatBubble} ${l.who === 'you' ? s.chatYou : ''}`}
                 initial={{ opacity: 0, y: 10, scale: 0.9 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
+                aria-label={heardOnly && l.who !== 'you' ? 'Play this line again' : undefined}
                 onClick={() => {
-                  setShowEn(showEn === i ? null : i);
+                  if (!heardOnly) setShowEn(showEn === i ? null : i);
                   say(l.sl, false, l.who === 'you' ? 'narrator' : l.who);
                 }}
               >
-                {l.who === 'you' ? <span>{l.sl}</span> : <TypeOut text={l.sl} cps={16} />}
+                {l.who === 'you' ? <span>{l.sl}</span> : heardOnly ? <SoundBars playing={i === shown - 1 && spoken < shown} /> : ex.mode === 'listen' ? <span>{l.sl}</span> : <TypeOut text={l.sl} cps={16} />}
                 {showEn === i && <em className={s.chatEn}>{l.en}</em>}
               </motion.button>
             ))}
           </AnimatePresence>
-          {ready && sel && locked && verdict === 'right' && (
+          {ready && said && locked && verdict === 'right' && (
             <motion.div className={`${s.chatBubble} ${s.chatYou}`} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
               <span>{ex.answerText}</span>
             </motion.div>
@@ -995,7 +1161,21 @@ export function DialogueEx({ ex, locked, verdict, onAnswer }: ExProps<'dialogue'
       </div>
       {ready && (
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
-          <p className={s.hint}>Tap a bubble to see the English.</p>
+          <p className={s.hint}>{ex.mode === 'build' ? `Say: “${ex.reply}”` : heardOnly ? 'Tap a bubble to hear it again.' : 'Tap a bubble to see the English.'}</p>
+          {ex.mode === 'build' && ex.tiles ? (
+            <TileBoard
+              id={ex.key}
+              tiles={ex.tiles}
+              placed={placed}
+              locked={locked}
+              verdict={verdict}
+              speak
+              onChange={(next) => {
+                setPlaced(next);
+                onAnswer(next.length ? { kind: 'tiles', words: next.map((id) => ex.tiles!.find((t) => t.id === id)!.text) } : null);
+              }}
+            />
+          ) : (
           <OptionList
             options={ex.options}
             selected={sel}
@@ -1007,6 +1187,7 @@ export function DialogueEx({ ex, locked, verdict, onAnswer }: ExProps<'dialogue'
               onAnswer({ kind: 'option', id });
             }}
           />
+          )}
         </motion.div>
       )}
     </div>
