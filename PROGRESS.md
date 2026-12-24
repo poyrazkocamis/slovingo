@@ -1,6 +1,6 @@
 # Slovingo: progress
 
-_Last updated: 2026-11-30, after **accounts + real league** (Supabase). All 15 planned features are built; 354 Vitest tests green, production build green. **Before accounts work live, the owner must do the steps at the very end of this file.** The original overnight-build notes follow below the feature summary._
+_Last updated: 2026-12-24 (see the last entry in this file). Older note: after **accounts + real league** (Supabase). All 15 planned features are built; 354 Vitest tests green, production build green. **Before accounts work live, the owner must do the steps at the very end of this file.** The original overnight-build notes follow below the feature summary._
 
 ## Status
 - [x] M1 Setup: Vite 8 / React 19 / TS, design tokens, self-hosted Nunito, PWA config
@@ -425,3 +425,13 @@ Until step 1 is done the live app keeps working as before: sign-in emails go out
 - **Issue #5 fixed**: Luka's "Ja, gre." was spelled out as "G-R-E" by the Croatian voice; re-rendered from "Ja, grè." under a new file name (`39a02c6234c7.mp3`) so cached phones fetch it. Lip-sync regenerated.
 - **Issue #1** (English lines in the Slovenian voice): not reproducible in the current build (all radio parts have clips in the right voice); probably the old cached app. Left open for a check on the phone.
 - 414 tests, build green. Not pushed yet: the live site still runs 6ae0ef7 until `master` is pushed.
+
+## Update 2026-12-24: full review, four different rounds, phrasebook
+- **Rounds (issue #6)**: Learn, Listen, Build, Real life (`src/engine/rounds.ts`). Repeats between rounds dropped from about 85% to about 18%. New exercises: right or wrong, spell it, answer the local with tiles.
+- **Phrasebook** (`#/phrases`): `src/content/phrasebook.ts`, search in `src/lib/phrases.ts`. **Practice** shelves are collapsed. **League**: you against last week, invite a friend; the streak sheet has Share.
+- **Fixed**: stale device overwriting cloud progress; changes during an upload lost; "Out of hearts" in free rounds; a deploy reloading the page mid-lesson; double taps skipping exercises; Back leaving a lesson without asking; radio and calls racing ahead when a clip is slow or missing; streak lost when flying west; goal chest missed after chest XP; accent keys always typing at the end; Reduce Motion ignored; long names overflowing on Profile.
+- **Map**: only the units near the screen are drawn (about a third faster to open on a 4x slowed-down PC, dev build).
+- **Slovenian**: ten grammar tips corrected, about 90 accepted answers added, one English podcast line re-recorded.
+- **Not verified on a real iPhone**: edge swipe, sound after a phone call or Siri, the share sheet, and update timing. All of it was tested in desktop Chrome only.
+- **For a native speaker**: `src/content/REVIEW.md`. Doubtful lines: "Modra je.", "Še je odprta", "Ali je tudi vaša sestra…", and "Gremo" where only two people go ("Greva").
+- Known: Ana is from Croatia in Unit 5 but from Spain in the kitchen story. Real push or email reminders need a server.

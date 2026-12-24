@@ -30,7 +30,6 @@ const TIPS_U1_U4: Tip[] = [
       { sl: 'živjo', en: 'hi' },
       { sl: 'center', en: 'city centre' },
     ],
-    callout: 'One more habit: **v** and **l** at the end of a word usually sound like a w: nov, bil.',
   }),
   T({
     id: 'greetings',

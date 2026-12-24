@@ -86,7 +86,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--s3);
-  margin-top: var(--s5);
+  margin: var(--s5) 0 var(--s4);
 }
 .stat {
   display: flex;

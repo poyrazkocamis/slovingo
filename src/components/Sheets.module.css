@@ -205,3 +205,22 @@
   justify-content: center;
   gap: 6px;
 }
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+
+/* short screens (Safari with its bars showing): everything still fits without scrolling */
+@media (max-height: 700px) {
+  .sheet {
+    gap: var(--s3);
+  }
+  .bigNum {
+    font-size: 52px;
+  }
+  .mini {
+    padding: var(--s2) var(--s3);
+  }
+}

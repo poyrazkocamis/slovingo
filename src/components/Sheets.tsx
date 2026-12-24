@@ -7,6 +7,7 @@ import { msUntilNextHeart, MAX_HEARTS } from '../lib/hearts';
 import { DAILY_GOALS } from '../lib/xp';
 import { Zlatko } from '../characters/Zlatko';
 import { Button } from './ui/Button';
+import { InviteButton } from './InviteButton';
 import { FlameIcon, HeartIcon, SnowflakeIcon, CheckIcon, ChestIcon } from './icons';
 import { GoalRing } from './ui/TopBar';
 import { navigate } from '../lib/router';
@@ -111,9 +112,12 @@ export function StreakSheet({ onClose }: { onClose: () => void }) {
           Practise now
         </Button>
       ) : (
-        <Button block onClick={onClose}>
-          Nice!
-        </Button>
+        <div className={streak.count >= 3 ? s.two : undefined}>
+          {streak.count >= 3 && <InviteButton label="Share" text={`${streak.count} days in a row learning Slovenian with Slovingo. Can you beat that?`} />}
+          <Button block onClick={onClose}>
+            Nice!
+          </Button>
+        </div>
       )}
     </BottomSheet>
   );

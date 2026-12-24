@@ -276,3 +276,10 @@
   align-items: center;
   justify-content: center;
 }
+
+/* short screens (Safari with its bars showing): a smaller Zlatko, so both buttons stay in reach */
+@media (max-height: 690px) {
+  .hero {
+    zoom: 0.72;
+  }
+}

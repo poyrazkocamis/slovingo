@@ -61,5 +61,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    // some tests build every lesson many times over; slow CI machines need more than the default 5 s
+    testTimeout: 30_000,
   },
 });

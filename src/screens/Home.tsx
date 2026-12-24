@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'motion/react';
 import { GlossText } from '../components/Gloss';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { useGame } from '../store/game';
 import { buildMap, jumpTarget, type MapNode } from '../engine/progress';
 import { JumpButton } from '../lesson/SkipTest';
@@ -167,8 +167,8 @@ export default function Home({ banner, onStreak, onHearts, onXp, onTips }: Props
                 </div>
               )}
               {unit.lessons.length > 0 && (
-              <div className={s.path} style={{ height }}>
-                {nodes.map((n, i) => {
+              <UnitPath height={height} root={scrollRef} eager={ui === 0 || nodes.some((n) => n.kind === 'lesson' && n.status === 'current')}>
+                {() => nodes.map((n, i) => {
                   const p = pts[i];
                   // Zlatko and the "Start" tag stand at your frontier; other open lessons (e.g. one added behind you) just glow
                   const isCurrent = n.kind === 'lesson' && n.status === 'current' && (!!n.frontier || (!!n.lesson.review && !hasFrontier));
@@ -194,7 +194,7 @@ export default function Home({ banner, onStreak, onHearts, onXp, onTips }: Props
                     </div>
                   );
                 })}
-              </div>
+              </UnitPath>
               )}
               {(unit.planned?.length ?? 0) > 0 && (
                 <div className={s.ahead}>
@@ -225,6 +225,26 @@ export default function Home({ banner, onStreak, onHearts, onXp, onTips }: Props
       </div>
       <BottomNav active="" />
       <AnimatePresence>{chestOpen && <ChestModal chestId={chestOpen} onClose={() => setChestOpen(null)} />}</AnimatePresence>
+    </div>
+  );
+}
+
+/**
+ * A unit's stretch of path. Its height is known up front, so the nodes are only drawn when it comes near the screen:
+ * with a dozen units the map opens several times faster on an older phone, and nothing moves when they appear.
+ */
+function UnitPath({ height, root, eager, children }: { height: number; root: RefObject<HTMLDivElement | null>; eager: boolean; children: () => ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(eager || typeof IntersectionObserver === 'undefined');
+  useEffect(() => {
+    if (!ref.current || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => setNear(eager || e.isIntersecting), { root: root.current, rootMargin: '900px 0px' });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [root, eager]);
+  return (
+    <div className={s.path} style={{ height }} ref={ref}>
+      {near && children()}
     </div>
   );
 }
@@ -313,6 +333,15 @@ function StickyHeader({ unit, onTips }: { unit: Unit; onTips?: (u: Unit) => void
   );
 }
 
+/** Spoken after the node's name by screen readers. */
+function nodeState(n: MapNode): string {
+  if (n.kind === 'planned') return '';
+  if (n.status === 'locked') return ', locked';
+  if (n.kind === 'lesson' && n.legendary) return ', legendary';
+  if (n.status === 'done' || n.status === 'perfect' || n.status === 'claimed') return ', done';
+  return n.kind === 'lesson' && n.rounds > 1 ? `, round ${Math.min(n.round + 1, n.rounds)} of ${n.rounds}` : '';
+}
+
 function Node({ n, pal, onTap, progress = 0 }: { n: MapNode; pal: UnitPalette; onTap: (n: MapNode) => void; progress?: number }) {
   const { base, shadow, light } = pal;
   let face = base;
@@ -390,7 +419,7 @@ function Node({ n, pal, onTap, progress = 0 }: { n: MapNode; pal: UnitPalette; o
       }}
       animate={n.kind === 'chest' && n.status === 'ready' ? { rotate: [0, -6, 6, -4, 0], transition: { duration: 0.8, repeat: Infinity, repeatDelay: 1.4 } } : {}}
       whileTap={{ scale: 0.94 }}
-      aria-label={n.kind === 'lesson' ? n.lesson.title : n.kind === 'chest' ? 'Checkpoint chest' : n.kind === 'story' ? `Story: ${n.story.title}` : n.kind === 'podcast' ? `Podcast: ${n.podcast.title}` : n.kind === 'call' ? `Call: ${n.call.title}` : n.kind === 'adventure' ? `Adventure: ${n.adventure.title}` : n.title}
+      aria-label={`${n.kind === 'lesson' ? n.lesson.title : n.kind === 'chest' ? 'Checkpoint chest' : n.kind === 'story' ? `Story: ${n.story.title}` : n.kind === 'podcast' ? `Podcast: ${n.podcast.title}` : n.kind === 'call' ? `Call: ${n.call.title}` : n.kind === 'adventure' ? `Adventure: ${n.adventure.title}` : n.title}${nodeState(n)}`}
     >
       {ring && (
         // Oval ring around the whole button (70×57 face + 8px edge = 70×65) with an even 7px gap; starts at the top.

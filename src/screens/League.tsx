@@ -1,7 +1,7 @@
 import { motion } from 'motion/react';
 import { Fragment, useEffect, useMemo } from 'react';
 import { useGame } from '../store/game';
-import { DEMOTE, MIN_FOR_PROMOTION, PROMOTE, TIERS, canPromote, clampTier, daysLeftInWeek, hasDownZone, hasUpZone, standings, userWeekXp, zoneFor } from '../lib/league';
+import { DEMOTE, MIN_FOR_PROMOTION, PROMOTE, TIERS, canPromote, clampTier, daysLeftInWeek, hasDownZone, hasUpZone, standings, userWeekXp, weekPace, zoneFor } from '../lib/league';
 import { weekId } from '../lib/date';
 import { fetchBoard, pushWeekly, useAccount } from '../cloud/account';
 import { TopBar } from '../components/ui/TopBar';
@@ -11,6 +11,7 @@ import { LeagueBadge, RankMedal, ZoneDivider } from '../components/LeagueArt';
 import { Zlatko } from '../characters/Zlatko';
 import { navigate } from '../lib/router';
 import { Button } from '../components/ui/Button';
+import { InviteButton } from '../components/InviteButton';
 import s from './League.module.css';
 
 interface Props {
@@ -62,9 +63,42 @@ export default function League({ onStreak, onHearts, onXp }: Props) {
           </div>
         </div>
         {body}
+        {(!userId || !nickname) && <PaceCard />}
       </div>
       <BottomNav active="league" />
     </div>
+  );
+}
+
+/** The race that is always on, even in a quiet week: you against yourself, up to the same weekday last week. */
+function PaceCard() {
+  const xpByDay = useGame((g) => g.xpByDay);
+  const now = useMemo(() => new Date(), []);
+  const p = weekPace(xpByDay, now);
+  if (!p) return null;
+  const max = Math.max(p.now, p.total, 1);
+  const gap = p.now - p.then;
+  const line = p.now > p.total ? 'You’ve already beaten your whole last week!' : gap > 0 ? `${gap} XP ahead of where you were last week.` : gap === 0 ? 'Level with last week. One lesson puts you ahead.' : `${-gap} XP behind last week’s pace. You can catch that.`;
+  return (
+    <section className={s.pace} data-testid="league-pace">
+      <h2>You against last week</h2>
+      <div className={s.paceRow}>
+        <span>This week</span>
+        <i>
+          <motion.b className={s.paceNow} initial={{ width: 0 }} animate={{ width: `${(p.now / max) * 100}%` }} transition={{ type: 'spring', stiffness: 160, damping: 20, delay: 0.2 }} />
+        </i>
+        <em>{p.now} XP</em>
+      </div>
+      <div className={s.paceRow}>
+        <span>Last week</span>
+        <i>
+          <b className={s.paceTotal} style={{ width: `${(p.total / max) * 100}%` }} />
+          <b className={s.paceThen} style={{ width: `${(p.then / max) * 100}%` }} />
+        </i>
+        <em>{p.total} XP</em>
+      </div>
+      <p>{line}</p>
+    </section>
   );
 }
 
@@ -221,9 +255,11 @@ function Board({ tier, me }: { tier: number; me: { id: string; name: string } })
         {zones}
         {status === 'offline' ? ' You’re offline: this is the last board Slovingo saw.' : ''}
       </p>
+      <PaceCard />
       <Button block onClick={() => navigate('/')}>
         Earn XP
       </Button>
+      <InviteButton />
     </>
   );
 }

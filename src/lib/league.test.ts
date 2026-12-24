@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { TOP_TIER, clampTier, leagueNudge, rowsAround, settleLeague, standings, weekKey, zoneFor, type BoardRow, type BoardFor } from './league';
+import { TOP_TIER, clampTier, leagueNudge, rowsAround, settleLeague, standings, weekKey, weekPace, zoneFor, type BoardRow, type BoardFor } from './league';
 
 const ME = { id: 'me', name: 'Alex' };
 /** Nine other players with XP 300, 270, … 60: a learner's rank is easy to place. */
@@ -135,6 +135,17 @@ describe('league tiers (week end)', () => {
     expect(clampTier(-3)).toBe(0);
     expect(clampTier(99)).toBe(TOP_TIER);
     expect(clampTier(NaN)).toBe(0);
+  });
+});
+
+describe('you against last week', () => {
+  // Thu 24 Dec 2026; the week before starts on Mon 14 Dec
+  const thu = new Date(2026, 11, 24, 20);
+  it('compares up to the same weekday', () => {
+    expect(weekPace({ '2026-12-14': 30, '2026-12-17': 20, '2026-12-19': 50, '2026-12-21': 25, '2026-12-24': 40 }, thu)).toEqual({ now: 65, then: 50, total: 100 });
+  });
+  it('is not shown without a last week to race', () => {
+    expect(weekPace({ '2026-12-24': 40, '2026-12-13': 90 }, thu)).toBeNull();
   });
 });
 

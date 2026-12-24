@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { useGame } from '../store/game';
 import { dueWords, strength, weakestWords } from '../lib/srs';
 import { VOCAB_BY_ID } from '../content/vocab';
@@ -60,6 +60,7 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
         .sort((a, b) => a.str - b.str),
     [srs, now],
   );
+  const [allWords, setAllWords] = useState(false);
   const empty = words.length === 0;
   const rushWords = useMemo(() => rushPool(srs, VOCAB_BY_ID).length, [srs]);
   const rushBest = useGame((g) => g.rushBest);
@@ -108,6 +109,17 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
             </Button>
           </div>
         )}
+
+        <button className={s.book} onClick={() => (sfx.tap(), navigate('/phrases'))}>
+          <span className={s.bookArt}>
+            <PhrasebookArt />
+          </span>
+          <span className={s.storyText}>
+            <b>Phrasebook</b>
+            <span>The sentence you need, right where you are.</span>
+          </span>
+          <span className={s.go}>Open</span>
+        </button>
 
         {!empty && (
           <>
@@ -169,9 +181,8 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
           </>
         )}
 
-        <h2 className={s.section}>Stories with the locals</h2>
-        <div className={s.stories}>
-          {STORIES.map((st) => (
+        <Shelf title="Stories with the locals" noun="stories" items={STORIES} open={extrasOpen} done={lessons}>
+          {(st) => (
             <ExtraRow
               key={st.id}
               href={`/story/${st.id}/practice`}
@@ -183,12 +194,11 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
               lockedText={`Unlocks after all rounds of “${LESSON_BY_ID[st.after]?.title}”`}
               action="Read"
             />
-          ))}
-        </div>
+          )}
+        </Shelf>
 
-        <h2 className={s.section}>Adventures</h2>
-        <div className={s.stories}>
-          {ADVENTURES.map((a) => (
+        <Shelf title="Adventures" noun="adventures" items={ADVENTURES} open={extrasOpen} done={lessons}>
+          {(a) => (
             <ExtraRow
               key={a.id}
               href={`/adventure/${a.id}/practice`}
@@ -207,12 +217,11 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
               lockedText={`Unlocks after all rounds of “${LESSON_BY_ID[a.after]?.title}”`}
               action="Play"
             />
-          ))}
-        </div>
+          )}
+        </Shelf>
 
-        <h2 className={s.section}>Phone calls</h2>
-        <div className={s.stories}>
-          {CALLS.map((c) => (
+        <Shelf title="Phone calls" noun="phone calls" items={CALLS} open={extrasOpen} done={lessons}>
+          {(c) => (
             <ExtraRow
               key={c.id}
               href={`/call/${c.id}/practice`}
@@ -227,16 +236,15 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
                 </span>
               }
               title={c.title}
-              blurb={`${CAST[c.cast].name}: ${c.blurb}`}
+              blurb={c.blurb}
               lockedText={`${CAST[c.cast].name} rings after “${LESSON_BY_ID[c.after]?.title}”`}
               action="Call"
             />
-          ))}
-        </div>
+          )}
+        </Shelf>
 
-        <h2 className={s.section}>Podcast</h2>
-        <div className={s.stories}>
-          {PODCASTS.map((p) => (
+        <Shelf title="Podcast" noun="episodes" items={PODCASTS} open={extrasOpen} done={lessons}>
+          {(p) => (
             <ExtraRow
               key={p.id}
               href={`/podcast/${p.id}/practice`}
@@ -253,8 +261,8 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
               lockedText={`Unlocks after all rounds of “${LESSON_BY_ID[p.after]?.title}”`}
               action="Listen"
             />
-          ))}
-        </div>
+          )}
+        </Shelf>
 
         {!empty && (
           <>
@@ -262,7 +270,7 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
               Your words <span>{words.length}</span>
             </h2>
             <div className={s.list}>
-              {words.map((w, i) => (
+              {(allWords ? words : words.slice(0, WORDS_SHOWN)).map((w, i) => (
                 <motion.div key={w.id} className={s.row} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 12) * 0.03 }}>
                   <SpeakButton text={w.word.sl} />
                   <div className={s.rowText}>
@@ -273,11 +281,63 @@ export default function Practice({ onStreak, onHearts, onXp }: Props) {
                 </motion.div>
               ))}
             </div>
+            {words.length > WORDS_SHOWN && <MoreButton open={allWords} label={`Show all ${words.length} words`} onClick={() => setAllWords((v) => !v)} />}
           </>
         )}
       </div>
       <BottomNav active="practice" />
     </div>
+  );
+}
+
+/** The weakest words first; the rest of the list is one tap away. */
+const WORDS_SHOWN = 6;
+
+function MoreButton({ open, label, onClick }: { open: boolean; label: string; onClick: () => void }) {
+  return (
+    <button className={s.more} aria-expanded={open} onClick={() => (sfx.tap(), onClick())}>
+      {open ? 'Show less' : label}
+    </button>
+  );
+}
+
+/**
+ * A shelf of stories, calls and so on: what's new to you, then the next one to unlock. Finished ones and the far-away
+ * locked ones wait behind "Show all", so the page stays short. With everything finished, the latest one stays out.
+ */
+function Shelf<T extends { id: string }>({ title, noun, items, open, done, children }: { title: string; noun: string; items: T[]; open: Set<string>; done: Record<string, unknown>; children: (item: T) => React.ReactNode }) {
+  const [all, setAll] = useState(false);
+  const fresh = items.filter((x) => open.has(x.id) && !done[x.id]).slice(0, 2);
+  const next = items.find((x) => !open.has(x.id));
+  const lastDone = items.filter((x) => done[x.id]).at(-1);
+  const short = [...(fresh.length ? fresh : lastDone ? [lastDone] : []), ...(next ? [next] : [])];
+  const finished = items.filter((x) => done[x.id]).length;
+  return (
+    <>
+      <h2 className={s.section}>
+        {title}{' '}
+        <span>
+          {finished}/{items.length}
+        </span>
+      </h2>
+      <div className={s.stories}>{(all ? items : short).map(children)}</div>
+      {short.length < items.length && <MoreButton open={all} label={`Show all ${items.length} ${noun}`} onClick={() => setAll((v) => !v)} />}
+    </>
+  );
+}
+
+/** A little gold phrasebook with a speech bubble on the cover. */
+function PhrasebookArt() {
+  return (
+    <svg width="70" height="70" viewBox="0 0 74 74" aria-hidden>
+      <rect x="13" y="11" width="48" height="56" rx="8" fill="var(--gold-shadow)" />
+      <rect x="17" y="54" width="42" height="9" rx="3" fill="#fff" />
+      <path d="M13 17 a8 8 0 0 1 8 -8 H53 a8 8 0 0 1 8 8 V55 H21 a8 8 0 0 0 -8 7 Z" fill="var(--gold)" />
+      <rect x="13" y="9" width="9" height="50" rx="4" fill="var(--gold-shadow)" opacity="0.55" />
+      <path d="M28 19 H52 a5 5 0 0 1 5 5 V36 a5 5 0 0 1 -5 5 H42 L34 48 V41 H33 a5 5 0 0 1 -5 -5 Z" fill="#fff" />
+      <rect x="34" y="26" width="17" height="4" rx="2" fill="var(--soca)" />
+      <rect x="34" y="33" width="11" height="4" rx="2" fill="var(--soca-light)" />
+    </svg>
   );
 }
 

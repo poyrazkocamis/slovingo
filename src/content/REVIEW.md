@@ -1432,7 +1432,6 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 - [ ] **čaj**: tea
 - [ ] **živjo**: hi
 - [ ] **center**: city centre
-- [ ] note: One more habit: v and l at the end of a word usually sound like a w: nov, bil.
 
 ### Hello, any time of day (`greetings`)
 > Slovenians greet by the clock. Dober dan works all day and is always polite.

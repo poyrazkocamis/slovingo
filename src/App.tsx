@@ -9,6 +9,7 @@ import { maybeNotify } from './lib/reminders';
 const Dev = lazy(() => import('./screens/Dev'));
 import Home from './screens/Home';
 import Guidebook from './screens/Guidebook';
+import Phrasebook from './screens/Phrasebook';
 import { LessonPlayer } from './lesson/LessonPlayer';
 import { LESSON_BY_ID } from './content/units';
 import { buildLegendary, buildLesson, buildPractice, buildRefresh, buildSkipTest, buildWeakSpot, canLegendary, findWeakSpot, REFRESH_MIN_WORDS, tipExample } from './engine/build';
@@ -219,6 +220,9 @@ export default function App() {
       content = <AdventurePlayer key={adv.id} adventureId={adv.id} onExit={() => navigate(back)} />;
       break;
     }
+    case 'phrases':
+      content = <Phrasebook key="phrases" situation={route.params[0]} />;
+      break;
     case 'guide':
       content = <Guidebook key={route.params[0]} unitId={route.params[0]} onBack={() => navigate('/')} />;
       break;

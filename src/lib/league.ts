@@ -193,6 +193,30 @@ export function leagueNudge(weekXpBefore: number, weekXpAfter: number, board: Bo
   return { kind: 'close', rankBefore, rank, gap, other: ahead.name, rows };
 }
 
+export interface Pace {
+  /** This week's XP so far. */
+  now: number;
+  /** Last week's XP up to and including the same weekday. */
+  then: number;
+  /** Last week's full total. */
+  total: number;
+}
+
+/** You against yourself last week, up to the same weekday. Null when last week was empty: nothing to race. */
+export function weekPace(xpByDay: Record<string, number>, now: Date): Pace | null {
+  const start = addDays(dayKey(weekStart(now)), -7);
+  const today = addDays(dayKey(now), -7);
+  let then = 0;
+  let total = 0;
+  for (let i = 0; i < 7; i++) {
+    const day = addDays(start, i);
+    const xp = xpByDay[day] ?? 0;
+    total += xp;
+    if (day <= today) then += xp;
+  }
+  return total > 0 ? { now: userWeekXp(xpByDay, now), then, total } : null;
+}
+
 /** Up to `n` rows centred on you, for the interstitial. */
 export function rowsAround(rows: Competitor[], n = 3): Competitor[] {
   const i = rows.findIndex((r) => r.isYou);
