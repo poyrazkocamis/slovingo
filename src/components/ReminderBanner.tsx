@@ -25,7 +25,7 @@ export function ReminderBanner({ welcome, onDismiss }: { welcome: WelcomeBack | 
   if (welcome?.usedFreezes) {
     text = `Phew! A streak freeze covered ${welcome.usedFreezes === 1 ? 'the day' : `${welcome.usedFreezes} days`} you missed. Your ${streak.count}‑day streak is safe.`;
     state = 'happy';
-  } else if (welcome?.lost && welcome.prevStreak > 1) {
+  } else if (welcome?.lost && welcome.prevStreak > 1 && streak.count === 0) {
     text = `I fell asleep waiting... your ${welcome.prevStreak}-day streak ended. Let's start a new one today!`;
     state = 'sleeping';
   } else if (status === 'at-risk') {

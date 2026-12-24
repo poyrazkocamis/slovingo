@@ -32,7 +32,7 @@ export const NUMBER_VALUES: Record<string, number> = {
 };
 
 /** Other correct ways to write a bare number: "en" is one before a masculine noun, "dve" is two before f/n nouns. */
-const DIGIT_ALTS: Record<number, string[]> = { 1: ['en'], 2: ['dve'] };
+const DIGIT_ALTS: Record<number, string[]> = { 1: ['en', 'eno'], 2: ['dve'] };
 
 export interface NumberItem {
   /** what the learner sees: "7" or "5 €" */

@@ -23,21 +23,21 @@ export const words = [
 ];
 
 export const sentences = [
-  S({ id: 'boli_me_glava', sl: 'Boli me glava.', en: 'My head hurts.', enAlts: ['I have a headache.'], words: ['boli_me', 'glava'] }),
-  S({ id: 'boli_me_grlo', sl: 'Boli me grlo.', en: 'My throat hurts.', enAlts: ['I have a sore throat.'], words: ['boli_me', 'grlo'] }),
-  S({ id: 'boli_me_trebuh', sl: 'Boli me trebuh.', en: 'My stomach hurts.', enAlts: ['I have a stomach ache.', 'My belly hurts.'], words: ['boli_me', 'trebuh'] }),
+  S({ id: 'boli_me_glava', sl: 'Boli me glava.', en: 'My head hurts.', enAlts: ['I have a headache.'], slAlts: ['Glava me boli.'], words: ['boli_me', 'glava'] }),
+  S({ id: 'boli_me_grlo', sl: 'Boli me grlo.', en: 'My throat hurts.', enAlts: ['I have a sore throat.'], slAlts: ['Grlo me boli.'], words: ['boli_me', 'grlo'] }),
+  S({ id: 'boli_me_trebuh', sl: 'Boli me trebuh.', en: 'My stomach hurts.', enAlts: ['I have a stomach ache.', 'My belly hurts.'], slAlts: ['Trebuh me boli.'], words: ['boli_me', 'trebuh'] }),
   S({ id: 'kaj_vas_boli', sl: 'Kaj vas boli?', en: 'What hurts?', enAlts: ['Where does it hurt?', 'What is hurting you?'], words: ['boli_me'], notes: 'Polite (vi). To a friend: Kaj te boli?' }),
   S({ id: 'sem_bolan', sl: 'Sem bolan.', en: 'I am sick.', slAlts: ['Sem bolna.'], enAlts: ["I'm sick.", 'I am ill.', "I'm ill."], words: ['bolan'] }),
   S({ id: 'nika_je_bolna', sl: 'Nika je bolna.', en: 'Nika is sick.', enAlts: ['Nika is ill.'], words: ['bolan'] }),
   S({ id: 'imam_vrocino', sl: 'Imam vročino.', en: 'I have a fever.', enAlts: ['I have a temperature.'], words: ['imam', 'vrocina'] }),
   S({ id: 'potrebujem_zdravnika', sl: 'Potrebujem zdravnika.', en: 'I need a doctor.', words: ['potrebujem', 'zdravnik'] }),
-  S({ id: 'imate_kaj_za_glavobol', sl: 'Imate kaj za glavobol?', en: 'Do you have something for a headache?', enAlts: ['Do you have anything for a headache?'], words: ['imate_kaj_za', 'glavobol'] }),
-  S({ id: 'imate_kaj_za_grlo', sl: 'Imate kaj za grlo?', en: 'Do you have something for the throat?', enAlts: ['Do you have something for a sore throat?', 'Do you have anything for a sore throat?', 'Do you have anything for the throat?'], words: ['imate_kaj_za', 'grlo'] }),
-  S({ id: 'eno_tableto', sl: 'Eno tableto trikrat na dan.', en: 'One tablet three times a day.', enAlts: ['One pill three times a day.'], words: ['tableta', 'trikrat_na_dan'] }),
-  S({ id: 'pijte_veliko_vode', sl: 'Pijte veliko vode.', en: 'Drink a lot of water.', enAlts: ['Drink lots of water.', 'Drink plenty of water.'], words: ['pijte', 'veliko'] }),
-  S({ id: 'pocivajte_doma', sl: 'Počivajte doma.', en: 'Rest at home.', words: ['pocivajte', 'doma'] }),
-  S({ id: 'pridite_jutri', sl: 'Pridite jutri.', en: 'Come tomorrow.', words: ['pridite', 'jutri'] }),
-  S({ id: 'pijte_caj', sl: 'Pijte čaj.', en: 'Drink tea.', words: ['pijte', 'caj'] }),
+  S({ id: 'imate_kaj_za_glavobol', sl: 'Imate kaj za glavobol?', en: 'Do you have something for a headache?', enAlts: ['Do you have anything for a headache?'], slAlts: ['Ali imate kaj za glavobol?', 'Imaš kaj za glavobol?', 'Imate kaj proti glavobolu?'], words: ['imate_kaj_za', 'glavobol'] }),
+  S({ id: 'imate_kaj_za_grlo', sl: 'Imate kaj za grlo?', en: 'Do you have something for the throat?', enAlts: ['Do you have something for a sore throat?', 'Do you have anything for a sore throat?', 'Do you have anything for the throat?'], slAlts: ['Ali imate kaj za grlo?', 'Imaš kaj za grlo?'], words: ['imate_kaj_za', 'grlo'] }),
+  S({ id: 'eno_tableto', sl: 'Eno tableto trikrat na dan.', en: 'One tablet three times a day.', enAlts: ['One pill three times a day.'], slAlts: ['Trikrat na dan eno tableto.'], words: ['tableta', 'trikrat_na_dan'] }),
+  S({ id: 'pijte_veliko_vode', sl: 'Pijte veliko vode.', en: 'Drink a lot of water.', enAlts: ['Drink lots of water.', 'Drink plenty of water.'], slAlts: ['Pij veliko vode.'], words: ['pijte', 'veliko'] }),
+  S({ id: 'pocivajte_doma', sl: 'Počivajte doma.', en: 'Rest at home.', slAlts: ['Počivaj doma.'], words: ['pocivajte', 'doma'] }),
+  S({ id: 'pridite_jutri', sl: 'Pridite jutri.', en: 'Come tomorrow.', slAlts: ['Pridi jutri.'], words: ['pridite', 'jutri'] }),
+  S({ id: 'pijte_caj', sl: 'Pijte čaj.', en: 'Drink tea.', slAlts: ['Pij čaj.'], words: ['pijte', 'caj'] }),
 ];
 
 export const tips = [
@@ -45,7 +45,7 @@ export const tips = [
     id: 'boli-me',
     title: 'It hurts: boli me',
     body: [
-      'Slovenian says "the head hurts me": **Boli me** glava. The body part comes last and doesn\'t change.',
+      'Slovenian says "the head hurts me": **Boli me** glava. The body part often comes last and doesn\'t change.',
       'To say you are sick: **Sem bolan** (a man) or **Sem bolna** (a woman).',
     ],
     table: {
@@ -61,7 +61,7 @@ export const tips = [
       { sl: 'Boli me glava.', en: 'My head hurts.' },
       { sl: 'Imam vročino.', en: 'I have a fever.' },
     ],
-    callout: 'Two or more body parts? The verb becomes bolijo: Bolijo me noge.',
+    callout: 'For legs, eyes or ears, the verb becomes **bolijo**: Bolijo me noge. Things that come in pairs normally take the plural, not the dual.',
   }),
   T({
     id: 'imperative',

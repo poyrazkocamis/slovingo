@@ -22,19 +22,19 @@ export const words = [
 ];
 
 export const sentences = [
-  S({ id: 'kam_gres', sl: 'Kam greš?', en: 'Where are you going?', words: ['kam', 'gres'] }),
+  S({ id: 'kam_gres', sl: 'Kam greš?', en: 'Where are you going?', slAlts: ['Kam greste?'], words: ['kam', 'gres'] }),
   S({ id: 'grem_domov', sl: 'Grem domov.', en: 'I am going home.', enAlts: ["I'm going home.", 'I go home.'], words: ['grem', 'domov'] }),
   S({ id: 'grem_v_center', sl: 'Grem v center.', en: 'I am going to the centre.', enAlts: ["I'm going to the centre.", 'I am going to the center.', "I'm going to the center.", 'I go to the centre.'], words: ['grem', 'center'] }),
   S({ id: 'nika_gre_domov', sl: 'Nika gre domov.', en: 'Nika is going home.', enAlts: ['Nika goes home.'], words: ['gre', 'domov'] }),
-  S({ id: 'gremo_v_kino', sl: 'Gremo v kino?', en: 'Shall we go to the cinema?', enAlts: ['Shall we go to the movies?', 'Are we going to the cinema?'], words: ['gremo', 'kino'] }),
-  S({ id: 'koncert_v_petek', sl: 'Koncert je v petek.', en: 'The concert is on Friday.', words: ['koncert', 'petek'] }),
+  S({ id: 'gremo_v_kino', sl: 'Gremo v kino?', en: 'Shall we go to the cinema?', enAlts: ['Shall we go to the movies?', 'Are we going to the cinema?'], slAlts: ['Greva v kino?'], words: ['gremo', 'kino'] }),
+  S({ id: 'koncert_v_petek', sl: 'Koncert je v petek.', en: 'The concert is on Friday.', slAlts: ['V petek je koncert.'], words: ['koncert', 'petek'] }),
   S({ id: 'v_soboto_izlet', sl: 'V soboto gremo na izlet.', en: 'On Saturday we are going on a trip.', enAlts: ["On Saturday we're going on a trip.", 'We are going on a trip on Saturday.', 'On Saturday we go on a trip.'], words: ['sobota', 'izlet'] }),
   S({ id: 'greva_na_sprehod', sl: 'Greva na sprehod?', en: 'Shall we go for a walk?', enAlts: ['Shall the two of us go for a walk?', 'Are we going for a walk?'], words: ['greva', 'sprehod'] }),
   S({ id: 'midva_greva_v_kino', sl: 'Midva greva v kino.', slAlts: ['Greva v kino.'], en: 'The two of us are going to the cinema.', enAlts: ['We are going to the cinema.', "We're going to the cinema.", 'We two are going to the cinema.'], words: ['midva', 'greva', 'kino'] }),
-  S({ id: 'imas_cas_jutri', sl: 'Imaš čas jutri?', en: 'Do you have time tomorrow?', enAlts: ['Are you free tomorrow?'], words: ['imas_cas', 'jutri'] }),
-  S({ id: 'lahko_jutri', sl: 'Lahko jutri.', en: 'I can tomorrow.', enAlts: ['Tomorrow works.', 'Tomorrow is fine.'], words: ['lahko', 'jutri'] }),
+  S({ id: 'imas_cas_jutri', sl: 'Imaš čas jutri?', en: 'Do you have time tomorrow?', enAlts: ['Are you free tomorrow?'], slAlts: ['Imaš jutri čas?', 'Ali imaš čas jutri?', 'Ali imaš jutri čas?'], words: ['imas_cas', 'jutri'] }),
+  S({ id: 'lahko_jutri', sl: 'Lahko jutri.', en: 'I can tomorrow.', enAlts: ['Tomorrow works.', 'Tomorrow is fine.'], slAlts: ['Jutri lahko.'], words: ['lahko', 'jutri'] }),
   S({ id: 'ne_morem_izpit', sl: 'Ne morem, imam izpit.', en: "I can't, I have an exam.", enAlts: ['I cannot, I have an exam.'], words: ['ne_morem', 'imam', 'izpit'] }),
-  S({ id: 'lepo_vreme', sl: 'Danes je lepo vreme.', en: 'The weather is nice today.', enAlts: ['Today the weather is nice.', 'It is nice weather today.', 'The weather is beautiful today.'], words: ['danes', 'lepo', 'vreme'] }),
+  S({ id: 'lepo_vreme', sl: 'Danes je lepo vreme.', en: 'The weather is nice today.', enAlts: ['Today the weather is nice.', 'It is nice weather today.', 'The weather is beautiful today.'], slAlts: ['Vreme je danes lepo.', 'Danes je vreme lepo.'], words: ['danes', 'lepo', 'vreme'] }),
   S({ id: 'danes_dezuje', sl: 'Danes dežuje.', en: "It's raining today.", enAlts: ['It is raining today.', 'Today it is raining.'], words: ['danes', 'dezuje'] }),
 ];
 
@@ -64,7 +64,7 @@ export const tips = [
     id: 'dual-people',
     title: 'Just the two of us',
     body: [
-      'When exactly two people do something, Slovenian uses the dual. Verbs end in **-va** (we two) or **-sta** (you two, they two).',
+      'When exactly two people do something, Slovenian uses the dual. Verbs end in **-va** (we two) or **-ta** (you two, they two): dela**va**, dela**ta**. Going is a little different: gre**va**, gre**sta**.',
       'The words for "we two" and "you two" are **midva** and **vidva**. Two women say **medve** and **vedve**.',
     ],
     table: {
@@ -95,7 +95,7 @@ export const tips = [
     kind: 'info',
     title: 'Weekends around Maribor',
     body: [
-      '**Pohorje** starts at the edge of the city: forests and trails in summer, ski slopes in winter. Every year it hosts a women\'s World Cup ski race, the **Zlata lisica** (Golden Fox).',
+      '**Pohorje** starts at the edge of the city: forests and trails in summer, ski slopes in winter. It is the traditional home of a women\'s World Cup ski race, the **Zlata lisica** (Golden Fox). In years with little snow the race moves to Kranjska Gora.',
       '**Ptuj**, the oldest town in Slovenia, is only about half an hour away. People say **na Ptuj**, not v Ptuj, just like **na Bled** and **na Pohorje**.',
       'Ljubljana is about two hours away by train.',
     ],
@@ -243,8 +243,8 @@ export const podcasts = [
       sl('luka', 'Grem na Pohorje.', "I'm going to Pohorje."),
       ptf('Luka is going to Pohorje this weekend.', true),
       host('{Grem|I am going}. One small word for "I am going". Pohorje is the mountain right behind Maribor: forests and hiking trails, and in winter, ski slopes.'),
-      host('Every year it hosts a women\'s World Cup ski race called the {Zlata lisica|Golden Fox}.'),
-      q('What is "Zlata lisica"?', ['A ski race on Pohorje', 'A café on Lent', 'A kind of cake']),
+      host('It is the traditional home of a women\'s World Cup ski race called the {Zlata lisica|Golden Fox}.'),
+      q('What is "Zlata lisica"?', ['A ski race', 'A café on Lent', 'A kind of cake']),
       host('Not a fan of mountains? Then take a trip to Ptuj, the oldest town in Slovenia. It is only about half an hour from Maribor.'),
       sl('luka', 'Greva na Ptuj?', 'Shall we two go to Ptuj?'),
       host('{Greva|we two go}. Hear the -va? That is the dual again: just the two of us, Luka and me.'),

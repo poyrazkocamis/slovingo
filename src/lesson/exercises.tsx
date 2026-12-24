@@ -647,6 +647,7 @@ export function TilesEx({ ex, locked, verdict, onAnswer, mascot }: ExProps<'tile
   // "Use keyboard" (listening only, like Duolingo): type what you hear instead of tapping tiles
   const [keyboard, setKeyboard] = useState(false);
   const [typed, setTyped] = useState('');
+  const kbRef = useRef<HTMLTextAreaElement>(null);
   const byId = useMemo(() => Object.fromEntries(ex.tiles.map((t) => [t.id, t])), [ex.tiles]);
 
   const update = (next: string[]) => {
@@ -681,6 +682,7 @@ export function TilesEx({ ex, locked, verdict, onAnswer, mascot }: ExProps<'tile
       {keyboard ? (
         <>
           <textarea
+            ref={kbRef}
             className={s.input}
             value={typed}
             disabled={locked}
@@ -707,8 +709,9 @@ export function TilesEx({ ex, locked, verdict, onAnswer, mascot }: ExProps<'tile
                 onPointerDown={(e) => e.preventDefault()}
                 onClick={() => {
                   sfx.tap();
-                  setTyped(typed + c);
-                  onAnswer({ kind: 'text', value: typed + c });
+                  const v = insertAtCaret(kbRef.current, typed, c);
+                  setTyped(v);
+                  onAnswer({ kind: 'text', value: v });
                 }}
               >
                 {c}
@@ -726,6 +729,14 @@ export function TilesEx({ ex, locked, verdict, onAnswer, mascot }: ExProps<'tile
 /* ───────────── type ───────────── */
 
 const SPECIAL = ['č', 'š', 'ž'];
+
+/** Puts a letter where the cursor is (not always at the end), and leaves the cursor right after it. */
+function insertAtCaret(el: HTMLTextAreaElement | null, value: string, c: string): string {
+  const from = el?.selectionStart ?? value.length;
+  const to = el?.selectionEnd ?? from;
+  if (el) requestAnimationFrame(() => el.setSelectionRange(from + c.length, from + c.length));
+  return value.slice(0, from) + c + value.slice(to);
+}
 
 /** The answer box with the č/š/ž keys under it (shared by "type" and "type the number"). */
 function TypeBox({ locked, lang, onAnswer, short }: { locked: boolean; lang: 'sl' | 'en'; onAnswer: (a: Answer | null) => void; short?: boolean }) {
@@ -765,7 +776,7 @@ function TypeBox({ locked, lang, onAnswer, short }: { locked: boolean; lang: 'sl
               onPointerDown={(e) => e.preventDefault()}
               onClick={() => {
                 sfx.tap();
-                set(val + c);
+                set(insertAtCaret(ref.current, val, c));
                 ref.current?.focus({ preventScroll: true });
               }}
             >

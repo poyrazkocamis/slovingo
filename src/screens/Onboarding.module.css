@@ -76,6 +76,8 @@
 }
 .bubbleSide {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: #fff;
   border: 2px solid var(--line);
   border-radius: var(--r-lg);

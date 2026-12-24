@@ -75,6 +75,8 @@ describe('sync: merging and bookkeeping', () => {
     expect(hasProgress({ xpTotal: 0, lessons: { u1l1: {} } })).toBe(true);
   });
   it('after a sync the meta is clean and linked', () => {
+    // finished something while the upload was on its way: still to be sent
+    expect(afterUpload(meta({ dirty: true, localUpdatedAt: 700 }), U, 500, 500).dirty).toBe(true);
     expect(afterUpload(meta({ linkedTo: null, dirty: true, localUpdatedAt: 500 }), U, 900)).toEqual({ linkedTo: U, lastRemoteAt: 900, localUpdatedAt: 900, dirty: false });
     expect(afterDownload(meta({ dirty: true }), U, { data: {}, updatedAt: 777 })).toEqual({ linkedTo: U, lastRemoteAt: 777, localUpdatedAt: 777, dirty: false });
   });

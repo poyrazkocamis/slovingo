@@ -3,7 +3,7 @@
 Every Slovenian string used in the app. Tick the box when it is correct and natural, or write a correction.
 All items are currently `verified: false` in the source files (`src/content/*.ts`).
 
-Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8 podcast episodes · 2 phone calls · 1 adventures
+Generated 2026-12-24 · 278 words · 255 sentences · 51 tips · 18 stories · 8 podcast episodes · 2 phone calls · 1 adventures
 
 ## Vocabulary
 
@@ -187,7 +187,7 @@ Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8
 | [ ] | **majica** | T-shirt / t-shirt / shirt | f |  |
 | [ ] | **pulover** | sweater / jumper / pullover | m |  |
 | [ ] | **jakna** | jacket | f |  |
-| [ ] | **kapa** | hat / cap / beanie | f |  |
+| [ ] | **kapa** | hat / cap / beanie | f | A knitted hat or a cap. A hat with a brim is klobuk. |
 | [ ] | **rdeč** | red |  | rdeč / rdeča / rdeče |
 | [ ] | **moder** | blue |  | moder / modra / modro: the e drops out. |
 | [ ] | **črn** | black |  | črn / črna / črno |
@@ -304,45 +304,45 @@ Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8
 | [ ] | **Zelo dobro, hvala.** | Very good, thanks. |  |
 | [ ] | **Jaz sem Nika.**<br>also accepted: Sem Nika. | I am Nika. |  |
 | [ ] | **Ime mi je Luka.** | My name is Luka. |  |
-| [ ] | **Kako ti je ime?** | What is your name? |  |
-| [ ] | **Me veseli!** | Nice to meet you! |  |
+| [ ] | **Kako ti je ime?**<br>also accepted: Kako vam je ime? | What is your name? |  |
+| [ ] | **Me veseli!**<br>also accepted: Veseli me! | Nice to meet you! |  |
 | [ ] | **Sem študent.**<br>also accepted: Jaz sem študent. · Sem študentka. · Jaz sem študentka. | I am a student. |  |
 | [ ] | **Nika je študentka.** | Nika is a student. |  |
 | [ ] | **Ne razumem.** | I don't understand. |  |
-| [ ] | **Počasi, prosim.** | Slowly, please. |  |
-| [ ] | **Govoriš angleško?**<br>also accepted: Govorite angleško? | Do you speak English? |  |
-| [ ] | **Ja, malo.** | Yes, a little. |  |
-| [ ] | **Oprostite, ne razumem.** | Excuse me, I don't understand. |  |
-| [ ] | **Kruh, prosim.** | Bread, please. |  |
+| [ ] | **Počasi, prosim.**<br>also accepted: Prosim, počasi. | Slowly, please. |  |
+| [ ] | **Govoriš angleško?**<br>also accepted: Govorite angleško? · Ali govoriš angleško? · Ali govorite angleško? | Do you speak English? |  |
+| [ ] | **Ja, malo.**<br>also accepted: Da, malo. | Yes, a little. |  |
+| [ ] | **Oprostite, ne razumem.**<br>also accepted: Oprosti, ne razumem. | Excuse me, I don't understand. |  |
+| [ ] | **Kruh, prosim.**<br>also accepted: Prosim kruh. | Bread, please. |  |
 | [ ] | **Čaj, prosim.** | Tea, please. |  |
 | [ ] | **Vodo, prosim.** | Water, please. | voda → vodo when ordering |
-| [ ] | **Eno kavo, prosim.** | One coffee, please. | kava → kavo when ordering (accusative) |
+| [ ] | **Eno kavo, prosim.**<br>also accepted: Prosim eno kavo. | One coffee, please. | kava → kavo when ordering (accusative) |
 | [ ] | **En rogljič, prosim.** | One croissant, please. |  |
 | [ ] | **Dva rogljiča, prosim.** | Two croissants, please. | Dual form |
 | [ ] | **Kavo z mlekom, prosim.** | Coffee with milk, please. |  |
 | [ ] | **Še kaj?** | Anything else? |  |
 | [ ] | **To je vse, hvala.** | That's all, thanks. |  |
 | [ ] | **Izvolite.** | Here you go. |  |
-| [ ] | **Koliko stane?** | How much does it cost? |  |
+| [ ] | **Koliko stane?**<br>also accepted: Koliko to stane? | How much does it cost? |  |
 | [ ] | **Koliko stane kava?** | How much is the coffee? |  |
-| [ ] | **Stane en evro.** | It costs one euro. |  |
-| [ ] | **Stane dva evra.** | It costs two euros. | Dual form |
-| [ ] | **Stane pet evrov.** | It costs five euros. |  |
-| [ ] | **Lahko plačam s kartico?** | Can I pay by card? |  |
-| [ ] | **Ja, seveda.** | Yes, of course. |  |
+| [ ] | **Stane en evro.**<br>also accepted: To stane en evro. | It costs one euro. |  |
+| [ ] | **Stane dva evra.**<br>also accepted: To stane dva evra. | It costs two euros. | Dual form |
+| [ ] | **Stane pet evrov.**<br>also accepted: To stane pet evrov. | It costs five euros. |  |
+| [ ] | **Lahko plačam s kartico?**<br>also accepted: Ali lahko plačam s kartico? | Can I pay by card? |  |
+| [ ] | **Ja, seveda.**<br>also accepted: Da, seveda. | Yes, of course. |  |
 | [ ] | **Dober tek!** | Enjoy your meal! |  |
 | [ ] | **Burek je dober.** | The burek is good. |  |
 | [ ] | **Kava je dobra.** | The coffee is good. |  |
 | [ ] | **Kje je postaja?** | Where is the stop? |  |
 | [ ] | **Kje je univerza?** | Where is the university? |  |
-| [ ] | **Postaja je tukaj.** | The stop is here. |  |
+| [ ] | **Postaja je tukaj.**<br>also accepted: Tukaj je postaja. · Postaja je tu. | The stop is here. |  |
 | [ ] | **Univerza je tam.** | The university is there. |  |
 | [ ] | **Naravnost, potem levo.** | Straight ahead, then left. |  |
 | [ ] | **Desno, potem naravnost.** | Right, then straight ahead. |  |
-| [ ] | **Eno vozovnico, prosim.** | One ticket, please. | vozovnica → vozovnico when ordering |
+| [ ] | **Eno vozovnico, prosim.**<br>also accepted: Prosim eno vozovnico. | One ticket, please. | vozovnica → vozovnico when ordering |
 | [ ] | **Koliko stane vozovnica?** | How much is a ticket? |  |
 | [ ] | **Ali gre ta avtobus v center?**<br>also accepted: Gre ta avtobus v center? | Does this bus go to the centre? |  |
-| [ ] | **Ja, gre.** | Yes, it does. |  |
+| [ ] | **Ja, gre.**<br>also accepted: Da, gre. | Yes, it does. |  |
 | [ ] | **Avtobus številka šest.** | Bus number six. |  |
 | [ ] | **To je moja soba.** | This is my room. |  |
 | [ ] | **Imam ključ.** | I have the key. |  |
@@ -356,55 +356,55 @@ Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8
 | [ ] | **Eno jabolko, prosim.** | One apple, please. |  |
 | [ ] | **Dve jabolki, prosim.** | Two apples, please. | Dual form |
 | [ ] | **Koliko stane sir?** | How much is the cheese? |  |
-| [ ] | **Imate banane?**<br>also accepted: Imaš banane? | Do you have bananas? |  |
+| [ ] | **Imate banane?**<br>also accepted: Imaš banane? · Ali imate banane? · Ali imaš banane? | Do you have bananas? |  |
 | [ ] | **To je drago.** | That is expensive. |  |
 | [ ] | **To je poceni.** | That is cheap. |  |
 | [ ] | **Kje je knjižnica?** | Where is the library? |  |
 | [ ] | **Ne vem.** | I don't know. |  |
 | [ ] | **Imam vprašanje.** | I have a question. |  |
-| [ ] | **Govorite angleško?**<br>also accepted: Govoriš angleško? | Do you speak English? | Formal |
+| [ ] | **Govorite angleško?**<br>also accepted: Govoriš angleško? · Ali govorite angleško? · Ali govoriš angleško? | Do you speak English? | Formal |
 | [ ] | **Profesor je tukaj.** | The professor is here. |  |
 | [ ] | **Mleko je dobro.** | The milk is good. |  |
 | [ ] | **Od kod ste?**<br>also accepted: Od kod si? | Where are you from? | Formal |
 | [ ] | **Od kod si?**<br>also accepted: Od kod ste? | Where are you from? |  |
 | [ ] | **Sem iz Ljubljane.** | I am from Ljubljana. |  |
 | [ ] | **Živim v Mariboru.** | I live in Maribor. |  |
-| [ ] | **Kje živiš?** | Where do you live? |  |
+| [ ] | **Kje živiš?**<br>also accepted: Kje živite? | Where do you live? |  |
 | [ ] | **Marta je moja soseda.** | Marta is my neighbour. |  |
 | [ ] | **Luka je moj prijatelj.** | Luka is my friend. |  |
-| [ ] | **Gremo na kavo?** | Shall we go for a coffee? |  |
-| [ ] | **Danes je lepo.** | It is nice today. |  |
-| [ ] | **Jutri gremo na Pohorje.** | Tomorrow we are going to Pohorje. |  |
+| [ ] | **Gremo na kavo?**<br>also accepted: Greva na kavo? | Shall we go for a coffee? |  |
+| [ ] | **Danes je lepo.**<br>also accepted: Lepo je danes. | It is nice today. |  |
+| [ ] | **Jutri gremo na Pohorje.**<br>also accepted: Jutri greva na Pohorje. | Tomorrow we are going to Pohorje. |  |
 | [ ] | **Lep vikend!** | Have a nice weekend! |  |
 | [ ] | **Sem iz Slovenije.** | I am from Slovenia. |  |
 | [ ] | **Nika je iz Slovenije.** | Nika is from Slovenia. |  |
 | [ ] | **Sem iz Avstrije.** | I am from Austria. |  |
-| [ ] | **Ali si iz Italije?** | Are you from Italy? |  |
+| [ ] | **Ali si iz Italije?**<br>also accepted: Si iz Italije? · Ste iz Italije? · Ali ste iz Italije? | Are you from Italy? |  |
 | [ ] | **Ne, sem iz Nemčije.** | No, I am from Germany. |  |
 | [ ] | **Maribor je v Sloveniji.** | Maribor is in Slovenia. |  |
 | [ ] | **Sem iz Španije.** | I am from Spain. |  |
-| [ ] | **Ali ste iz Francije?** | Are you from France? | Polite (vi). |
+| [ ] | **Ali ste iz Francije?**<br>also accepted: Ste iz Francije? · Si iz Francije? · Ali si iz Francije? | Are you from France? | Polite (vi). |
 | [ ] | **Sem iz Turčije.** | I am from Turkey. |  |
 | [ ] | **Ana je iz Hrvaške.** | Ana is from Croatia. |  |
 | [ ] | **Govorim angleško.** | I speak English. |  |
 | [ ] | **Govorim malo slovensko.** | I speak a little Slovenian. |  |
 | [ ] | **Nika govori nemško.** | Nika speaks German. |  |
 | [ ] | **Ne govorim nemško.** | I don't speak German. |  |
-| [ ] | **Govoriš slovensko?** | Do you speak Slovenian? |  |
+| [ ] | **Govoriš slovensko?**<br>also accepted: Ali govoriš slovensko? · Govorite slovensko? · Ali govorite slovensko? | Do you speak Slovenian? |  |
 | [ ] | **Nika je moja prijateljica.** | Nika is my friend. |  |
 | [ ] | **On je iz Avstrije.** | He is from Austria. |  |
 | [ ] | **Ona je iz Španije.** | She is from Spain. |  |
-| [ ] | **Tudi jaz sem študent.**<br>also accepted: Tudi jaz sem študentka. | I am a student too. |  |
-| [ ] | **Tudi ona govori angleško.** | She speaks English too. |  |
+| [ ] | **Tudi jaz sem študent.**<br>also accepted: Tudi jaz sem študentka. · Jaz sem tudi študent. · Jaz sem tudi študentka. | I am a student too. |  |
+| [ ] | **Tudi ona govori angleško.**<br>also accepted: Ona govori tudi angleško. | She speaks English too. |  |
 | [ ] | **Maribor je lepo mesto.** | Maribor is a beautiful city. |  |
 | [ ] | **To je moje mesto.** | This is my city. |  |
 | [ ] | **Kje je tvoja soba?** | Where is your room? |  |
 | [ ] | **Kje je tvoj ključ?** | Where is your key? |  |
-| [ ] | **Ali je Luka tvoj prijatelj?** | Is Luka your friend? |  |
-| [ ] | **Rad imam kavo.**<br>also accepted: Rada imam kavo. | I like coffee. |  |
-| [ ] | **Rada imam čokolado.**<br>also accepted: Rad imam čokolado. | I like chocolate. |  |
+| [ ] | **Ali je Luka tvoj prijatelj?**<br>also accepted: Je Luka tvoj prijatelj? | Is Luka your friend? |  |
+| [ ] | **Rad imam kavo.**<br>also accepted: Rada imam kavo. · Imam rad kavo. · Imam rada kavo. | I like coffee. |  |
+| [ ] | **Rada imam čokolado.**<br>also accepted: Rad imam čokolado. · Imam rada čokolado. · Imam rad čokolado. | I like chocolate. |  |
 | [ ] | **Nika ima rada sladoled.** | Nika likes ice cream. |  |
-| [ ] | **Rad imam pico.**<br>also accepted: Rada imam pico. | I like pizza. |  |
+| [ ] | **Rad imam pico.**<br>also accepted: Rada imam pico. · Imam rad pico. · Imam rada pico. | I like pizza. |  |
 | [ ] | **Ali imaš rad sladoled?**<br>also accepted: Ali imaš rada sladoled? · Imaš rad sladoled? · Imaš rada sladoled? | Do you like ice cream? |  |
 | [ ] | **Eno pivo, prosim.** | One beer, please. |  |
 | [ ] | **Kozarec vode, prosim.** | A glass of water, please. |  |
@@ -412,7 +412,7 @@ Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8
 | [ ] | **Vino je dobro.** | The wine is good. |  |
 | [ ] | **Pivo ali vino?** | Beer or wine? | Here ali means "or". |
 | [ ] | **Kaj želite?** | What would you like? |  |
-| [ ] | **Želim kavo z mlekom.** | I would like a coffee with milk. |  |
+| [ ] | **Želim kavo z mlekom.**<br>also accepted: Rad bi kavo z mlekom. · Rada bi kavo z mlekom. | I would like a coffee with milk. |  |
 | [ ] | **Kavo brez sladkorja, prosim.** | Coffee without sugar, please. |  |
 | [ ] | **Čaj brez sladkorja.** | Tea without sugar. |  |
 | [ ] | **Kaj delaš?** | What are you doing? |  |
@@ -420,18 +420,18 @@ Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8
 | [ ] | **Gledam film.** | I am watching a film. |  |
 | [ ] | **Rad poslušam glasbo.**<br>also accepted: Rada poslušam glasbo. | I like listening to music. |  |
 | [ ] | **Luka gleda film.** | Luka is watching a film. |  |
-| [ ] | **Stane dvanajst evrov.** | It costs twelve euros. |  |
-| [ ] | **Stane petnajst evrov.** | It costs fifteen euros. |  |
+| [ ] | **Stane dvanajst evrov.**<br>also accepted: To stane dvanajst evrov. | It costs twelve euros. |  |
+| [ ] | **Stane petnajst evrov.**<br>also accepted: To stane petnajst evrov. | It costs fifteen euros. |  |
 | [ ] | **Avtobus številka enajst.** | Bus number eleven. |  |
-| [ ] | **Imam dvajset let.** | I am twenty years old. |  |
+| [ ] | **Imam dvajset let.**<br>also accepted: Star sem dvajset let. · Stara sem dvajset let. | I am twenty years old. |  |
 | [ ] | **Koliko je ura?** | What time is it? |  |
 | [ ] | **Ura je deset.** | It is ten o'clock. |  |
 | [ ] | **Zdaj je ura pet.** | It is five o'clock now. |  |
 | [ ] | **Ura je že osem.** | It is already eight o'clock. |  |
 | [ ] | **Kdaj gre avtobus?** | When does the bus go? |  |
 | [ ] | **Ob osmih.** | At eight. |  |
-| [ ] | **Avtobus gre ob desetih.** | The bus goes at ten. |  |
-| [ ] | **Ali je odprto?** | Is it open? |  |
+| [ ] | **Avtobus gre ob desetih.**<br>also accepted: Ob desetih gre avtobus. | The bus goes at ten. |  |
+| [ ] | **Ali je odprto?**<br>also accepted: Je odprto? | Is it open? |  |
 | [ ] | **Danes je zaprto.** | It is closed today. |  |
 | [ ] | **Danes je ponedeljek.** | Today is Monday. |  |
 | [ ] | **Jutri je torek.** | Tomorrow is Tuesday. |  |
@@ -439,11 +439,11 @@ Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8
 | [ ] | **V četrtek je zaprto.** | On Thursday it is closed. |  |
 | [ ] | **Danes je petek.** | Today is Friday. |  |
 | [ ] | **V soboto gremo na Pohorje.** | On Saturday we are going to Pohorje. |  |
-| [ ] | **V nedeljo je zaprto.** | On Sunday it is closed. |  |
+| [ ] | **V nedeljo je zaprto.**<br>also accepted: Zaprto je v nedeljo. | On Sunday it is closed. |  |
 | [ ] | **Ta teden sem v Mariboru.** | This week I am in Maribor. |  |
 | [ ] | **To je moja jakna.** | This is my jacket. |  |
 | [ ] | **Kje je moj pulover?** | Where is my sweater? |  |
-| [ ] | **Imate kape?** | Do you have hats? |  |
+| [ ] | **Imate kape?**<br>also accepted: Ali imate kape? · Imaš kape? | Do you have hats? |  |
 | [ ] | **Majica stane deset evrov.** | The T-shirt costs ten euros. |  |
 | [ ] | **Jakna je črna.** | The jacket is black. |  |
 | [ ] | **Pulover je moder.** | The sweater is blue. |  |
@@ -455,38 +455,38 @@ Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8
 | [ ] | **To je nova jakna.** | This is a new jacket. |  |
 | [ ] | **Moja jakna je stara.** | My jacket is old. |  |
 | [ ] | **Maribor je staro mesto.** | Maribor is an old city. |  |
-| [ ] | **Stane trideset evrov.** | It costs thirty euros. |  |
+| [ ] | **Stane trideset evrov.**<br>also accepted: To stane trideset evrov. | It costs thirty euros. |  |
 | [ ] | **Pulover stane petdeset evrov.** | The sweater costs fifty euros. |  |
 | [ ] | **Jakna stane sto evrov.** | The jacket costs a hundred euros. |  |
 | [ ] | **To je predrago.** | That is too expensive. |  |
-| [ ] | **Boli me glava.** | My head hurts. |  |
-| [ ] | **Boli me grlo.** | My throat hurts. |  |
-| [ ] | **Boli me trebuh.** | My stomach hurts. |  |
+| [ ] | **Boli me glava.**<br>also accepted: Glava me boli. | My head hurts. |  |
+| [ ] | **Boli me grlo.**<br>also accepted: Grlo me boli. | My throat hurts. |  |
+| [ ] | **Boli me trebuh.**<br>also accepted: Trebuh me boli. | My stomach hurts. |  |
 | [ ] | **Kaj vas boli?** | What hurts? | Polite (vi). To a friend: Kaj te boli? |
 | [ ] | **Sem bolan.**<br>also accepted: Sem bolna. | I am sick. |  |
 | [ ] | **Nika je bolna.** | Nika is sick. |  |
 | [ ] | **Imam vročino.** | I have a fever. |  |
 | [ ] | **Potrebujem zdravnika.** | I need a doctor. |  |
-| [ ] | **Imate kaj za glavobol?** | Do you have something for a headache? |  |
-| [ ] | **Imate kaj za grlo?** | Do you have something for the throat? |  |
-| [ ] | **Eno tableto trikrat na dan.** | One tablet three times a day. |  |
-| [ ] | **Pijte veliko vode.** | Drink a lot of water. |  |
-| [ ] | **Počivajte doma.** | Rest at home. |  |
-| [ ] | **Pridite jutri.** | Come tomorrow. |  |
-| [ ] | **Pijte čaj.** | Drink tea. |  |
-| [ ] | **Kam greš?** | Where are you going? |  |
+| [ ] | **Imate kaj za glavobol?**<br>also accepted: Ali imate kaj za glavobol? · Imaš kaj za glavobol? · Imate kaj proti glavobolu? | Do you have something for a headache? |  |
+| [ ] | **Imate kaj za grlo?**<br>also accepted: Ali imate kaj za grlo? · Imaš kaj za grlo? | Do you have something for the throat? |  |
+| [ ] | **Eno tableto trikrat na dan.**<br>also accepted: Trikrat na dan eno tableto. | One tablet three times a day. |  |
+| [ ] | **Pijte veliko vode.**<br>also accepted: Pij veliko vode. | Drink a lot of water. |  |
+| [ ] | **Počivajte doma.**<br>also accepted: Počivaj doma. | Rest at home. |  |
+| [ ] | **Pridite jutri.**<br>also accepted: Pridi jutri. | Come tomorrow. |  |
+| [ ] | **Pijte čaj.**<br>also accepted: Pij čaj. | Drink tea. |  |
+| [ ] | **Kam greš?**<br>also accepted: Kam greste? | Where are you going? |  |
 | [ ] | **Grem domov.** | I am going home. |  |
 | [ ] | **Grem v center.** | I am going to the centre. |  |
 | [ ] | **Nika gre domov.** | Nika is going home. |  |
-| [ ] | **Gremo v kino?** | Shall we go to the cinema? |  |
-| [ ] | **Koncert je v petek.** | The concert is on Friday. |  |
+| [ ] | **Gremo v kino?**<br>also accepted: Greva v kino? | Shall we go to the cinema? |  |
+| [ ] | **Koncert je v petek.**<br>also accepted: V petek je koncert. | The concert is on Friday. |  |
 | [ ] | **V soboto gremo na izlet.** | On Saturday we are going on a trip. |  |
 | [ ] | **Greva na sprehod?** | Shall we go for a walk? |  |
 | [ ] | **Midva greva v kino.**<br>also accepted: Greva v kino. | The two of us are going to the cinema. |  |
-| [ ] | **Imaš čas jutri?** | Do you have time tomorrow? |  |
-| [ ] | **Lahko jutri.** | I can tomorrow. |  |
+| [ ] | **Imaš čas jutri?**<br>also accepted: Imaš jutri čas? · Ali imaš čas jutri? · Ali imaš jutri čas? | Do you have time tomorrow? |  |
+| [ ] | **Lahko jutri.**<br>also accepted: Jutri lahko. | I can tomorrow. |  |
 | [ ] | **Ne morem, imam izpit.** | I can't, I have an exam. |  |
-| [ ] | **Danes je lepo vreme.** | The weather is nice today. |  |
+| [ ] | **Danes je lepo vreme.**<br>also accepted: Vreme je danes lepo. · Danes je vreme lepo. | The weather is nice today. |  |
 | [ ] | **Danes dežuje.** | It's raining today. |  |
 | [ ] | **To je moja družina.** | This is my family. |  |
 | [ ] | **To je moja mama.** | This is my mum. |  |
@@ -497,35 +497,35 @@ Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8
 | [ ] | **Moja babica živi v Ljubljani.** | My grandma lives in Ljubljana. |  |
 | [ ] | **Dedek je zelo star.** | Grandpa is very old. |  |
 | [ ] | **Moji starši so doma.** | My parents are at home. |  |
-| [ ] | **Koliko si star?**<br>also accepted: Koliko si stara? | How old are you? |  |
+| [ ] | **Koliko si star?**<br>also accepted: Koliko si stara? · Koliko let imaš? | How old are you? |  |
 | [ ] | **Star sem dvajset let.**<br>also accepted: Stara sem dvajset let. · Imam dvajset let. | I am twenty years old. |  |
-| [ ] | **Danes imam rojstni dan.** | Today is my birthday. |  |
+| [ ] | **Danes imam rojstni dan.**<br>also accepted: Danes je moj rojstni dan. | Today is my birthday. |  |
 | [ ] | **Vse najboljše!** | Happy birthday! |  |
 | [ ] | **To je njegova sestra.** | This is his sister. |  |
 | [ ] | **Njen brat živi v Ljubljani.** | Her brother lives in Ljubljana. |  |
 | [ ] | **To je naš profesor.** | This is our professor. |  |
-| [ ] | **Kje je vaša družina?** | Where is your family? |  |
+| [ ] | **Kje je vaša družina?**<br>also accepted: Kje je tvoja družina? | Where is your family? |  |
 | [ ] | **Vstanem ob sedmih.** | I get up at seven. |  |
 | [ ] | **Zajtrkujem v pekarni.** | I have breakfast at the bakery. |  |
 | [ ] | **V nedeljo spim do devetih.** | On Sunday I sleep until nine. |  |
 | [ ] | **Delam v knjižnici.** | I work in the library. |  |
-| [ ] | **Učim se slovensko.** | I am learning Slovenian. |  |
-| [ ] | **Zvečer se učim.** | In the evening I study. |  |
-| [ ] | **Zjutraj grem v pekarno.** | In the morning I go to the bakery. |  |
+| [ ] | **Učim se slovensko.**<br>also accepted: Učim se slovenščino. · Učim se slovenščine. | I am learning Slovenian. |  |
+| [ ] | **Zvečer se učim.**<br>also accepted: Učim se zvečer. | In the evening I study. |  |
+| [ ] | **Zjutraj grem v pekarno.**<br>also accepted: V pekarno grem zjutraj. · Grem zjutraj v pekarno. | In the morning I go to the bakery. |  |
 | [ ] | **Popoldne grem na sprehod.** | In the afternoon I go for a walk. |  |
-| [ ] | **Vsak dan pijem kavo.** | I drink coffee every day. |  |
-| [ ] | **Včasih grem v kino.** | Sometimes I go to the cinema. |  |
+| [ ] | **Vsak dan pijem kavo.**<br>also accepted: Kavo pijem vsak dan. · Pijem kavo vsak dan. | I drink coffee every day. |  |
+| [ ] | **Včasih grem v kino.**<br>also accepted: V kino grem včasih. · Grem včasih v kino. | Sometimes I go to the cinema. |  |
 | [ ] | **Nikoli ne pijem piva.** | I never drink beer. |  |
 | [ ] | **Vedno vstanem ob sedmih.** | I always get up at seven. |  |
 | [ ] | **Zajtrk je v kuhinji.** | Breakfast is in the kitchen. |  |
-| [ ] | **Kosilo je ob dveh.** | Lunch is at two. |  |
+| [ ] | **Kosilo je ob dveh.**<br>also accepted: Ob dveh je kosilo. | Lunch is at two. |  |
 | [ ] | **Večerja je ob sedmih.** | Dinner is at seven. |  |
 | [ ] | **Ob desetih je malica.** | At ten there is a snack break. |  |
-| [ ] | **Včeraj sem bil doma.**<br>also accepted: Včeraj sem bila doma. | I was at home yesterday. |  |
+| [ ] | **Včeraj sem bil doma.**<br>also accepted: Včeraj sem bila doma. · Bil sem doma včeraj. · Bila sem doma včeraj. | I was at home yesterday. |  |
 | [ ] | **Kje si bila včeraj?**<br>also accepted: Kje si bil včeraj? | Where were you yesterday? |  |
 | [ ] | **Bil sem v kinu.**<br>also accepted: Bila sem v kinu. | I was at the cinema. |  |
 | [ ] | **Bila sem na univerzi.**<br>also accepted: Bil sem na univerzi. | I was at the university. |  |
-| [ ] | **Včeraj je bilo lepo.** | It was nice yesterday. |  |
+| [ ] | **Včeraj je bilo lepo.**<br>also accepted: Lepo je bilo včeraj. | It was nice yesterday. |  |
 | [ ] | **Kaj si delal včeraj?**<br>also accepted: Kaj si delala včeraj? · Kaj si včeraj delal? · Kaj si včeraj delala? | What did you do yesterday? |  |
 | [ ] | **Gledala sem film.**<br>also accepted: Gledal sem film. | I watched a film. |  |
 | [ ] | **Poslušal sem glasbo.**<br>also accepted: Poslušala sem glasbo. | I listened to music. |  |
@@ -538,11 +538,11 @@ Generated 2026-12-08 · 278 words · 255 sentences · 51 tips · 18 stories · 8
 | [ ] | **Šli smo na kavo.**<br>also accepted: Šle smo na kavo. | We went for a coffee. |  |
 | [ ] | **Za zajtrk sem jedel burek.**<br>also accepted: Za zajtrk sem jedla burek. | I had a burek for breakfast. |  |
 | [ ] | **Pila sem kavo.**<br>also accepted: Pil sem kavo. | I drank coffee. |  |
-| [ ] | **Kaj si jedel?**<br>also accepted: Kaj si jedla? | What did you eat? |  |
-| [ ] | **V pekarni sem kupila kruh.**<br>also accepted: V pekarni sem kupil kruh. | I bought bread at the bakery. |  |
+| [ ] | **Kaj si jedel?**<br>also accepted: Kaj si jedla? · Kaj ste jedli? | What did you eat? |  |
+| [ ] | **V pekarni sem kupila kruh.**<br>also accepted: V pekarni sem kupil kruh. · Kruh sem kupila v pekarni. · Kruh sem kupil v pekarni. · Kupila sem kruh v pekarni. · Kupil sem kruh v pekarni. | I bought bread at the bakery. |  |
 | [ ] | **Kako je bilo?** | How was it? |  |
-| [ ] | **Bilo je super!** | It was great! |  |
-| [ ] | **Bilo je zelo zabavno.** | It was a lot of fun. |  |
+| [ ] | **Bilo je super!**<br>also accepted: Super je bilo! | It was great! |  |
+| [ ] | **Bilo je zelo zabavno.**<br>also accepted: Zelo zabavno je bilo. | It was a lot of fun. |  |
 | [ ] | **Bilo je dolgočasno.** | It was boring. |  |
 | [ ] | **Film je bil dober.** | The film was good. |  |
 | [ ] | **Kava je bila dobra.** | The coffee was good. |  |
@@ -839,7 +839,7 @@ Lessons also generate these automatically from the sentences above: one word is 
 
 A digit or a price is shown ("7", "5 €") and the learner writes it out. Digits accept the number words above; these extra answers and price phrases are generated by `src/content/numbers.ts` (3 and 4 are never prices, since "evre" is not taught yet):
 
-- [ ] also accepted for 1 and 2: **ena** / **en**; **dva** / **dve**
+- [ ] also accepted for 1 and 2: **ena** / **en** / **eno**; **dva** / **dve**
 - [ ] prices: 1 € = **en evro**, 2 € = **dva evra**, 5 € = **pet evrov**, 6 € = **šest evrov**, 7 € = **sedem evrov**, 8 € = **osem evrov**, 9 € = **devet evrov**, 10 € = **deset evrov**, 11 € = **enajst evrov**, 12 € = **dvanajst evrov**, 15 € = **petnajst evrov**, 20 € = **dvajset evrov**, 30 € = **trideset evrov**, 50 € = **petdeset evrov**, 100 € = **sto evrov**
 
 ## Sentence builder patterns (Practice)
@@ -1417,8 +1417,8 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 ## Grammar tips
 
 ### Five letters to know (`sounds`)
-> Slovenian is read exactly as it is written. Every letter always makes the same sound.
-> These five are the only surprises. Tap an example to hear it.
+> Slovenian is read almost exactly as it is written.
+> These five look different from English. Tap an example to hear it.
 
 | Letter | Sounds like | Example |
 |---|---|---|
@@ -1432,6 +1432,7 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 - [ ] **čaj**: tea
 - [ ] **živjo**: hi
 - [ ] **center**: city centre
+- [ ] note: One more habit: v and l at the end of a word usually sound like a w: nov, bil.
 
 ### Hello, any time of day (`greetings`)
 > Slovenians greet by the clock. Dober dan works all day and is always polite.
@@ -1553,7 +1554,7 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 - [ ] **Stane en evro.**: It costs one euro.
 - [ ] **Stane dva evra.**: It costs two euros. _(dual)_
 - [ ] **Stane pet evrov.**: It costs five euros.
-- [ ] note: Prices are the easy way in: you will hear "dva evra" and "pet evrov" at every till.
+- [ ] note: Prices are the easy way in: you will hear "dva evra" and "pet evrov" at every till. After stane, 3 and 4 are tri evre and štiri evre.
 
 ### Good to know: At the pekarna (`info-pekarna`)
 > A pekarna is a bakery, and in Slovenia it's also a quick breakfast stop. Burek, a flaky pastry with cheese or meat, is a classic at any hour.
@@ -1646,7 +1647,7 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 - [ ] table checked
 - [ ] **Sem iz Slovenije.**: I am from Slovenia.
 - [ ] **Ali si iz Italije?**: Are you from Italy?
-- [ ] note: Being in a country changes the ending once more: Maribor je v Sloveniji (Maribor is in Slovenia).
+- [ ] note: Being in a country changes the ending once more: Maribor je v Sloveniji (Maribor is in Slovenia). Croatia is an exception and takes na: na Hrvaškem.
 
 ### I speak, you speak: govoriti (`govoriti`)
 > The ending of the verb tells you who is speaking, so jaz and ti are usually left out.
@@ -1746,7 +1747,7 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 - [ ] **Gremo na kavo?**: Shall we go for a coffee?
 
 ### From eleven to a hundred (`numbers-20`)
-> Eleven to nineteen add -najst to the small number: pet → petnajst. Tens add -deset: pet → petdeset.
+> Eleven to nineteen add -najst to the small number: pet → petnajst. Tens from 30 up add -deset: pet → petdeset.
 > Numbers like 21 are said backwards, "one-and-twenty": enaindvajset.
 > From five up, things take the "many" ending you know from prices: pet evrov, dvajset let.
 
@@ -1768,7 +1769,7 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 
 ### What time is it? (`time`)
 > Ask Koliko je ura? and answer with Ura je and the number: Ura je pet.
-> To say at a time, use ob and give the number the ending -ih. Learn these as chunks.
+> To say at a time, use ob and give the number the ending -ih (only dveh and treh have -eh). Learn these as chunks.
 
 | It is... | At... |
 |---|---|
@@ -1844,7 +1845,7 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 
 
 ### It hurts: boli me (`boli-me`)
-> Slovenian says "the head hurts me": Boli me glava. The body part comes last and doesn't change.
+> Slovenian says "the head hurts me": Boli me glava. The body part often comes last and doesn't change.
 > To say you are sick: Sem bolan (a man) or Sem bolna (a woman).
 
 | Slovenian | English |
@@ -1857,7 +1858,7 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 - [ ] table checked
 - [ ] **Boli me glava.**: My head hurts.
 - [ ] **Imam vročino.**: I have a fever.
-- [ ] note: Two or more body parts? The verb becomes bolijo: Bolijo me noge.
+- [ ] note: For legs, eyes or ears, the verb becomes bolijo: Bolijo me noge. Things that come in pairs normally take the plural, not the dual.
 
 ### Do this, please: instructions (`imperative`)
 > Doctors and pharmacists will use the polite vi form when they tell you what to do. It ends in -te.
@@ -1896,7 +1897,7 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 - [ ] **Gremo v kino?**: Shall we go to the cinema?
 
 ### Just the two of us (`dual-people`)
-> When exactly two people do something, Slovenian uses the dual. Verbs end in -va (we two) or -sta (you two, they two).
+> When exactly two people do something, Slovenian uses the dual. Verbs end in -va (we two) or -ta (you two, they two): delava, delata. Going is a little different: greva, gresta.
 > The words for "we two" and "you two" are midva and vidva. Two women say medve and vedve.
 
 |  | two | more |
@@ -1918,7 +1919,7 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 - [ ] **Ne morem, imam izpit.**: I can't, I have an exam.
 
 ### Good to know: Weekends around Maribor (`info-weekend`)
-> Pohorje starts at the edge of the city: forests and trails in summer, ski slopes in winter. Every year it hosts a women's World Cup ski race, the Zlata lisica (Golden Fox).
+> Pohorje starts at the edge of the city: forests and trails in summer, ski slopes in winter. It is the traditional home of a women's World Cup ski race, the Zlata lisica (Golden Fox). In years with little snow the race moves to Kranjska Gora.
 > Ptuj, the oldest town in Slovenia, is only about half an hour away. People say na Ptuj, not v Ptuj, just like na Bled and na Pohorje.
 > Ljubljana is about two hours away by train.
 
@@ -1981,11 +1982,11 @@ Free-roam scenes: Alex taps people and things in an illustrated place and chats 
 - [ ] **V nedeljo spim do devetih.**: On Sunday I sleep until nine.
 
 ### Learning: učim se (`reflexive`)
-> Some verbs come with a little se. It always takes second place in the sentence, wherever the verb is.
+> Some verbs come with a little se. It comes right after the first part of the sentence, wherever the verb is.
 
-- [ ] **Učim se slovensko.**: I am learning Slovenian. _(se is 2nd)_
-- [ ] **Zvečer se učim.**: In the evening I study. _(se is 2nd)_
-- [ ] note: Count the words: Zvečer (1) se (2) učim (3). The same rule moves sem around: Zvečer sem doma.
+- [ ] **Učim se slovensko.**: I am learning Slovenian. _(after učim)_
+- [ ] **Zvečer se učim.**: In the evening I study. _(after zvečer)_
+- [ ] note: The first part can be more than one word: Vsak dan se učim. The same rule moves sem around: Zvečer sem doma.
 
 ### Always, sometimes, never (`frequency`)
 > Nikoli (never) needs ne in front of the verb: Nikoli ne pijem piva. Two negatives are normal in Slovenian.

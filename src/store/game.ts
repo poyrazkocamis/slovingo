@@ -294,7 +294,8 @@ export const useGame = create<GameState>()(
 
         const beforeToday = Math.max(0, (s.xpByDay[today] ?? 0) - banked);
         const afterToday = beforeToday + xp.total;
-        const goalReachedNow = beforeToday < s.dailyGoal && afterToday >= s.dailyGoal;
+        // the first session of the day that ends at or over the goal (chest XP may already have carried the day past it)
+        const goalReachedNow = afterToday >= s.dailyGoal && !s.claimedChests.includes(`goal-${today}`);
 
         const lvlBefore = levelFor(s.xpTotal - banked).level;
         const lvlAfter = levelFor(s.xpTotal + added).level;
@@ -306,7 +307,8 @@ export const useGame = create<GameState>()(
         const statsBefore = s.dayStats.day === today ? s.dayStats : emptyStats(today);
         const statsAfter = addSession(statsBefore, today, { xp: xp.total, perfect: r.mistakes === 0, maxCombo: r.maxCombo });
         const questsCompletedNow = !allDone(quests, statsBefore) && allDone(quests, statsAfter);
-        const doneNow = newlyDone(quests, statsBefore, statsAfter);
+        // a quest counts once a day, even if a higher daily goal moved its target after it was done
+        const doneNow = newlyDone(quests, statsBefore, statsAfter).filter((q) => !s.claimedChests.includes(`quest-${q.id}`));
         const month = monthKey(today);
         const monthBefore = monthCount(s.monthQuests, month);
         const mq = addMonthQuests(s.monthQuests, today, doneNow.length);

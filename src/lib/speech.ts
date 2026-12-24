@@ -160,6 +160,9 @@ class ClipSpeaker implements Speaker {
   private el: HTMLAudioElement | null = null;
   private onEnd: (() => void) | null = null;
   private pending: Speaking | null = null;
+  /** Counts lines: a late "failed" from an older line must never end the one playing now. */
+  private turn = 0;
+  private wait: ReturnType<typeof setTimeout> | undefined;
   constructor(private fallback: Speaker) {}
 
   private audio() {
@@ -167,14 +170,24 @@ class ClipSpeaker implements Speaker {
       this.el = new Audio();
       this.el.preload = 'auto';
       this.el.addEventListener('ended', () => this.finish());
-      this.el.addEventListener('error', () => this.finish());
+      this.el.addEventListener('error', () => this.failed(this.turn));
       this.el.addEventListener('playing', () => this.pending && setSpeaking(this.pending));
       clipEl = this.el;
     }
     return this.el;
   }
 
+  /** The clip can't play (offline and not cached, sound blocked): leave time to read the line, then go on. */
+  private failed(turn: number) {
+    if (turn !== this.turn || !this.pending) return;
+    const text = this.pending.text;
+    this.pending = null;
+    if (speaking?.file) setSpeaking(null);
+    this.wait = setTimeout(() => turn === this.turn && this.finish(), Math.min(4500, 700 + text.length * 65));
+  }
+
   private finish() {
+    clearTimeout(this.wait);
     this.pending = null;
     if (speaking?.file) setSpeaking(null);
     const cb = this.onEnd;
@@ -212,10 +225,12 @@ class ClipSpeaker implements Speaker {
     // keep the voice's pitch when slowed down
     (el as HTMLAudioElement & { webkitPreservesPitch?: boolean }).webkitPreservesPitch = true;
     el.preservesPitch = true;
-    el.play().catch(() => this.finish());
+    const turn = this.turn;
+    el.play().catch(() => this.failed(turn));
   }
 
   stop() {
+    this.turn++;
     this.fallback.stop();
     if (this.el && !this.el.paused) this.el.pause();
     this.finish();
@@ -223,11 +238,13 @@ class ClipSpeaker implements Speaker {
 
   unlock() {
     const el = this.audio();
-    if (!el || el.dataset.unlocked) return;
-    el.dataset.unlocked = '1';
+    if (!el || el.dataset.unlocked || this.pending) return;
     // a tiny silent wav, played inside the user gesture
     el.src = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
-    el.play().catch(() => {});
+    el.play().then(
+      () => (el.dataset.unlocked = '1'),
+      () => {},
+    );
   }
 }
 

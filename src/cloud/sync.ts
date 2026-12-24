@@ -77,9 +77,12 @@ export function mergeDownload(local: SaveLike, remote: SaveLike): SaveLike {
   return out;
 }
 
-/** The meta after a successful upload / download. */
-export function afterUpload(meta: SyncMeta, userId: string, writtenAt: number): SyncMeta {
-  return { ...meta, linkedTo: userId, lastRemoteAt: writtenAt, localUpdatedAt: Math.max(meta.localUpdatedAt, writtenAt), dirty: false };
+/**
+ * The meta after a successful upload / download. `sentAt` is the change time of the save that was sent: if the learner
+ * finished something while the upload was on its way, that part isn't in the cloud yet, so the save stays dirty.
+ */
+export function afterUpload(meta: SyncMeta, userId: string, writtenAt: number, sentAt = meta.localUpdatedAt): SyncMeta {
+  return { ...meta, linkedTo: userId, lastRemoteAt: writtenAt, localUpdatedAt: Math.max(meta.localUpdatedAt, writtenAt), dirty: meta.localUpdatedAt > sentAt };
 }
 export function afterDownload(meta: SyncMeta, userId: string, remote: RemoteSave): SyncMeta {
   return { ...meta, linkedTo: userId, lastRemoteAt: remote.updatedAt, localUpdatedAt: remote.updatedAt, dirty: false };

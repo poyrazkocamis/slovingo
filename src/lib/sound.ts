@@ -17,7 +17,8 @@ function ac(): AudioContext | null {
     if (!Ctor) return null;
     ctx = new Ctor();
   }
-  if (ctx.state === 'suspended') void ctx.resume();
+  // iOS also has 'interrupted' (a call, Siri, another app's sound)
+  if (ctx.state !== 'running') void ctx.resume();
   return ctx;
 }
 

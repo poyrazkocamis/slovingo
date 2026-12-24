@@ -93,14 +93,35 @@ export function startTracking() {
     if (applying || check) return;
     check = setTimeout(() => {
       check = null;
-      if (applying) return;
-      const p = fingerprint(saveData(useGame.getState()));
-      if (p === lastPrint) return;
-      lastPrint = p;
-      setMeta({ dirty: true, localUpdatedAt: Date.now() });
-      if (isSignedIn()) schedulePush();
+      noteChange();
     }, 400);
   });
+}
+
+/** If the save changed since the last look, stamp it and plan an upload. */
+function noteChange() {
+  if (applying || !tracking) return;
+  const p = fingerprint(saveData(useGame.getState()));
+  if (p === lastPrint) return;
+  lastPrint = p;
+  setMeta({ dirty: true, localUpdatedAt: Date.now() });
+  if (isSignedIn()) schedulePush();
+}
+
+/**
+ * The app was opened (or came back to the front): settle the streak for the days since. That is the calendar talking,
+ * not the learner, so it must not count as a change: otherwise a phone that was off for a few days looks "newer"
+ * than the cloud and overwrites everything learned on another device.
+ */
+export function openDay() {
+  noteChange();
+  applying = true;
+  try {
+    return useGame.getState().hydrateDay();
+  } finally {
+    lastPrint = fingerprint(saveData(useGame.getState()));
+    applying = false;
+  }
 }
 
 export function schedulePush(delay = 3000) {
@@ -151,6 +172,7 @@ async function doSync(): Promise<CloudStatus> {
     const { data: row, error } = await sb.from('progress').select('data, updated_at').eq('user_id', uid).maybeSingle();
     if (error) return failed(error);
     const remote: RemoteSave | null = row ? { data: row.data, updatedAt: Date.parse(row.updated_at) || 0 } : null;
+    noteChange(); // something finished in the last moment counts too
     const meta = useAccount.getState().meta;
     const local = saveData(useGame.getState());
     const action = decideSync(local as never, meta, uid, remote);
@@ -161,7 +183,8 @@ async function doSync(): Promise<CloudStatus> {
       const at = uploadTime(meta, remote, Date.now());
       const { error: upErr } = await sb.from('progress').upsert({ user_id: uid, data: local, version: 1, updated_at: new Date(at).toISOString() });
       if (upErr) return failed(upErr);
-      useAccount.setState({ meta: afterUpload(useAccount.getState().meta, uid, at) });
+      useAccount.setState({ meta: afterUpload(useAccount.getState().meta, uid, at, meta.localUpdatedAt) });
+      if (useAccount.getState().meta.dirty) schedulePush();
     }
     await pushWeekly();
     useAccount.setState({ status: 'idle' });

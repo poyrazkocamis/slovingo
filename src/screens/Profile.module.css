@@ -45,6 +45,8 @@
 .who {
   position: relative;
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding-bottom: var(--s2);
 }
 .who h1 {

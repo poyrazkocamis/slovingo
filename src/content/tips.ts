@@ -14,7 +14,7 @@ const TIPS_U1_U4: Tip[] = [
   T({
     id: 'sounds',
     title: 'Five letters to know',
-    body: ['Slovenian is read exactly as it is written. Every letter always makes the same sound.', 'These five are the only surprises. Tap an example to hear it.'],
+    body: ['Slovenian is read almost exactly as it is written.', 'These five look different from English. Tap an example to hear it.'],
     table: {
       head: ['Letter', 'Sounds like', 'Example'],
       rows: [
@@ -30,6 +30,7 @@ const TIPS_U1_U4: Tip[] = [
       { sl: 'živjo', en: 'hi' },
       { sl: 'center', en: 'city centre' },
     ],
+    callout: 'One more habit: **v** and **l** at the end of a word usually sound like a w: nov, bil.',
   }),
   T({
     id: 'greetings',
@@ -190,7 +191,7 @@ const TIPS_U1_U4: Tip[] = [
       { sl: 'Stane dva evra.', en: 'It costs two euros.', note: 'dual' },
       { sl: 'Stane pet evrov.', en: 'It costs five euros.' },
     ],
-    callout: 'Prices are the easy way in: you will hear "dva evra" and "pet evrov" at every till.',
+    callout: 'Prices are the easy way in: you will hear "dva evra" and "pet evrov" at every till. After stane, 3 and 4 are **tri evre** and **štiri evre**.',
   }),
   T({
     id: 'info-pekarna',

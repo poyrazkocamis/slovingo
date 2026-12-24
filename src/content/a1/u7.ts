@@ -27,18 +27,18 @@ export const words = [
 ];
 
 export const sentences = [
-  S({ id: 'stane_dvanajst', sl: 'Stane dvanajst evrov.', en: 'It costs twelve euros.', words: ['stane', 'dvanajst', 'evro'] }),
-  S({ id: 'stane_petnajst', sl: 'Stane petnajst evrov.', en: 'It costs fifteen euros.', words: ['stane', 'petnajst', 'evro'] }),
+  S({ id: 'stane_dvanajst', sl: 'Stane dvanajst evrov.', en: 'It costs twelve euros.', slAlts: ['To stane dvanajst evrov.'], words: ['stane', 'dvanajst', 'evro'] }),
+  S({ id: 'stane_petnajst', sl: 'Stane petnajst evrov.', en: 'It costs fifteen euros.', slAlts: ['To stane petnajst evrov.'], words: ['stane', 'petnajst', 'evro'] }),
   S({ id: 'avtobus_enajst', sl: 'Avtobus številka enajst.', en: 'Bus number eleven.', words: ['avtobus', 'stevilka', 'enajst'] }),
-  S({ id: 'imam_dvajset_let', sl: 'Imam dvajset let.', en: 'I am twenty years old.', enAlts: ["I'm twenty years old.", 'I am twenty.', "I'm twenty."], words: ['imam', 'dvajset'] }),
+  S({ id: 'imam_dvajset_let', sl: 'Imam dvajset let.', en: 'I am twenty years old.', enAlts: ["I'm twenty years old.", 'I am twenty.', "I'm twenty."], slAlts: ['Star sem dvajset let.', 'Stara sem dvajset let.'], words: ['imam', 'dvajset'] }),
   S({ id: 'koliko_je_ura', sl: 'Koliko je ura?', en: 'What time is it?', words: ['koliko_je_ura'] }),
   S({ id: 'ura_je_deset', sl: 'Ura je deset.', en: "It is ten o'clock.", enAlts: ["It's ten o'clock.", 'It is ten.', "It's ten."], words: ['ura', 'deset'] }),
   S({ id: 'zdaj_je_ura_pet', sl: 'Zdaj je ura pet.', en: "It is five o'clock now.", enAlts: ["It's five o'clock now.", 'It is five now.', "Now it's five o'clock.", "Now it is five o'clock."], words: ['zdaj', 'ura', 'pet'] }),
   S({ id: 'ura_je_ze_osem', sl: 'Ura je že osem.', en: "It is already eight o'clock.", enAlts: ["It's already eight o'clock.", 'It is already eight.', "It's already eight."], words: ['ura', 'ze', 'osem'] }),
   S({ id: 'kdaj_gre_avtobus', sl: 'Kdaj gre avtobus?', en: 'When does the bus go?', enAlts: ['When does the bus leave?', 'When is the bus?'], words: ['kdaj', 'gre', 'avtobus'] }),
   S({ id: 'ob_osmih', sl: 'Ob osmih.', en: 'At eight.', enAlts: ["At eight o'clock."], words: ['ob_osmih'] }),
-  S({ id: 'avtobus_ob_desetih', sl: 'Avtobus gre ob desetih.', en: 'The bus goes at ten.', enAlts: ['The bus leaves at ten.', "The bus goes at ten o'clock.", "The bus leaves at ten o'clock."], words: ['avtobus', 'gre', 'ob_desetih'] }),
-  S({ id: 'ali_je_odprto', sl: 'Ali je odprto?', en: 'Is it open?', words: ['odprto'] }),
+  S({ id: 'avtobus_ob_desetih', sl: 'Avtobus gre ob desetih.', en: 'The bus goes at ten.', enAlts: ['The bus leaves at ten.', "The bus goes at ten o'clock.", "The bus leaves at ten o'clock."], slAlts: ['Ob desetih gre avtobus.'], words: ['avtobus', 'gre', 'ob_desetih'] }),
+  S({ id: 'ali_je_odprto', sl: 'Ali je odprto?', en: 'Is it open?', slAlts: ['Je odprto?'], words: ['odprto'] }),
   S({ id: 'danes_je_zaprto', sl: 'Danes je zaprto.', en: 'It is closed today.', enAlts: ["It's closed today.", 'Today it is closed.', "Today it's closed."], words: ['danes', 'zaprto'] }),
   S({ id: 'danes_je_ponedeljek', sl: 'Danes je ponedeljek.', en: 'Today is Monday.', enAlts: ['It is Monday today.', "It's Monday today."], words: ['danes', 'ponedeljek'] }),
   S({ id: 'jutri_je_torek', sl: 'Jutri je torek.', en: 'Tomorrow is Tuesday.', words: ['jutri', 'torek'] }),
@@ -46,7 +46,7 @@ export const sentences = [
   S({ id: 'v_cetrtek_zaprto', sl: 'V četrtek je zaprto.', en: 'On Thursday it is closed.', enAlts: ["On Thursday it's closed.", 'It is closed on Thursday.', "It's closed on Thursday."], words: ['cetrtek', 'zaprto'] }),
   S({ id: 'danes_je_petek', sl: 'Danes je petek.', en: 'Today is Friday.', enAlts: ['It is Friday today.', "It's Friday today."], words: ['danes', 'petek'] }),
   S({ id: 'v_soboto_pohorje', sl: 'V soboto gremo na Pohorje.', en: 'On Saturday we are going to Pohorje.', enAlts: ["On Saturday we're going to Pohorje.", 'We are going to Pohorje on Saturday.', 'On Saturday we go to Pohorje.'], words: ['sobota', 'gremo'] }),
-  S({ id: 'v_nedeljo_zaprto', sl: 'V nedeljo je zaprto.', en: 'On Sunday it is closed.', enAlts: ["On Sunday it's closed.", 'It is closed on Sunday.', "It's closed on Sunday."], words: ['nedelja', 'zaprto'] }),
+  S({ id: 'v_nedeljo_zaprto', sl: 'V nedeljo je zaprto.', en: 'On Sunday it is closed.', enAlts: ["On Sunday it's closed.", 'It is closed on Sunday.', "It's closed on Sunday."], slAlts: ['Zaprto je v nedeljo.'], words: ['nedelja', 'zaprto'] }),
   S({ id: 'ta_teden', sl: 'Ta teden sem v Mariboru.', en: 'This week I am in Maribor.', enAlts: ["This week I'm in Maribor.", 'I am in Maribor this week.', "I'm in Maribor this week."], words: ['teden'] }),
 ];
 
@@ -55,7 +55,7 @@ export const tips = [
     id: 'numbers-20',
     title: 'From eleven to a hundred',
     body: [
-      'Eleven to nineteen add **-najst** to the small number: pet → pet**najst**. Tens add **-deset**: pet → pet**deset**.',
+      'Eleven to nineteen add **-najst** to the small number: pet → pet**najst**. Tens from 30 up add **-deset**: pet → pet**deset**.',
       'Numbers like 21 are said backwards, "one-and-twenty": **ena**in**dvajset**.',
       'From five up, things take the "many" ending you know from prices: pet evr**ov**, dvajset let.',
     ],
@@ -83,7 +83,7 @@ export const tips = [
     title: 'What time is it?',
     body: [
       'Ask **Koliko je ura?** and answer with **Ura je** and the number: Ura je pet.',
-      'To say **at** a time, use **ob** and give the number the ending **-ih**. Learn these as chunks.',
+      'To say **at** a time, use **ob** and give the number the ending **-ih** (only dv**eh** and tr**eh** have **-eh**). Learn these as chunks.',
     ],
     table: {
       head: ['It is...', 'At...'],

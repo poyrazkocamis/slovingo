@@ -66,6 +66,8 @@ describe('streak', () => {
     expect(s.count).toBe(1);
     s = recordActivity(s, addDays(d, 1)).streak;
     expect(s.count).toBe(2);
+    // flying west across midnight: "today" is behind the last day, the streak stays
+    expect(recordActivity(s, d).streak).toEqual(s);
     const again = recordActivity(s, addDays(d, 1));
     expect(again.extended).toBe(false);
     expect(again.streak.count).toBe(2);

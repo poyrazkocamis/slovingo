@@ -32,14 +32,14 @@ export const sentences = [
   S({ id: 'babica_v_ljubljani', sl: 'Moja babica živi v Ljubljani.', en: 'My grandma lives in Ljubljana.', enAlts: ['My grandmother lives in Ljubljana.'], words: ['babica'] }),
   S({ id: 'dedek_zelo_star', sl: 'Dedek je zelo star.', en: 'Grandpa is very old.', enAlts: ['Grandfather is very old.'], words: ['dedek', 'zelo', 'star'] }),
   S({ id: 'starsi_doma', sl: 'Moji starši so doma.', en: 'My parents are at home.', enAlts: ['My parents are home.'], words: ['starsi'] }),
-  S({ id: 'koliko_si_star', sl: 'Koliko si star?', en: 'How old are you?', slAlts: ['Koliko si stara?'], words: ['koliko_si_star'] }),
+  S({ id: 'koliko_si_star', sl: 'Koliko si star?', en: 'How old are you?', slAlts: ['Koliko si stara?', 'Koliko let imaš?'], words: ['koliko_si_star'] }),
   S({ id: 'star_sem_dvajset', sl: 'Star sem dvajset let.', en: 'I am twenty years old.', slAlts: ['Stara sem dvajset let.', 'Imam dvajset let.'], enAlts: ["I'm twenty years old.", 'I am twenty.'], words: ['let', 'dvajset'] }),
-  S({ id: 'danes_rojstni_dan', sl: 'Danes imam rojstni dan.', en: 'Today is my birthday.', enAlts: ["It's my birthday today.", 'It is my birthday today.'], words: ['rojstni_dan', 'danes'] }),
+  S({ id: 'danes_rojstni_dan', sl: 'Danes imam rojstni dan.', en: 'Today is my birthday.', enAlts: ["It's my birthday today.", 'It is my birthday today.'], slAlts: ['Danes je moj rojstni dan.'], words: ['rojstni_dan', 'danes'] }),
   S({ id: 'vse_najboljse', sl: 'Vse najboljše!', en: 'Happy birthday!', enAlts: ['All the best!'], words: ['vse_najboljse'] }),
   S({ id: 'njegova_sestra', sl: 'To je njegova sestra.', en: 'This is his sister.', enAlts: ['That is his sister.'], words: ['njegov', 'sestra'] }),
   S({ id: 'njen_brat', sl: 'Njen brat živi v Ljubljani.', en: 'Her brother lives in Ljubljana.', words: ['njen', 'brat'] }),
   S({ id: 'nas_profesor', sl: 'To je naš profesor.', en: 'This is our professor.', enAlts: ['That is our professor.'], words: ['nas', 'profesor'] }),
-  S({ id: 'vasa_druzina', sl: 'Kje je vaša družina?', en: 'Where is your family?', words: ['vas', 'druzina'] }),
+  S({ id: 'vasa_druzina', sl: 'Kje je vaša družina?', en: 'Where is your family?', slAlts: ['Kje je tvoja družina?'], words: ['vas', 'druzina'] }),
 ];
 
 export const tips = [

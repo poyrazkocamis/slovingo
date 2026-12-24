@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useGame } from '../store/game';
 import { addDays, dayKey, weekStart } from '../lib/date';
 import { streakStatus, STREAK_MILESTONES } from '../lib/streak';
@@ -14,9 +14,21 @@ import { sfx } from '../lib/sound';
 import s from './Sheets.module.css';
 
 export function BottomSheet({ children, onClose, tone = '#fff' }: { children: ReactNode; onClose: () => void; tone?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  // a real dialog: focus moves in, Escape closes it, and focus goes back where it was
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement | null;
+    ref.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      before?.focus?.({ preventScroll: true });
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <motion.div className={s.overlay} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
-      <motion.div className={s.sheet} style={{ background: tone }} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', stiffness: 380, damping: 34 }} onClick={(e) => e.stopPropagation()}>
+      <motion.div ref={ref} role="dialog" aria-modal="true" tabIndex={-1} className={s.sheet} style={{ background: tone }} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', stiffness: 380, damping: 34 }} onClick={(e) => e.stopPropagation()}>
         <div className={s.handle} />
         {children}
       </motion.div>

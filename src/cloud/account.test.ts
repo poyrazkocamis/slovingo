@@ -158,6 +158,26 @@ describe('sync and the league', () => {
     expect(fake.db.weekly_xp).toEqual([expect.objectContaining({ user_id: 'u1', week: '2026-W49', xp: 75 })]);
   });
 
+  it('a device that was away for days does not overwrite newer progress just by being opened', async () => {
+    A.startTracking();
+    const cloudAt = new Date(2026, 11, 2, 17).getTime();
+    const lessons = { u1l1: { completions: 1, bestAccuracy: 1, perfect: true, lastAt: '' } };
+    fake.db.progress.push({ user_id: 'u1', data: { onboarded: true, xpTotal: 500, lessons }, updated_at: new Date(cloudAt).toISOString() });
+    useGame.setState({ onboarded: true, xpTotal: 100, lessons, streak: { count: 4, best: 4, lastDay: '2026-11-27', frozenDays: [] } });
+    A.openDay(); // settle the test's own setState as "seen"
+    useGame.setState({ streak: { count: 4, best: 4, lastDay: '2026-11-27', frozenDays: [] } });
+    A.openDay();
+    A.useAccount.setState({ meta: { linkedTo: 'u1', lastRemoteAt: cloudAt - 86_400_000, localUpdatedAt: cloudAt - 86_400_000, dirty: false } });
+    useGame.setState({ freezes: 9 });
+    useGame.getState().hydrateDay();
+    A.openDay();
+    A.useAccount.setState({ meta: { linkedTo: 'u1', lastRemoteAt: cloudAt - 86_400_000, localUpdatedAt: cloudAt - 86_400_000, dirty: false } });
+    A.openDay();
+    await A.syncNow();
+    expect(useGame.getState().xpTotal).toBe(500);
+    expect((fake.db.progress[0].data as { xpTotal: number }).xpTotal).toBe(500);
+  });
+
   it('offline or tables missing: soft failure, still dirty, nothing thrown', async () => {
     play(75);
     fake.state.fail = { message: 'TypeError: Failed to fetch' };

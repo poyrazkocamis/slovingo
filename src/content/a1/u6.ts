@@ -23,10 +23,10 @@ export const words = [
 ];
 
 export const sentences = [
-  S({ id: 'rad_imam_kavo', sl: 'Rad imam kavo.', en: 'I like coffee.', slAlts: ['Rada imam kavo.'], words: ['rad_imam', 'kava'] }),
-  S({ id: 'rada_imam_cokolado', sl: 'Rada imam čokolado.', en: 'I like chocolate.', slAlts: ['Rad imam čokolado.'], words: ['rad_imam', 'cokolada'] }),
+  S({ id: 'rad_imam_kavo', sl: 'Rad imam kavo.', en: 'I like coffee.', slAlts: ['Rada imam kavo.', 'Imam rad kavo.', 'Imam rada kavo.'], words: ['rad_imam', 'kava'] }),
+  S({ id: 'rada_imam_cokolado', sl: 'Rada imam čokolado.', en: 'I like chocolate.', slAlts: ['Rad imam čokolado.', 'Imam rada čokolado.', 'Imam rad čokolado.'], words: ['rad_imam', 'cokolada'] }),
   S({ id: 'nika_ima_rada_sladoled', sl: 'Nika ima rada sladoled.', en: 'Nika likes ice cream.', words: ['sladoled'] }),
-  S({ id: 'rad_imam_pico', sl: 'Rad imam pico.', en: 'I like pizza.', slAlts: ['Rada imam pico.'], words: ['rad_imam', 'pica'] }),
+  S({ id: 'rad_imam_pico', sl: 'Rad imam pico.', en: 'I like pizza.', slAlts: ['Rada imam pico.', 'Imam rad pico.', 'Imam rada pico.'], words: ['rad_imam', 'pica'] }),
   S({ id: 'imas_rad_sladoled', sl: 'Ali imaš rad sladoled?', en: 'Do you like ice cream?', slAlts: ['Ali imaš rada sladoled?', 'Imaš rad sladoled?', 'Imaš rada sladoled?'], words: ['sladoled'] }),
   S({ id: 'eno_pivo', sl: 'Eno pivo, prosim.', en: 'One beer, please.', enAlts: ['A beer, please.'], words: ['pivo', 'prosim'] }),
   S({ id: 'kozarec_vode_prosim', sl: 'Kozarec vode, prosim.', en: 'A glass of water, please.', words: ['kozarec_vode', 'prosim'] }),
@@ -34,7 +34,7 @@ export const sentences = [
   S({ id: 'vino_je_dobro', sl: 'Vino je dobro.', en: 'The wine is good.', words: ['vino'] }),
   S({ id: 'pivo_ali_vino', sl: 'Pivo ali vino?', en: 'Beer or wine?', words: ['pivo', 'vino'], notes: 'Here ali means "or".' }),
   S({ id: 'kaj_zelite', sl: 'Kaj želite?', en: 'What would you like?', enAlts: ['What do you want?'], words: ['kaj', 'zelite'] }),
-  S({ id: 'zelim_kavo_z_mlekom', sl: 'Želim kavo z mlekom.', en: 'I would like a coffee with milk.', enAlts: ["I'd like a coffee with milk.", 'I want a coffee with milk.', 'I would like coffee with milk.'], words: ['zelim', 'kava', 'z_mlekom'] }),
+  S({ id: 'zelim_kavo_z_mlekom', sl: 'Želim kavo z mlekom.', en: 'I would like a coffee with milk.', enAlts: ["I'd like a coffee with milk.", 'I want a coffee with milk.', 'I would like coffee with milk.'], slAlts: ['Rad bi kavo z mlekom.', 'Rada bi kavo z mlekom.'], words: ['zelim', 'kava', 'z_mlekom'] }),
   S({ id: 'kavo_brez_sladkorja', sl: 'Kavo brez sladkorja, prosim.', en: 'Coffee without sugar, please.', enAlts: ['A coffee without sugar, please.'], words: ['kava', 'brez_sladkorja'] }),
   S({ id: 'caj_brez_sladkorja', sl: 'Čaj brez sladkorja.', en: 'Tea without sugar.', words: ['caj', 'brez_sladkorja'] }),
   S({ id: 'kaj_delas', sl: 'Kaj delaš?', en: 'What are you doing?', enAlts: ['What do you do?'], words: ['kaj_delas'] }),

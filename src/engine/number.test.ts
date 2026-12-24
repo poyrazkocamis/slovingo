@@ -26,7 +26,7 @@ describe('number data', () => {
 
   it('digits accept the word, its alternatives and the other gender forms of one and two', () => {
     expect(digitItem(7)!.accepted).toEqual(['sedem']);
-    expect(digitItem(1)!.accepted).toEqual(['ena', 'en']);
+    expect(digitItem(1)!.accepted).toEqual(['ena', 'en', 'eno']);
     expect(digitItem(2)!.accepted).toEqual(['dva', 'dve']);
     expect(digitItem(100)!.display).toBe('100');
     expect(digitItem(13)).toBeNull(); // not taught: no invented number words

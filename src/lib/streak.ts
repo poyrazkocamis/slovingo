@@ -35,7 +35,8 @@ export function reconcileStreak(s: Streak, freezes: number, today: string): { st
 
 /** Record a completed lesson today. Returns the new streak and whether it grew. */
 export function recordActivity(s: Streak, today: string): { streak: Streak; extended: boolean; milestone: number | null } {
-  if (s.lastDay === today) return { streak: s, extended: false, milestone: null };
+  // "today" can even be behind the last day: flying west across midnight must not cost a streak
+  if (s.lastDay !== null && s.lastDay >= today) return { streak: s, extended: false, milestone: null };
   const continues = s.lastDay !== null && daysBetween(s.lastDay, today) === 1;
   const count = continues ? s.count + 1 : 1;
   const streak: Streak = { ...s, count, best: Math.max(s.best, count), lastDay: today };

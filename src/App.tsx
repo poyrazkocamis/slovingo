@@ -31,7 +31,7 @@ import Onboarding from './screens/Onboarding';
 import Welcome from './screens/Welcome';
 import SignIn from './screens/SignIn';
 import { SaveInviteSheet } from './components/SaveInvite';
-import { initCloud, needsWelcome, onAppHidden, onAppVisible, onOnline, useAccount } from './cloud/account';
+import { initCloud, needsWelcome, openDay, onAppHidden, onAppVisible, onOnline, useAccount } from './cloud/account';
 const IconArt = lazy(() => import('./screens/Brand').then((m) => ({ default: m.IconArt })));
 const SplashArt = lazy(() => import('./screens/Brand').then((m) => ({ default: m.SplashArt })));
 import { STORY_BY_ID } from './content/stories';
@@ -54,7 +54,6 @@ const TABS = ['', 'home', 'practice', 'quests', 'league', 'profile'];
 
 export default function App() {
   const route = useRoute();
-  const hydrateDay = useGame((g) => g.hydrateDay);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [welcome, setWelcome] = useState<WelcomeBack | null>(null);
   const [bannerHidden, setBannerHidden] = useState(false);
@@ -64,15 +63,17 @@ export default function App() {
       unlockAudio();
       unlockSpeech();
     };
+    // iOS only counts the end of a touch as a "user gesture" for sound, so listen to click as well as pointerdown
     window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('click', unlock);
     initCloud();
     window.addEventListener('online', onOnline);
     const prev = useGame.getState().streak.count;
-    const r = hydrateDay();
+    const r = openDay();
     if (r.lost || r.usedFreezes) setWelcome({ lost: r.lost, usedFreezes: r.usedFreezes, prevStreak: prev });
     const onVis = () => {
       if (document.visibilityState === 'visible') {
-        hydrateDay();
+        openDay();
         onAppVisible();
       } else {
         onAppHidden();
@@ -85,10 +86,11 @@ export default function App() {
     return () => {
       clearInterval(heartTimer);
       window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('click', unlock);
       window.removeEventListener('online', onOnline);
       document.removeEventListener('visibilitychange', onVis);
     };
-  }, [hydrateDay]);
+  }, []);
 
   // close sheets on navigation
   useEffect(() => setSheet(null), [route.path]);

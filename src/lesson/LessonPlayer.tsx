@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Exercise } from '../engine/types';
+import { guardBack, navigate } from '../lib/router';
 import { SKIP_HEARTS, isSloveneForm, toTextMatch } from '../engine/build';
 import { checkAnswer, checkTiles, closestAnswer, type CheckResult } from '../lib/answer';
 import { sfx } from '../lib/sound';
@@ -34,6 +35,8 @@ const CHEERS: Record<number, string> = {
   15: "Fifteen! I'm telling everyone in Maribor.",
 };
 const FIX_LINES = ["Let's fix the ones you missed!", 'Round two for those tricky ones!', 'Mistakes are just practice in disguise. Again!'];
+/** Taps this soon after a card or a feedback sheet appears belong to the screen before it. */
+const TAP_GUARD_MS = 260;
 const isRetry = (e: Exercise) => /r$/.test(e.key);
 /** Heard-only exercises that still work with their text shown: "Can't listen now" turns them into that. */
 const isHeard = (e: Exercise) => ((e.kind === 'judge' || e.kind === 'spell') && !!e.audioOnly) || (e.kind === 'dialogue' && e.mode === 'listen');
@@ -107,6 +110,9 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
   // speech recognition reported it can't run here (iPhone: Dictation off / no Slovenian): skip speaking
   const [speakDead, setSpeakDead] = useState(false);
   useEffect(() => setSpeakTries(0), [pos]);
+  // when the current card or feedback sheet appeared, and the exercise we last moved on from (see next())
+  const shownAt = useRef(0);
+  const movedFrom = useRef<string | null>(null);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
   const [combo, setCombo] = useState(0);
@@ -117,7 +123,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
   const [mascot, setMascot] = useState<ZlatkoState>('talking');
   const [phase, setPhase] = useState<'tip' | 'play' | 'checkpoint' | 'failed' | 'results'>(!ownHearts && tipId && !seenTips.includes(tipId) ? 'tip' : 'play');
   const [summary, setSummary] = useState<LessonSummary | null>(null);
-  const [overlay, setOverlay] = useState<'quit' | 'hearts' | null>(() => (lessonId !== null && !ownHearts && !roundFree && currentHearts({ hearts: useGame.getState().hearts, updatedAt: useGame.getState().heartsUpdatedAt }, Date.now()).hearts <= 0 ? 'hearts' : null));
+  const [overlay, setOverlay] = useState<'quit' | 'hearts' | null>(() => (lessonId !== null && !ownHearts && !roundFree && !HEART_FREE.has(lessonId) && currentHearts({ hearts: useGame.getState().hearts, updatedAt: useGame.getState().heartsUpdatedAt }, Date.now()).hearts <= 0 ? 'hearts' : null));
   const [praise, setPraise] = useState(PRAISE[0]);
   const [pulse, setPulse] = useState(0); // fires the progress-bar ring burst
   const [fixAnnounced, setFixAnnounced] = useState(false);
@@ -130,6 +136,18 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
 
   const ex = queue[pos];
   const practice = lessonId === null;
+  useLayoutEffect(() => {
+    shownAt.current = performance.now();
+  }, [pos, verdict, phase]);
+  // Back button / iPhone edge swipe mid-lesson: ask first, like the X does
+  const asking = overlay !== null;
+  useEffect(() => {
+    if (phase !== 'play' || asking) return;
+    return guardBack(() => {
+      setOverlay('quit');
+      return true;
+    });
+  }, [phase, asking]);
   // Dev-only hook used by the Playwright autoplayer (scripts/play.mjs)
   if (import.meta.env.DEV) (window as unknown as { __ex?: Exercise }).__ex = phase === 'play' ? ex : undefined;
 
@@ -283,8 +301,13 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
   };
 
   const next = () => {
+    // one step per exercise: a second quick tap (or one on the sheet as it slides away) never skips the next exercise,
+    // and a card or a correction that has only just appeared can't be tapped away unseen
+    if (!ex || movedFrom.current === ex.key || performance.now() - shownAt.current < TAP_GUARD_MS) return;
+    movedFrom.current = ex.key;
     sfx.tap();
-    const outOfHearts = !practice && !test && verdict && !verdict.ok && useGame.getState().hearts <= 0;
+    const free = practice || test || roundFree || HEART_FREE.has(lessonId ?? '') || ex.kind === 'speak';
+    const outOfHearts = !free && verdict && !verdict.ok && useGame.getState().hearts <= 0;
     setVerdict(null);
     setAnswer(null);
     if (legendary && verdict && !verdict.ok) return fail();
@@ -690,7 +713,7 @@ export function LessonPlayer({ lessonId, build, tipId, onExit, mode = 'lesson', 
                   <Zlatko state="worried" size={120} cosmetic={cosmetic} />
                   <h2 className={s.modalTitle}>Out of hearts</h2>
                   <p className={s.modalText}>Hearts refill over time, or win one back right now by practising words you know.</p>
-                  <Button block variant="sea" onClick={() => (window.location.hash = '#/practice')}>
+                  <Button block variant="sea" onClick={() => navigate('/practice')}>
                     Practice to refill
                   </Button>
                   <Button block variant="ghost" onClick={onExit}>

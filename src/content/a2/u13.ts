@@ -32,11 +32,11 @@ export const words = [
 
 export const sentences = [
   // lesson 1
-  S({ id: 'vceraj_doma', sl: 'Včeraj sem bil doma.', slAlts: ['Včeraj sem bila doma.'], en: 'I was at home yesterday.', enAlts: ['Yesterday I was at home.'], words: ['vceraj', 'sem_bil', 'doma'] }),
+  S({ id: 'vceraj_doma', sl: 'Včeraj sem bil doma.', slAlts: ['Včeraj sem bila doma.', 'Bil sem doma včeraj.', 'Bila sem doma včeraj.'], en: 'I was at home yesterday.', enAlts: ['Yesterday I was at home.'], words: ['vceraj', 'sem_bil', 'doma'] }),
   S({ id: 'kje_si_bil', sl: 'Kje si bila včeraj?', slAlts: ['Kje si bil včeraj?'], en: 'Where were you yesterday?', words: ['kje', 'si_bil', 'vceraj'] }),
   S({ id: 'bil_v_kinu', sl: 'Bil sem v kinu.', slAlts: ['Bila sem v kinu.'], en: 'I was at the cinema.', enAlts: ['I was in the cinema.', 'I was at the movies.'], words: ['sem_bil', 'kino'] }),
   S({ id: 'bila_na_univerzi', sl: 'Bila sem na univerzi.', slAlts: ['Bil sem na univerzi.'], en: 'I was at the university.', words: ['sem_bil', 'univerza'] }),
-  S({ id: 'vceraj_lepo', sl: 'Včeraj je bilo lepo.', en: 'It was nice yesterday.', enAlts: ['Yesterday it was nice.', 'The weather was nice yesterday.', 'Yesterday the weather was nice.'], words: ['vceraj', 'je_bilo', 'lepo'] }),
+  S({ id: 'vceraj_lepo', sl: 'Včeraj je bilo lepo.', en: 'It was nice yesterday.', enAlts: ['Yesterday it was nice.', 'The weather was nice yesterday.', 'Yesterday the weather was nice.'], slAlts: ['Lepo je bilo včeraj.'], words: ['vceraj', 'je_bilo', 'lepo'] }),
   // lesson 2
   S({ id: 'kaj_si_delal', sl: 'Kaj si delal včeraj?', slAlts: ['Kaj si delala včeraj?', 'Kaj si včeraj delal?', 'Kaj si včeraj delala?'], en: 'What did you do yesterday?', words: ['kaj', 'delal', 'vceraj'] }),
   S({ id: 'gledala_film', sl: 'Gledala sem film.', slAlts: ['Gledal sem film.'], en: 'I watched a film.', enAlts: ['I watched a movie.', 'I was watching a film.', 'I was watching a movie.'], words: ['gledal', 'film'] }),
@@ -52,12 +52,12 @@ export const sentences = [
   // lesson 4
   S({ id: 'za_zajtrk_burek', sl: 'Za zajtrk sem jedel burek.', slAlts: ['Za zajtrk sem jedla burek.'], en: 'I had a burek for breakfast.', enAlts: ['For breakfast I had a burek.', 'I ate a burek for breakfast.', 'For breakfast I ate a burek.'], words: ['za_zajtrk', 'jedel', 'burek'] }),
   S({ id: 'pila_kavo', sl: 'Pila sem kavo.', slAlts: ['Pil sem kavo.'], en: 'I drank coffee.', enAlts: ['I drank a coffee.', 'I had a coffee.', 'I had coffee.'], words: ['pil', 'kava'] }),
-  S({ id: 'kaj_si_jedel', sl: 'Kaj si jedel?', slAlts: ['Kaj si jedla?'], en: 'What did you eat?', enAlts: ['What did you have to eat?'], words: ['kaj', 'jedel'] }),
-  S({ id: 'kupila_kruh', sl: 'V pekarni sem kupila kruh.', slAlts: ['V pekarni sem kupil kruh.'], en: 'I bought bread at the bakery.', enAlts: ['At the bakery I bought bread.', 'I bought bread in the bakery.', 'I bought some bread at the bakery.'], words: ['pekarna', 'kupil', 'kruh'] }),
+  S({ id: 'kaj_si_jedel', sl: 'Kaj si jedel?', slAlts: ['Kaj si jedla?', 'Kaj ste jedli?'], en: 'What did you eat?', enAlts: ['What did you have to eat?'], words: ['kaj', 'jedel'] }),
+  S({ id: 'kupila_kruh', sl: 'V pekarni sem kupila kruh.', slAlts: ['V pekarni sem kupil kruh.', 'Kruh sem kupila v pekarni.', 'Kruh sem kupil v pekarni.', 'Kupila sem kruh v pekarni.', 'Kupil sem kruh v pekarni.'], en: 'I bought bread at the bakery.', enAlts: ['At the bakery I bought bread.', 'I bought bread in the bakery.', 'I bought some bread at the bakery.'], words: ['pekarna', 'kupil', 'kruh'] }),
   // lesson 5
   S({ id: 'kako_je_bilo', sl: 'Kako je bilo?', en: 'How was it?', words: ['kako_je_bilo'] }),
-  S({ id: 'bilo_je_super', sl: 'Bilo je super!', en: 'It was great!', enAlts: ['It was super!', 'It was awesome!'], words: ['je_bilo', 'super'] }),
-  S({ id: 'bilo_je_zabavno', sl: 'Bilo je zelo zabavno.', en: 'It was a lot of fun.', enAlts: ['It was very fun.', 'It was really fun.', 'It was great fun.'], words: ['je_bilo', 'zelo', 'zabavno'] }),
+  S({ id: 'bilo_je_super', sl: 'Bilo je super!', en: 'It was great!', enAlts: ['It was super!', 'It was awesome!'], slAlts: ['Super je bilo!'], words: ['je_bilo', 'super'] }),
+  S({ id: 'bilo_je_zabavno', sl: 'Bilo je zelo zabavno.', en: 'It was a lot of fun.', enAlts: ['It was very fun.', 'It was really fun.', 'It was great fun.'], slAlts: ['Zelo zabavno je bilo.'], words: ['je_bilo', 'zelo', 'zabavno'] }),
   S({ id: 'bilo_je_dolgocasno', sl: 'Bilo je dolgočasno.', en: 'It was boring.', words: ['je_bilo', 'dolgocasno'] }),
   S({ id: 'film_je_bil_dober', sl: 'Film je bil dober.', en: 'The film was good.', enAlts: ['The movie was good.'], words: ['film'] }),
   S({ id: 'kava_je_bila_dobra', sl: 'Kava je bila dobra.', en: 'The coffee was good.', words: ['kava'] }),
